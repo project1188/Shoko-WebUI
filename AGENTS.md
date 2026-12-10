@@ -29,6 +29,7 @@ pnpm lint           # dprint -> oxlint -> stylelint
 - `src/pages` – Route-level components.
 - `src/components` – Reusable UI components.
 - `src/core` – API client (axios), Redux store, React Query, SignalR, router.
+- `src/core/i18n` – i18next setup and the English / Simplified Chinese dictionaries (`locales/en`, `locales/zh-CN`).
 - `src/hooks` – Custom React hooks.
 - `src/css` – Global styles and Tailwind entry.
 - `public/` – Static assets; `version.json` is generated here at build time.
@@ -60,6 +61,16 @@ This project uses the **React Compiler** (via `@rolldown/plugin-babel`). The com
 - **A simple inline child component is fine.** A small presentational component defined alongside its parent — one that just maps its props straight into JSX — can stay in the same file. No rule against this by itself.
 - **Extract it once it stops being pure prop-to-JSX mapping.** If an inline component starts deriving its own display data — calling a helper/lookup function, branching across more than one independent conditional rendering block, building its own tooltip/badge state from raw inputs — move it to its own file under `src/components/`.
 - **Cap non-JSX preamble.** If the code above a component's function signature (types, constants, helper functions) exceeds ~15-20 lines, that's a signal something above should be extracted.
+
+## Internationalization (i18n)
+
+- i18next + react-i18next power localization. The instance is created in `src/core/i18n/index.ts`; call `translate(key, params)` from `@/core/i18n` for UI copy — it works inside components and at module scope (table columns, quick actions, menu definitions). `react-i18next` is available when a component needs reactive updates.
+- Dictionaries are flat, dotted keys grouped by domain: `src/core/i18n/locales/en/<domain>.ts` (`as const`, exports `<Domain>Key`) and `src/core/i18n/locales/zh-CN/<domain>.ts` (typed `Record<<Domain>Key, TranslationValue>`). Register new domains in both `locales/en/index.ts` and `locales/zh-CN/index.ts`.
+- Dictionaries are converted to nested i18next resources at startup, so `common.cancel` resolves as `common` → `cancel`. Plural entries use `{ one, other }` and become i18next's `_one` / `_other` suffixes; pass `count` to select: `translate('common.fileCount', { count })`. Interpolation uses `{{param}}`.
+- Language persists in `localStorage` under `webui-language`, defaulting to the browser language (`zh*` → `zh-CN`, otherwise `en`). Switching language reloads the page so module-level strings are re-evaluated; `dayjs`'s locale and `<html lang>` follow the active language.
+- Translate user-visible copy only: labels, headings, tooltips, placeholders, aria labels, toasts, empty states, confirmation prompts, and page titles. Never translate API enum values, route paths, CSS classes, series/user/plugin names, file paths, hashes, log payloads, or server-returned error messages.
+- Reuse `common.*` for generic verbs/labels and `shell.*` for navigation and the top bar before adding domain-specific keys. The language picker (`src/components/Layout/LanguageSelector.tsx`) lives only in Settings → General → Interface Language.
+- `formatDate` in `@/core/util` is language-aware once localized; use it (and `dayjs`) instead of formatting dates manually.
 
 ## Code Style
 

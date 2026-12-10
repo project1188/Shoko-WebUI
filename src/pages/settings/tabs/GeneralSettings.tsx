@@ -9,6 +9,7 @@ import ConfirmationPromptModal from '@/components/Dialogs/ConfirmationPromptModa
 import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import SelectSmall from '@/components/Input/SelectSmall';
+import LanguageSelector from '@/components/Layout/LanguageSelector';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
 import { useServerRestartMutation, useServerShutdownMutation } from '@/core/react-query/init/mutations';
 import { useServerStatusQuery, useVersionQuery } from '@/core/react-query/init/queries';
@@ -326,6 +327,16 @@ const GeneralSettings = () => {
             {currentTheme?.Author ?? 'Shoko Staff'}
           </div>
         </div>
+      </div>
+
+      <div className="border-b border-panel-border" />
+
+      <div className="flex flex-col gap-y-6">
+        <div className="flex flex-col gap-y-1">
+          <div className="font-semibold">Interface Language</div>
+          <div className="text-sm opacity-65">Choose the language used across the WebUI.</div>
+        </div>
+        <LanguageSelector />
       </div>
 
       <div className="border-b border-panel-border" />
