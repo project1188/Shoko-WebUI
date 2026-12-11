@@ -15,7 +15,7 @@ const ItemCount = ({ count, selected, selectedSuffix, suffix }: Props) => (
         &nbsp;
       </span>
       {suffix && suffix}
-      {!suffix && translate(count === 1 ? 'common.file' : 'common.files')}
+      {!suffix && translate('common.fileUnit', { count })}
     </span>
     {(selected ?? 0) > 0 && (
       <>

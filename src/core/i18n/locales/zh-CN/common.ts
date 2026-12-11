@@ -55,6 +55,10 @@ const zhCommon: Record<CommonKey, TranslationValue> = {
     one: '{{count}} 个文件',
     other: '{{count}} 个文件',
   },
+  'common.fileUnit': {
+    one: '文件',
+    other: '文件',
+  },
   'common.files': '文件',
   'common.filter': '筛选器',
   'common.filters': '筛选器',

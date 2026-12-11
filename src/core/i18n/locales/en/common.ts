@@ -52,6 +52,10 @@ const enCommon = {
     one: '{{count}} File',
     other: '{{count}} Files',
   },
+  'common.fileUnit': {
+    one: 'File',
+    other: 'Files',
+  },
   'common.files': 'Files',
   'common.filter': 'Filter',
   'common.filters': 'Filters',

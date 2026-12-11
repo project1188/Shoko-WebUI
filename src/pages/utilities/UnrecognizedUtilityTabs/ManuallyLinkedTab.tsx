@@ -244,7 +244,7 @@ const ManuallyLinkedTab = () => {
               count={seriesCount}
               selected={selectedFileIds.length}
               suffix={translate('common.series')}
-              selectedSuffix={translate(selectedFileIds.length === 1 ? 'common.file' : 'common.files')}
+              selectedSuffix={translate('common.fileUnit', { count: selectedFileIds.length })}
             />
           }
         >

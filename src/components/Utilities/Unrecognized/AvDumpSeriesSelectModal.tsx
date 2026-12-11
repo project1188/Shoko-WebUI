@@ -39,7 +39,7 @@ const Title = ({ count, step, stepCount }: { count: number, step: number, stepCo
     <div className="flex gap-x-1">
       <div className="text-panel-text-important">{count < 0 ? '-' : count}</div>
       &nbsp;
-      {translate(count === 1 ? 'common.file' : 'common.files')}
+      {translate('common.fileUnit', { count })}
     </div>
   </div>
 );

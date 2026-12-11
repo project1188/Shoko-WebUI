@@ -27,7 +27,7 @@ const TitleOptions = ({ links, selectedCount }: { links: ManualLinkType[], selec
         {links.length}
       </div>
       &nbsp;
-      {translate(links.length === 1 ? 'common.file' : 'common.files')}
+      {translate('common.fileUnit', { count: links.length })}
       {selectedCount > 0 && (
         <>
           &nbsp;|&nbsp;

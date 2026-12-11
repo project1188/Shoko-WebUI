@@ -91,7 +91,7 @@ const Title = ({ selectedLinks }: { selectedLinks: ManualLinkType[] }) => {
           <div>
             <span className="text-panel-text-important">{count}</span>
             &nbsp;
-            {translate(count === 1 ? 'common.file' : 'common.files')}
+            {translate('common.fileUnit', { count })}
           </div>
           <Button
             onClick={handleShowFiles}
