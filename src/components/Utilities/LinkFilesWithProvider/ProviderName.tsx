@@ -10,27 +10,27 @@ type Props = {
 const linkStateAttributes = {
   init: {
     className: 'text-panel-text-warning',
-    text: 'Waiting for user action',
+    text: translate('linking.state.waiting'),
   },
   searching: {
     className: 'text-panel-text-primary',
-    text: 'Searching for a match...',
+    text: translate('linking.state.searching'),
   },
   ready: {
     className: 'text-panel-text-important',
-    text: 'Ready for submission',
+    text: translate('linking.state.ready'),
   },
   submitting: {
     className: 'text-panel-text-primary',
-    text: 'Submitting match...',
+    text: translate('linking.state.submitting'),
   },
   submitted: {
     className: 'text-panel-text-important',
-    text: 'Completed',
+    text: translate('linking.state.completed'),
   },
   fetching: {
     className: 'text-panel-text-primary',
-    text: 'Retrieving existing release info...',
+    text: translate('linking.state.fetching'),
   },
 } as const;
 

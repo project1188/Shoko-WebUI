@@ -6,6 +6,14 @@ import { translate } from '@/core/i18n';
 
 import type { WebuiSeriesFileSummaryGroupRangeByType, WebuiSeriesFileSummaryGroupType } from '@/core/types/api/webui';
 
+const countLabels: Record<string, string> = {
+  Episode: translate('series.files.countEpisode'),
+  Episodes: translate('series.files.countEpisodes'),
+  Other: translate('series.files.countOther'),
+  Special: translate('series.files.countSpecial'),
+  Specials: translate('series.files.countSpecials'),
+};
+
 type HeaderFragmentProps = {
   range?: string;
   title?: string;
@@ -71,7 +79,7 @@ const Group = ({ group }: { group: WebuiSeriesFileSummaryGroupType }) => {
     });
 
     return map(sizeMap, (size, name) => (
-      `${size.count} ${name} (${prettyBytes(size.size, { binary: true })})`
+      `${size.count} ${countLabels[name] ?? name} (${prettyBytes(size.size, { binary: true })})`
     )).join(' | ');
   }, [group]);
 

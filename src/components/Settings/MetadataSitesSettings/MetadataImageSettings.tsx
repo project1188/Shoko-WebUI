@@ -25,23 +25,46 @@ type ImageTypeOptionType = {
 };
 
 const imageTypes: ImageTypeOptionType[] = [
-  { label: 'Download Backdrops', enabled: 'AutoDownloadBackdrops', max: 'MaxAutoBackdrops', maxLabel: 'Max Backdrops' },
-  { label: 'Download Posters', enabled: 'AutoDownloadPosters', max: 'MaxAutoPosters', maxLabel: 'Max Posters' },
-  { label: 'Download Logos', enabled: 'AutoDownloadLogos', max: 'MaxAutoLogos', maxLabel: 'Max Logos' },
-  { label: 'Download Banners', enabled: 'AutoDownloadBanners', max: 'MaxAutoBanners', maxLabel: 'Max Banners' },
   {
-    label: 'Download Episode Thumbnails',
+    label: translate('settings.metadata.downloadBackdrops'),
+    enabled: 'AutoDownloadBackdrops',
+    max: 'MaxAutoBackdrops',
+    maxLabel: translate('settings.metadata.maxBackdrops'),
+  },
+  {
+    label: translate('settings.metadata.downloadPosters'),
+    enabled: 'AutoDownloadPosters',
+    max: 'MaxAutoPosters',
+    maxLabel: translate('settings.metadata.maxPosters'),
+  },
+  {
+    label: translate('settings.metadata.downloadLogos'),
+    enabled: 'AutoDownloadLogos',
+    max: 'MaxAutoLogos',
+    maxLabel: translate('settings.metadata.maxLogos'),
+  },
+  {
+    label: translate('settings.metadata.downloadBanners'),
+    enabled: 'AutoDownloadBanners',
+    max: 'MaxAutoBanners',
+    maxLabel: translate('settings.metadata.maxBanners'),
+  },
+  {
+    label: translate('settings.metadata.downloadEpisodeThumbnails'),
     enabled: 'AutoDownloadThumbnails',
     max: 'MaxAutoThumbnails',
-    maxLabel: 'Max Episode Thumbnails',
+    maxLabel: translate('settings.metadata.maxEpisodeThumbnails'),
   },
   {
-    label: 'Download Staff Images',
+    label: translate('settings.metadata.downloadStaffImages'),
     enabled: 'AutoDownloadStaffImages',
     max: 'MaxAutoStaffImages',
-    maxLabel: 'Max Staff Images',
+    maxLabel: translate('settings.metadata.maxStaffImages'),
   },
-  { label: 'Download Studio Images', enabled: 'AutoDownloadStudioImages' },
+  {
+    label: translate('settings.metadata.downloadStudioImages'),
+    enabled: 'AutoDownloadStudioImages',
+  },
 ];
 
 /** Which images to download for a metadata source, or for every source without settings of its own. */

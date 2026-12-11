@@ -1,4 +1,7 @@
 const enDashboard = {
+  'dashboard.calendar.lastWeek': '[Last] dddd',
+  'dashboard.calendar.today': '[Today]',
+  'dashboard.calendar.tomorrow': '[Tomorrow]',
   'dashboard.collectionStats.collectionSize': 'Collection Size',
   'dashboard.collectionStats.duplicateEpisodes': 'Duplicate Episodes',
   'dashboard.collectionStats.duplicateHashes': 'Duplicate Hashes',
@@ -20,6 +23,7 @@ const enDashboard = {
   'dashboard.managedFolders.empty': 'No Managed Folders Added!',
   'dashboard.managedFolders.title': 'Managed Folders',
   'dashboard.mediaType.title': 'Media Type',
+  'dashboard.mediaType.tvSeries': 'TV Series',
   'dashboard.nextUp.title': 'Next Up',
   'dashboard.queueProcessor.empty': 'Queue is empty!',
   'dashboard.queueProcessor.pauseAll': 'Pause All',
@@ -66,6 +70,7 @@ const enDashboard = {
   'dashboard.upcomingAnime.empty': 'No Upcoming Anime.',
   'dashboard.upcomingAnime.emptyAllHint': 'Enable Calendar To Populate This Section',
   'dashboard.upcomingAnime.emptyHint': 'Start A Currently Airing Series To Populate This Section.',
+  'dashboard.upcomingAnime.myCollection': 'My Collection',
   'dashboard.upcomingAnime.title': 'Upcoming Anime',
   'dashboard.updateModal.currentVersion': 'Current Version:',
   'dashboard.updateModal.latestVersion': 'Latest Version:',

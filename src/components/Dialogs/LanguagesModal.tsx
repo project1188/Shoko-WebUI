@@ -23,6 +23,13 @@ type Props = {
   onImageOrderChange?: (languages: string[]) => void;
 };
 
+const typeLabels: Record<NonNullable<Props['type']>, string> = {
+  Description: translate('dialogs.languages.type.description'),
+  Episode: translate('dialogs.languages.type.episode'),
+  Image: translate('dialogs.languages.type.image'),
+  Series: translate('dialogs.languages.type.series'),
+};
+
 const getLanguagePreference = (type: Props['type'], settings: SettingsType, imageOrder: string[]) => {
   switch (type) {
     case 'Episode':
@@ -94,7 +101,7 @@ const LanguagesModal = ({ imageOrder = noLanguages, onClose, onImageOrderChange,
     <ModalPanel
       show={type !== null}
       onRequestClose={onClose}
-      header={`${type} Languages`}
+      header={translate('dialogs.languages.title', { type: type === null ? '' : typeLabels[type] })}
       size="md"
     >
       {languagesQuery.isPending

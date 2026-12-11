@@ -35,10 +35,20 @@ type Props = {
 };
 
 const units = [
-  { label: 'Minutes', minutes: 1 },
-  { label: 'Hours', minutes: 60 },
-  { label: 'Days', minutes: MINUTES_PER_DAY },
+  { label: translate('plugins.triggerEditor.unitMinutes'), minutes: 1 },
+  { label: translate('plugins.triggerEditor.unitHours'), minutes: 60 },
+  { label: translate('plugins.triggerEditor.unitDays'), minutes: MINUTES_PER_DAY },
 ];
+
+const dayLabels: Record<(typeof daysOfWeek)[number], string> = {
+  Friday: translate('plugins.triggerEditor.dayShortFriday'),
+  Monday: translate('plugins.triggerEditor.dayShortMonday'),
+  Saturday: translate('plugins.triggerEditor.dayShortSaturday'),
+  Sunday: translate('plugins.triggerEditor.dayShortSunday'),
+  Thursday: translate('plugins.triggerEditor.dayShortThursday'),
+  Tuesday: translate('plugins.triggerEditor.dayShortTuesday'),
+  Wednesday: translate('plugins.triggerEditor.dayShortWednesday'),
+};
 
 // The largest unit the interval is a whole number of.
 const getUnit = (minutes: number) =>
@@ -109,9 +119,10 @@ const TriggerEditor = ({ errors, id, minimumMinutes, onChange, onRemove, trigger
             </div>
           </div>
           <div className={cx('text-xs', isUnderMinimum || isOverMaximum ? 'text-panel-text-danger' : 'opacity-65')}>
-            {`From ${describeMinutes(minimumMinutes)} to ${
-              describeMinutes(maximumIntervalMinutes)
-            }, counted from the last run.`}
+            {translate('plugins.triggerEditor.intervalRange', {
+              maximum: describeMinutes(maximumIntervalMinutes),
+              minimum: describeMinutes(minimumMinutes),
+            })}
           </div>
         </div>
       )}
@@ -122,7 +133,7 @@ const TriggerEditor = ({ errors, id, minimumMinutes, onChange, onRemove, trigger
             <Checkbox
               key={day}
               id={`${id}-${day}`}
-              label={day}
+              label={dayLabels[day]}
               labelRight
               isChecked={selectedDays.includes(day)}
               onChange={event => toggleDayOfWeek(day, event.target.checked)}

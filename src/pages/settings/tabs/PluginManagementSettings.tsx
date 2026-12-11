@@ -17,10 +17,10 @@ import { translate } from '@/core/i18n';
 import useNavigateVoid from '@/hooks/useNavigateVoid';
 
 const sections = [
-  { label: 'Installed', value: 'installed' },
-  { label: 'Browse', value: 'browse' },
-  { label: 'Updates', value: 'updates' },
-  { label: 'Repositories', value: 'repositories' },
+  { label: translate('plugins.sections.installed'), value: 'installed' },
+  { label: translate('plugins.sections.browse'), value: 'browse' },
+  { label: translate('plugins.sections.updates'), value: 'updates' },
+  { label: translate('plugins.sections.repositories'), value: 'repositories' },
 ] as const;
 
 const isValidSection = (section?: string): section is typeof sections[number]['value'] =>

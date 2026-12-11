@@ -28,21 +28,21 @@ type SourceFilterKeyType = 'SeriesID' | 'EpisodeID' | 'MovieID';
 type FilterKeyType = AnidbFilterKeyType | SourceFilterKeyType;
 
 const sections: { label: string, value: MetadataCrossReferenceSectionType }[] = [
-  { label: 'Movie Links', value: 'Movie' },
-  { label: 'Series Links', value: 'Series' },
-  { label: 'Episode Links', value: 'Episode' },
+  { label: translate('dialogs.metadataExport.section.movie'), value: 'Movie' },
+  { label: translate('dialogs.metadataExport.section.series'), value: 'Series' },
+  { label: translate('dialogs.metadataExport.section.episode'), value: 'Episode' },
 ];
 
 const anidbFilters: { label: string, value: AnidbFilterKeyType }[] = [
-  { label: 'AniDB Anime ID', value: 'AnidbAnimeID' },
-  { label: 'AniDB Episode ID', value: 'AnidbEpisodeID' },
+  { label: translate('dialogs.metadataExport.filter.anidbAnimeId'), value: 'AnidbAnimeID' },
+  { label: translate('dialogs.metadataExport.filter.anidbEpisodeId'), value: 'AnidbEpisodeID' },
 ];
 
 // The source's own IDs are text, as a source may use any form of ID.
 const sourceFilters: { label: string, value: SourceFilterKeyType }[] = [
-  { label: 'Series ID', value: 'SeriesID' },
-  { label: 'Episode ID', value: 'EpisodeID' },
-  { label: 'Movie ID', value: 'MovieID' },
+  { label: translate('dialogs.metadataExport.filter.seriesId'), value: 'SeriesID' },
+  { label: translate('dialogs.metadataExport.filter.episodeId'), value: 'EpisodeID' },
+  { label: translate('dialogs.metadataExport.filter.movieId'), value: 'MovieID' },
 ];
 
 type ExportOptionsType = {

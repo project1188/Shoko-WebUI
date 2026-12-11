@@ -4,6 +4,15 @@ import type { TranslationValue } from '@/core/i18n/types';
 const zhLogs: Record<LogsKey, TranslationValue> = {
   'logs.download.failed': '下载日志失败。',
   'logs.download.tooltip': '下载日志',
+  'logs.filters.hideLevel': '隐藏 {{level}} 日志',
+  'logs.filters.showLevel': '显示 {{level}} 日志',
+  'logs.level.critical': '严重',
+  'logs.level.debug': '调试',
+  'logs.level.error': '错误',
+  'logs.level.information': '信息',
+  'logs.level.none': '无',
+  'logs.level.trace': '跟踪',
+  'logs.level.warning': '警告',
   'logs.pageTitle': '日志 | Shoko',
   'logs.row.hideException': '隐藏异常',
   'logs.row.showException': '显示异常',
@@ -13,6 +22,8 @@ const zhLogs: Record<LogsKey, TranslationValue> = {
   'logs.search.emptyHint': '请尝试其他关键词或清除筛选条件。',
   'logs.search.searching': '正在搜索服务器日志...',
   'logs.search.searchingHint': '搜索范围涵盖完整日志历史，而不仅是实时日志。',
+  'logs.subtitle.liveTail': '实时日志 {{count}} 行',
+  'logs.subtitle.searching': '正在服务器上搜索完整日志历史',
   'logs.title': '日志',
 };
 

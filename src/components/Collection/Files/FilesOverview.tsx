@@ -7,6 +7,16 @@ import { translate } from '@/core/i18n';
 import type { EpisodeTypeValues } from '@/core/types/api/episode';
 import type { WebuiSeriesFileSummaryOverview, WebuiSeriesFileSummarySourceCount } from '@/core/types/api/webui';
 
+const typeLabels: Record<EpisodeTypeValues, string> = {
+  Credits: translate('series.files.types.credits'),
+  Episode: translate('series.files.types.episodes'),
+  Other: translate('series.files.types.other'),
+  Parody: translate('series.files.types.parody'),
+  Special: translate('series.files.types.special'),
+  Trailer: translate('series.files.types.trailer'),
+  Unknown: translate('series.files.types.unknown'),
+};
+
 type FileTypeSummaryProps = {
   sources: WebuiSeriesFileSummarySourceCount[];
   type: EpisodeTypeValues;
@@ -17,7 +27,7 @@ const FileTypeSummary = ({ sources, type }: FileTypeSummaryProps) => {
   return (
     <div className="flex flex-col gap-y-1">
       <span className="font-bold">
-        {type}
+        {typeLabels[type]}
         &nbsp;
         {sourceMap.length > 1
           && (

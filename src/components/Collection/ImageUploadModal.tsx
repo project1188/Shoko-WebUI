@@ -19,9 +19,9 @@ import type { ImageEntityValues } from '@/core/types/api/common';
 import type { ImageTabType } from '@/core/types/api/image';
 
 const tabLabelMap: Record<ImageTabType, { label: string, serverType: ImageEntityValues }> = {
-  Posters: { label: 'Poster', serverType: 'Primary' },
-  Backdrops: { label: 'Backdrop', serverType: 'Backdrop' },
-  Logos: { label: 'Logo', serverType: 'Logo' },
+  Posters: { label: translate('collection.imageUpload.type.poster'), serverType: 'Primary' },
+  Backdrops: { label: translate('collection.imageUpload.type.backdrop'), serverType: 'Backdrop' },
+  Logos: { label: translate('collection.imageUpload.type.logo'), serverType: 'Logo' },
 };
 
 type ImageUploadModalProps = {

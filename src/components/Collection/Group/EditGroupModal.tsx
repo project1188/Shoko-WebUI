@@ -12,10 +12,10 @@ import { setGroupId } from '@/core/slices/modals/editGroup';
 import { useDispatch, useSelector } from '@/core/store';
 
 const tabs = {
-  name: 'Name',
-  series: 'Series',
-  images: 'Images',
-  file_actions: 'File Actions',
+  name: translate('filter.group.tabs.name'),
+  series: translate('filter.group.tabs.series'),
+  images: translate('filter.group.tabs.images'),
+  file_actions: translate('filter.group.tabs.fileActions'),
 };
 
 const renderTab = (activeTab: string, groupId: number) => {

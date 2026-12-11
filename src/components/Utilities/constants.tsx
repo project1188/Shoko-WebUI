@@ -89,13 +89,13 @@ export const staticColumns: UtilityHeaderType<FileType>[] = [
   },
   {
     id: 'size',
-    name: 'Size',
+    name: translate('common.size'),
     className: 'w-24',
     item: file => prettyBytes(file.Size, { binary: true }),
   },
   {
     id: 'created',
-    name: 'Created',
+    name: translate('utilities.table.created'),
     className: 'w-60',
     item: file => formatDate(file.Created, 'MMMM DD YYYY, HH:mm'),
   },

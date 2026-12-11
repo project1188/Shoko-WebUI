@@ -22,19 +22,19 @@ import useSyncedState from '@/hooks/useSyncedState';
 import type { SettingValueType } from '@/core/types/context';
 
 const items = [
-  { name: 'General', path: 'general' },
-  { name: 'Import', path: 'import' },
-  { name: 'Hashing & Release', path: 'hashing-release' },
-  { name: 'AniDB', path: 'anidb' },
-  { name: 'Metadata', path: 'metadata' },
-  { name: 'Collection', path: 'collection' },
-  { name: 'Integrations', path: 'integrations' },
-  { name: 'Scheduled Actions', path: 'scheduled-actions' },
-  { name: 'Plugin Management', path: 'plugin-management' },
+  { name: translate('settings.page.tabs.general'), path: 'general' },
+  { name: translate('settings.page.tabs.import'), path: 'import' },
+  { name: translate('settings.page.tabs.hashingRelease'), path: 'hashing-release' },
+  { name: translate('settings.page.tabs.anidb'), path: 'anidb' },
+  { name: translate('settings.page.tabs.metadata'), path: 'metadata' },
+  { name: translate('settings.page.tabs.collection'), path: 'collection' },
+  { name: translate('settings.page.tabs.integrations'), path: 'integrations' },
+  { name: translate('settings.page.tabs.scheduledActions'), path: 'scheduled-actions' },
+  { name: translate('settings.page.tabs.pluginManagement'), path: 'plugin-management' },
   // { name: 'Display', path: 'display' },
-  { name: 'User Management', path: 'user-management' },
+  { name: translate('settings.page.tabs.userManagement'), path: 'user-management' },
   // { name: 'Themes', path: 'themes' },
-  { name: 'API Keys', path: 'api-keys' },
+  { name: translate('settings.page.tabs.apiKeys'), path: 'api-keys' },
 ];
 const SettingsPage = () => {
   const dispatch = useDispatch();

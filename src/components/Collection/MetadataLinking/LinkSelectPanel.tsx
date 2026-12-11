@@ -25,11 +25,11 @@ import type {
 import type { AnimeTypeValues } from '@/core/types/api/series';
 
 const originLabels: Record<MetadataAutoSearchOriginValues, string> = {
-  Search: 'Search',
-  CurrentLink: 'Current link',
-  PrequelLink: 'Prequel link',
-  AnidbResource: 'AniDB resource',
-  CrossSourceLink: 'Cross-source link',
+  Search: translate('common.search'),
+  CurrentLink: translate('metadata.linking.origin.currentLink'),
+  PrequelLink: translate('metadata.linking.origin.prequelLink'),
+  AnidbResource: translate('metadata.linking.origin.anidbResource'),
+  CrossSourceLink: translate('metadata.linking.origin.crossSourceLink'),
 };
 
 type SearchResultRowProps = {

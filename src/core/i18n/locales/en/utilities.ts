@@ -103,6 +103,8 @@ const enUtilities = {
     other: '{{count}} duplicate files deleted!',
   },
   'utilities.duplicateFiles.quickSelectDeleteFailed': 'Duplicate files could not be deleted!',
+  'utilities.duplicateFiles.tabs.linked': 'Linked',
+  'utilities.duplicateFiles.tabs.unrecognized': 'Unrecognized',
   'utilities.fileSearch.anidbFile': 'AniDB File',
   'utilities.fileSearch.deletedToast': {
     one: '{{count}} file deleted!',
@@ -203,14 +205,18 @@ const enUtilities = {
   'utilities.seriesWithoutFiles.deleteError': 'Error deleting {{count}} series!',
   'utilities.seriesWithoutFiles.deleteSuccess': '{{count}} series deleted!',
   'utilities.seriesWithoutFiles.empty': 'No series without files!',
+  'utilities.table.created': 'Created',
+  'utilities.table.dateAdded': 'Date Added',
   'utilities.table.duplicateCount': 'Duplicate Count',
   'utilities.table.entries': {
     one: 'Entry',
     other: 'Entries',
   },
+  'utilities.table.entryCount': 'Entry Count',
   'utilities.table.episodeName': 'Episode Name',
   'utilities.table.filename': 'Filename',
   'utilities.table.managedFolder': 'Managed Folder',
+  'utilities.table.shokoId': 'Shoko ID',
 } as const;
 
 export type UtilitiesKey = keyof typeof enUtilities;

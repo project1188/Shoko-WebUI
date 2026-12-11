@@ -19,8 +19,8 @@ const cleanString = (input = '') => input.replaceAll(' ', '').toLowerCase();
 const getUniqueRoles = (castList: SeriesCast[]) => [...new Set(castList.map(cast => cast.RoleDetails))];
 
 const modeStates: { label?: string, value: CreditsModeType }[] = [
-  { label: 'Characters', value: 'Character' },
-  { value: 'Staff' },
+  { label: translate('series.credits.characters'), value: 'Character' },
+  { label: translate('series.credits.staff'), value: 'Staff' },
 ];
 
 const SeriesCredits = () => {

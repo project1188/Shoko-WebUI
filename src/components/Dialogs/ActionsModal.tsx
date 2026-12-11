@@ -11,7 +11,7 @@ import toast from '@/core/toast';
 
 const actions = {
   import: {
-    title: 'Import',
+    title: translate('shared.actionsModal.tabs.import'),
     data: [
       'run-import',
       'remove-missing-files-mylist',
@@ -20,7 +20,7 @@ const actions = {
     ],
   },
   anidb: {
-    title: 'AniDB',
+    title: translate('shared.actionsModal.tabs.anidb'),
     data: [
       'download-missing-anidb-data',
       'sync-votes',
@@ -33,7 +33,7 @@ const actions = {
     ],
   },
   tmdb: {
-    title: 'TMDB',
+    title: translate('shared.actionsModal.tabs.tmdb'),
     data: [
       'search-for-tmdb-matches',
       'update-all-tmdb-shows',
@@ -46,7 +46,7 @@ const actions = {
     ],
   },
   shoko: {
-    title: 'Shoko',
+    title: translate('shared.actionsModal.tabs.shoko'),
     data: [
       'avdump-mismatched-files',
       'recreate-all-groups',
@@ -58,14 +58,14 @@ const actions = {
     ],
   },
   images: {
-    title: 'Images',
+    title: translate('shared.actionsModal.tabs.images'),
     data: [
       'update-all-images',
       'validate-all-images',
     ],
   },
   plex: {
-    title: 'Plex',
+    title: translate('shared.actionsModal.tabs.plex'),
     data: [
       'plex-sync-all',
       'plex-force-unlink',

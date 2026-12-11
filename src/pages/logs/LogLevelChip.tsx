@@ -1,5 +1,7 @@
 import cx from 'classnames';
 
+import { translate } from '@/core/i18n';
+
 import type { LogLevelType } from '@/core/react-query/logging/types';
 
 const logLevelStyles: Record<LogLevelType, string> = {
@@ -22,6 +24,16 @@ const logLevelHoverStyles: Record<LogLevelType, string> = {
   None: 'hover:bg-panel-text/25 hover:text-panel-text/90',
 };
 
+const logLevelLabels: Record<LogLevelType, string> = {
+  Trace: translate('logs.level.trace'),
+  Debug: translate('logs.level.debug'),
+  Information: translate('logs.level.information'),
+  Warning: translate('logs.level.warning'),
+  Error: translate('logs.level.error'),
+  Critical: translate('logs.level.critical'),
+  None: translate('logs.level.none'),
+};
+
 type Props = {
   level: LogLevelType;
   active?: boolean;
@@ -39,7 +51,7 @@ const LogLevelChip = ({ active = true, level }: Props) => (
         ),
     )}
   >
-    {level}
+    {logLevelLabels[level]}
   </div>
 );
 

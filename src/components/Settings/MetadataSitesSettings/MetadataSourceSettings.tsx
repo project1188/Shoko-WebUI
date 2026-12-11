@@ -44,14 +44,14 @@ type Props = {
 };
 
 const suspensionKindNames: Record<SuspensionKindType, string> = {
-  RateLimited: 'Rate limited',
-  Banned: 'Banned',
-  ServerErrors: 'Server errors',
-  Overloaded: 'Overloaded',
-  AuthenticationFailed: 'Authentication failed',
-  SessionInvalid: 'Session invalid',
-  Maintenance: 'Down for maintenance',
-  Other: 'Other',
+  RateLimited: translate('settings.metadata.status.rateLimited'),
+  Banned: translate('settings.metadata.status.banned'),
+  ServerErrors: translate('settings.metadata.status.serverErrors'),
+  Overloaded: translate('settings.metadata.status.overloaded'),
+  AuthenticationFailed: translate('settings.metadata.status.authenticationFailed'),
+  SessionInvalid: translate('settings.metadata.status.sessionInvalid'),
+  Maintenance: translate('settings.metadata.status.maintenance'),
+  Other: translate('settings.metadata.status.other'),
 };
 
 // The service's own reason when it gives one, after the kind's name.

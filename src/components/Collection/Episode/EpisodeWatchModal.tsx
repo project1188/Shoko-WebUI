@@ -17,7 +17,7 @@ type Props = {
 } & FilteredEpisodesTabProps;
 
 const tabs = {
-  filtered_episodes: 'Filtered Episodes',
+  filtered_episodes: translate('series.watchOptions.filteredEpisodes'),
   // TODO: Add support for selected episodes
   // selected_episodes: 'Selected Episodes',
 };

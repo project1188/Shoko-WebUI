@@ -31,7 +31,7 @@ import type { CollectionGroupType } from '@/core/types/api/collection';
 import type { SeriesSizesFileSourcesType, SeriesType } from '@/core/types/api/series';
 import type { WebuiGroupExtra } from '@/core/types/api/webui';
 
-const typeMap = { Unknown: 'Unk', BluRay: 'BD' };
+const typeMap = { Unknown: translate('collection.list.fileSourceUnknown'), BluRay: 'BD' };
 const isFileType = (type: string): type is keyof typeof typeMap => type in typeMap;
 const renderFileSources = (sources: SeriesSizesFileSourcesType): string => {
   const output: string[] = [];

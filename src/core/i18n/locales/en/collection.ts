@@ -30,9 +30,13 @@ const enCollection = {
   'collection.imageUpload.onlyImages': 'Only image files are supported.',
   'collection.imageUpload.or': 'or',
   'collection.imageUpload.previewAlt': 'Preview',
+  'collection.imageUpload.type.backdrop': 'Backdrop',
+  'collection.imageUpload.type.logo': 'Logo',
+  'collection.imageUpload.type.poster': 'Poster',
   'collection.list.current': 'Current',
   'collection.list.editGroup': 'Edit Group',
   'collection.list.editSeries': 'Edit Series',
+  'collection.list.fileSourceUnknown': 'Unk',
   'collection.list.ongoingSeries': 'Ongoing Series',
   'collection.poster.allWatched': 'All files have been watched',
   'collection.poster.episodeCount': {

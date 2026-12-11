@@ -20,15 +20,15 @@ type Props = {
 
 const orderingDescriptionMap = {
   Default: '',
-  Unknown: ' (Unknown)',
-  OriginalAirDate: ' (Original Air Date)',
-  Absolute: ' (Absolute)',
-  DVD: ' (DVD)',
-  Digital: ' (Digital)',
-  StoryArc: ' (Story Arc)',
-  Production: ' (Production)',
-  TV: ' (TV)',
-  User: ' (User)',
+  Unknown: translate('metadata.seriesSettings.orderingSuffix.unknown'),
+  OriginalAirDate: translate('metadata.seriesSettings.orderingSuffix.originalAirDate'),
+  Absolute: translate('metadata.seriesSettings.orderingSuffix.absolute'),
+  DVD: translate('metadata.seriesSettings.orderingSuffix.dvd'),
+  Digital: translate('metadata.seriesSettings.orderingSuffix.digital'),
+  StoryArc: translate('metadata.seriesSettings.orderingSuffix.storyArc'),
+  Production: translate('metadata.seriesSettings.orderingSuffix.production'),
+  TV: translate('metadata.seriesSettings.orderingSuffix.tv'),
+  User: translate('metadata.seriesSettings.orderingSuffix.user'),
 } as const;
 
 const MetadataSeriesSettingsModal = ({ onClose, seriesId, show, source, sourceName }: Props) => {

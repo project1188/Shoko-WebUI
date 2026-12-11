@@ -44,7 +44,7 @@ import type { Updater } from 'use-immer';
 const seriesColumns: UtilityHeaderType<SeriesType>[] = [
   {
     id: 'series',
-    name: 'Series',
+    name: translate('common.series'),
     className: 'grow basis-0 overflow-hidden',
     item: series => (
       <div className="flex items-center gap-x-1" data-tooltip-id="tooltip" data-tooltip-content={series.Name}>
@@ -77,7 +77,7 @@ const seriesColumns: UtilityHeaderType<SeriesType>[] = [
   },
   {
     id: 'link-count',
-    name: 'Link Count',
+    name: translate('unrecognized.manuallyLinked.linkCount'),
     className: 'w-32',
     item: (series) => {
       const count = series.Sizes.ManualLinks;
@@ -89,7 +89,7 @@ const seriesColumns: UtilityHeaderType<SeriesType>[] = [
 const episodeColumns: UtilityHeaderType<EpisodeType>[] = [
   {
     id: 'episode',
-    name: 'Episode Name',
+    name: translate('unrecognized.manuallyLinked.episodeName'),
     className: 'line-clamp-1 grow basis-0 overflow-hidden',
     item: episode => (
       <div
@@ -122,7 +122,7 @@ const episodeColumns: UtilityHeaderType<EpisodeType>[] = [
   },
   {
     id: 'file-count',
-    name: 'File Count',
+    name: translate('unrecognized.manuallyLinked.fileCount'),
     className: 'w-28',
     item: (episode) => {
       const count = episode.Files?.length ?? 0;

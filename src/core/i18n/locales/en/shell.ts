@@ -10,6 +10,7 @@ const enShell = {
   'shell.anidbBan.learnMore':
     'Click the link below to learn more and how you can minimize the chances of an AniDB Ban.',
   'shell.anidbBan.modalHeader': 'AniDB {{type}} Ban Detected',
+  'shell.appName': 'Shoko',
   'shell.avatar': 'avatar',
   'shell.checkingForUpdates': 'Checking for updates',
   'shell.dashboardSettings': 'Dashboard Settings',

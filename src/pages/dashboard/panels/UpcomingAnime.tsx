@@ -14,8 +14,8 @@ import EpisodeDetails from '@/pages/dashboard/components/EpisodeDetails';
 
 type TabType = 'collection' | 'all';
 const tabStates: { label?: string, value: TabType }[] = [
-  { label: 'My Collection', value: 'collection' },
-  { label: 'All', value: 'all' },
+  { label: translate('dashboard.upcomingAnime.myCollection'), value: 'collection' },
+  { label: translate('common.all'), value: 'all' },
 ];
 
 const UpcomingAnime = () => {

@@ -25,7 +25,7 @@ import type { ReleaseManagementSeriesType } from '@/core/types/api/series';
 const seriesColumns: UtilityHeaderType<ReleaseManagementSeriesType>[] = [
   {
     id: 'series',
-    name: 'Series',
+    name: translate('common.series'),
     className: 'grow basis-0 overflow-hidden',
     item: series => (
       <div className="flex items-center gap-x-1" data-tooltip-id="tooltip" data-tooltip-content={series.Name}>
@@ -58,7 +58,7 @@ const seriesColumns: UtilityHeaderType<ReleaseManagementSeriesType>[] = [
   },
   {
     id: 'entry-count',
-    name: 'Entry Count',
+    name: translate('utilities.table.entryCount'),
     className: 'w-32',
     item: (series) => {
       const count = series.EpisodeCount;
@@ -73,7 +73,7 @@ const seriesColumns: UtilityHeaderType<ReleaseManagementSeriesType>[] = [
 
 const episodeNameColumn: UtilityHeaderType<EpisodeType> = {
   id: 'episode',
-  name: 'Episode Name',
+  name: translate('utilities.table.episodeName'),
   className: 'line-clamp-1 grow basis-0 overflow-hidden',
   item: episode => (
     <div
@@ -107,7 +107,7 @@ const episodeNameColumn: UtilityHeaderType<EpisodeType> = {
 
 const duplicatesEpisodeFileCountColumn: UtilityHeaderType<EpisodeType> = {
   id: 'duplicate-count',
-  name: 'Duplicate Count',
+  name: translate('utilities.table.duplicateCount'),
   className: 'w-40',
   item: (episode) => {
     let count = flatMap(

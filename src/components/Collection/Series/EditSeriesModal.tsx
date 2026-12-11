@@ -16,11 +16,11 @@ import { useDispatch, useSelector } from '@/core/store';
 // import PersonalStats from '@/components/Collection/Series/EditSeriesTabs/PersonalStats';
 
 const tabs = {
-  name: 'Name',
-  group: 'Group',
-  update_actions: 'Update Actions',
-  file_actions: 'File Actions',
-  delete_actions: 'Delete Actions',
+  name: translate('series.edit.tabs.name'),
+  group: translate('series.edit.tabs.group'),
+  update_actions: translate('series.edit.tabs.updateActions'),
+  file_actions: translate('series.edit.tabs.fileActions'),
+  delete_actions: translate('series.edit.tabs.deleteActions'),
   // stats: 'Personal Stats',
 };
 

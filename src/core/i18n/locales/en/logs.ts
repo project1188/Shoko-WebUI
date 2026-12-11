@@ -1,6 +1,15 @@
 const enLogs = {
   'logs.download.failed': 'Failed to download logs.',
   'logs.download.tooltip': 'Download logs',
+  'logs.filters.hideLevel': 'Hide {{level}} logs',
+  'logs.filters.showLevel': 'Show {{level}} logs',
+  'logs.level.critical': 'Critical',
+  'logs.level.debug': 'Debug',
+  'logs.level.error': 'Error',
+  'logs.level.information': 'Information',
+  'logs.level.none': 'None',
+  'logs.level.trace': 'Trace',
+  'logs.level.warning': 'Warning',
   'logs.pageTitle': 'Logs | Shoko',
   'logs.row.hideException': 'Hide exception',
   'logs.row.showException': 'Show exception',
@@ -10,6 +19,11 @@ const enLogs = {
   'logs.search.emptyHint': 'Try different keywords or clear the filters.',
   'logs.search.searching': 'Searching server logs...',
   'logs.search.searchingHint': 'This covers the full log history, not just the live tail.',
+  'logs.subtitle.liveTail': {
+    one: '{{count}} line in the live tail',
+    other: '{{count}} lines in the live tail',
+  },
+  'logs.subtitle.searching': 'Searching the full log history on the server',
   'logs.title': 'Logs',
 } as const;
 

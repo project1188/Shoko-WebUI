@@ -19,8 +19,8 @@ import SeriesDetails from '@/pages/dashboard/components/SeriesDetails';
 import type { SettingsServerType } from '@/core/types/api/settings';
 
 const tabStates: { label?: string, value: string }[] = [
-  { label: 'Episodes', value: 'episodes' },
-  { label: 'Series', value: 'series' },
+  { label: translate('common.episodes'), value: 'episodes' },
+  { label: translate('common.series'), value: 'series' },
 ];
 
 const RecentlyImported = () => {

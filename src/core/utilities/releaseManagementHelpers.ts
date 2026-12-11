@@ -1,5 +1,7 @@
 import { groupBy, mapValues } from 'lodash';
 
+import { translate } from '@/core/i18n';
+
 import type { EpisodeCoverageType } from '@/core/types/api/release-management';
 import type { ReleaseSignalTypeValues } from '@/core/types/api/settings';
 
@@ -10,31 +12,31 @@ export const typeOrder: Record<string, number> = Object.fromEntries(
 );
 
 export const signalLabels: Record<ReleaseSignalTypeValues, string> = {
-  AudioCodec: 'Audio Codec',
-  AudioLanguage: 'Audio Language',
-  AudioStreams: 'Audio Streams',
-  BitDepth: 'Bit Depth',
-  Censored: 'Censored',
-  Chaptered: 'Chaptered',
-  Corrupted: 'Corrupted',
-  Creditless: 'Creditless',
-  GroupHomogeneity: 'Group Consistency',
-  Resolution: 'Resolution',
-  Source: 'Source',
-  SubGroup: 'Sub Group',
-  SubtitleLanguage: 'Subtitle Language',
-  SubtitleStreams: 'Subtitle Streams',
-  Version: 'Version',
-  VideoCodec: 'Video Codec',
+  AudioCodec: translate('settings.release.signals.audioCodec'),
+  AudioLanguage: translate('settings.release.signals.audioLanguage'),
+  AudioStreams: translate('settings.release.signals.audioStreams'),
+  BitDepth: translate('settings.release.signals.bitDepth'),
+  Censored: translate('settings.release.signals.censored'),
+  Chaptered: translate('settings.release.signals.chaptered'),
+  Corrupted: translate('settings.release.signals.corrupted'),
+  Creditless: translate('settings.release.signals.creditless'),
+  GroupHomogeneity: translate('settings.release.signals.groupHomogeneity'),
+  Resolution: translate('settings.release.signals.resolution'),
+  Source: translate('settings.release.signals.source'),
+  SubGroup: translate('settings.release.signals.subGroup'),
+  SubtitleLanguage: translate('settings.release.signals.subtitleLanguage'),
+  SubtitleStreams: translate('settings.release.signals.subtitleStreams'),
+  Version: translate('settings.release.signals.version'),
+  VideoCodec: translate('settings.release.signals.videoCodec'),
 };
 
 export const typeDisplayNameMap: Record<string, string> = {
-  Episode: 'Episodes',
-  Special: 'Specials',
-  Trailer: 'Trailers',
-  Credits: 'Credits',
-  Parody: 'Parodies',
-  Other: 'Others',
+  Episode: translate('series.files.types.episodes'),
+  Special: translate('series.files.types.special'),
+  Trailer: translate('series.files.types.trailer'),
+  Credits: translate('series.files.types.credits'),
+  Parody: translate('series.files.types.parody'),
+  Other: translate('series.files.types.other'),
 };
 
 const collapseToRanges = (numbers: number[]): string => {

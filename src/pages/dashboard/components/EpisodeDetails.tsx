@@ -1,5 +1,6 @@
 import DashboardEpisode from '@/components/Dashboard/DashboardEpisode';
 import SeriesPoster from '@/components/SeriesPoster';
+import { translate } from '@/core/i18n';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import { convertTimeSpanToMs, dayjs, formatDate } from '@/core/util';
 
@@ -13,11 +14,11 @@ type Props = {
 };
 
 const CalendarConfig = {
-  sameDay: '[Today]',
-  nextDay: '[Tomorrow]',
+  sameDay: translate('dashboard.calendar.today'),
+  nextDay: translate('dashboard.calendar.tomorrow'),
   nextWeek: 'dddd',
-  lastDay: '[Today]', // hack for time zone miss-alignment.
-  lastWeek: '[Last] dddd',
+  lastDay: translate('dashboard.calendar.today'), // hack for time zone miss-alignment.
+  lastWeek: translate('dashboard.calendar.lastWeek'),
   sameElse: 'dddd',
 };
 

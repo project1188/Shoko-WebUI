@@ -102,6 +102,8 @@ const zhUtilities: Record<UtilitiesKey, TranslationValue> = {
     other: '已删除 {{count}} 个重复文件！',
   },
   'utilities.duplicateFiles.quickSelectDeleteFailed': '无法删除重复文件！',
+  'utilities.duplicateFiles.tabs.linked': '已关联',
+  'utilities.duplicateFiles.tabs.unrecognized': '未识别',
   'utilities.fileSearch.anidbFile': 'AniDB 文件',
   'utilities.fileSearch.deletedToast': {
     one: '已删除 {{count}} 个文件！',
@@ -202,14 +204,18 @@ const zhUtilities: Record<UtilitiesKey, TranslationValue> = {
   'utilities.seriesWithoutFiles.deleteError': '删除 {{count}} 个系列时出错！',
   'utilities.seriesWithoutFiles.deleteSuccess': '已删除 {{count}} 个系列！',
   'utilities.seriesWithoutFiles.empty': '没有无文件的系列！',
+  'utilities.table.created': '创建时间',
+  'utilities.table.dateAdded': '添加时间',
   'utilities.table.duplicateCount': '重复数',
   'utilities.table.entries': {
     one: '个条目',
     other: '个条目',
   },
+  'utilities.table.entryCount': '条目数',
   'utilities.table.episodeName': '剧集名称',
   'utilities.table.filename': '文件名',
   'utilities.table.managedFolder': '受管文件夹',
+  'utilities.table.shokoId': 'Shoko ID',
 };
 
 export default zhUtilities;

@@ -23,6 +23,12 @@ const textSourceOrderNames: Record<TextSourceOrderKeyType, string> = {
   DescriptionSourceOrder: 'Description',
 };
 
+const textSourceOrderLabels: Record<TextSourceOrderKeyType, string> = {
+  SeriesTitleSourceOrder: translate('settings.collection.seriesTitleSource'),
+  EpisodeTitleSourceOrder: translate('settings.collection.episodeTitleSource'),
+  DescriptionSourceOrder: translate('settings.collection.descriptionSource'),
+};
+
 const CollectionSettings = () => {
   const { newSettings, setNewSettings } = useSettingsContext();
   const [showLanguagesModal, setShowLanguagesModal] = useState<'Series' | 'Episode' | 'Description' | null>(null);
@@ -54,7 +60,7 @@ const CollectionSettings = () => {
   // Each source keeps the spelling the settings have it in, so a name no route lists is saved back as it was.
   const renderSourceOrder = (key: TextSourceOrderKeyType) => (
     <OrderList
-      label={`${textSourceOrderNames[key]} Source`}
+      label={textSourceOrderLabels[key]}
       items={getTextSourceOrder(Language[key], textSources).map((source, index) => ({
         key: Language[key][index],
         content: <TextSourceLabel source={source} />,

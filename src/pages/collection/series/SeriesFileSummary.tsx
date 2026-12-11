@@ -15,8 +15,8 @@ import type { WebuiSeriesFileSummaryType } from '@/core/types/api/webui';
 
 type ModeType = 'Series' | 'Missing';
 const tabStates: { label: string, value: ModeType }[] = [
-  { label: 'Series Files', value: 'Series' },
-  { label: 'Missing Files', value: 'Missing' },
+  { label: translate('series.files.seriesFiles'), value: 'Series' },
+  { label: translate('series.files.missingFiles'), value: 'Missing' },
 ];
 
 type FileSelectionHeaderProps = {

@@ -11,6 +11,7 @@ const zhShell: Record<ShellKey, TranslationValue> = {
   'shell.anidbBan.docsLink': 'AniDB 封禁 | Shoko 文档',
   'shell.anidbBan.learnMore': '点击下方链接了解更多信息，以及如何尽量减少 AniDB 封禁的发生。',
   'shell.anidbBan.modalHeader': '检测到 AniDB {{type}} 封禁',
+  'shell.appName': 'Shoko',
   'shell.avatar': '头像',
   'shell.checkingForUpdates': '正在检查更新',
   'shell.dashboardSettings': '仪表盘设置',

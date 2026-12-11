@@ -37,7 +37,7 @@ import type { Updater } from 'use-immer';
 const columns: UtilityHeaderType<SeriesType>[] = [
   {
     id: 'id',
-    name: 'Shoko ID',
+    name: translate('utilities.table.shokoId'),
     className: 'w-32',
     item: series => (
       <Link
@@ -51,7 +51,7 @@ const columns: UtilityHeaderType<SeriesType>[] = [
   },
   {
     id: 'name',
-    name: 'Name',
+    name: translate('common.name'),
     className: 'grow basis-0 overflow-hidden',
     item: series => (
       <div className="line-clamp-2 flex gap-x-1" data-tooltip-id="tooltip" data-tooltip-content={series.Name}>
@@ -79,7 +79,7 @@ const columns: UtilityHeaderType<SeriesType>[] = [
   },
   {
     id: 'created',
-    name: 'Date Added',
+    name: translate('utilities.table.dateAdded'),
     className: 'w-64',
     item: series => formatDate(series.Created, 'MMMM DD YYYY, HH:mm'),
   },

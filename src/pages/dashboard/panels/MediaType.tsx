@@ -8,7 +8,7 @@ import { useDashboardSeriesSummaryQuery } from '@/core/react-query/dashboard/que
 import { useSelector } from '@/core/store';
 
 const names = {
-  Series: 'TV Series',
+  Series: translate('dashboard.mediaType.tvSeries'),
 };
 
 const textColorMap = {

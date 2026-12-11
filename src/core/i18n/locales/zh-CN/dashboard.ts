@@ -2,6 +2,9 @@ import type { DashboardKey } from '@/core/i18n/locales/en/dashboard';
 import type { TranslationValue } from '@/core/i18n/types';
 
 const zhDashboard: Record<DashboardKey, TranslationValue> = {
+  'dashboard.calendar.lastWeek': '[上周] dddd',
+  'dashboard.calendar.today': '[今天]',
+  'dashboard.calendar.tomorrow': '[明天]',
   'dashboard.collectionStats.collectionSize': '收藏大小',
   'dashboard.collectionStats.duplicateEpisodes': '重复剧集',
   'dashboard.collectionStats.duplicateHashes': '重复哈希',
@@ -23,6 +26,7 @@ const zhDashboard: Record<DashboardKey, TranslationValue> = {
   'dashboard.managedFolders.empty': '尚未添加受管文件夹！',
   'dashboard.managedFolders.title': '受管文件夹',
   'dashboard.mediaType.title': '媒体类型',
+  'dashboard.mediaType.tvSeries': 'TV 系列',
   'dashboard.nextUp.title': '接下来观看',
   'dashboard.queueProcessor.empty': '队列为空！',
   'dashboard.queueProcessor.pauseAll': '全部暂停',
@@ -69,6 +73,7 @@ const zhDashboard: Record<DashboardKey, TranslationValue> = {
   'dashboard.upcomingAnime.empty': '暂无即将播出的动画。',
   'dashboard.upcomingAnime.emptyAllHint': '启用日历即可填充此区域',
   'dashboard.upcomingAnime.emptyHint': '开始观看正在播出的系列即可填充此区域。',
+  'dashboard.upcomingAnime.myCollection': '我的收藏',
   'dashboard.upcomingAnime.title': '即将播出',
   'dashboard.updateModal.currentVersion': '当前版本：',
   'dashboard.updateModal.latestVersion': '最新版本：',

@@ -41,13 +41,13 @@ const getOptionDetails = (sourceName: string): { key: ImportOptionKeyType, label
   },
   {
     key: 'addMissingMovies',
-    label: 'Add Missing Movies',
-    description: `Queue the ${sourceName} movies the file links that are not downloaded yet.`,
+    label: translate('dialogs.metadataImport.addMissingMovies.label'),
+    description: translate('dialogs.metadataImport.addMissingMovies.description', { source: sourceName }),
   },
   {
     key: 'addMissingSeries',
-    label: 'Add Missing Series',
-    description: `Queue the ${sourceName} series the file links that are not downloaded yet.`,
+    label: translate('dialogs.metadataImport.addMissingSeries.label'),
+    description: translate('dialogs.metadataImport.addMissingSeries.description', { source: sourceName }),
   },
 ];
 
@@ -97,7 +97,7 @@ const MetadataImportModal = ({ onClose, show, source, sourceName }: Props) => {
         setOptions(defaultOptions);
       }}
       size="sm"
-      header={`Import ${sourceName} Cross-References`}
+      header={translate('dialogs.metadataImport.title', { source: sourceName })}
       footer={
         <div className="flex justify-end gap-x-3">
           <Button buttonType="secondary" buttonSize="normal" onClick={onClose} disabled={isPending}>

@@ -36,6 +36,12 @@ const tabToImageTypeMap: Record<ImageTabType, ImageEntityValues> = {
   Logos: 'Logo',
 };
 
+const tabToLabelKeyMap = {
+  Posters: 'series.images.poster',
+  Backdrops: 'series.images.backdrop',
+  Logos: 'series.images.logo',
+} as const;
+
 const tabToListedKeyMap: Record<ImageTabType, TranslationKey> = {
   Posters: 'series.images.postersListed',
   Backdrops: 'series.images.backdropsListed',
@@ -43,9 +49,9 @@ const tabToListedKeyMap: Record<ImageTabType, TranslationKey> = {
 };
 
 const tabStates = [
-  { value: 'Posters' as const },
-  { value: 'Backdrops' as const },
-  { value: 'Logos' as const },
+  { label: translate('series.images.posters'), value: 'Posters' as const },
+  { label: translate('series.images.backdrops'), value: 'Backdrops' as const },
+  { label: translate('series.images.logos'), value: 'Logos' as const },
 ];
 
 const InfoLine = ({ title, value }: { title: string, value: string }) => (
@@ -80,7 +86,7 @@ const SeriesImages = () => {
   const [images, imagesTotal] = useFlattenListResult(imagesQuery.data);
 
   const [selectedImage, setSelectedImage] = useState<ImageType | null>(null);
-  const imageLabel = tabType.slice(0, -1);
+  const imageTypeLabel = translate(tabToLabelKeyMap[tabType]);
 
   const { mutate: setPreferred } = useSetSeriesPreferredImageMutation(series.IDs.ID, tabToImageTypeMap[tabType]);
   const { mutate: unsetPreferred } = useUnsetSeriesPreferredImageMutation(series.IDs.ID, tabToImageTypeMap[tabType]);
@@ -142,7 +148,9 @@ const SeriesImages = () => {
 
   return (
     <>
-      <title>{`${series.Name} > Images | Shoko`}</title>
+      <title>
+        {translate('series.pageTitle', { name: series.Name, section: translate('series.tabs.images') })}
+      </title>
       <div className="flex w-full gap-x-6">
         <div className="flex w-100 min-w-64 flex-col">
           <ShokoPanel
@@ -169,19 +177,19 @@ const SeriesImages = () => {
               onClick={handleTogglePreferredImage}
             >
               {selectedImage?.Preferred
-                ? `Unset Preferred ${imageLabel}`
-                : `Set As Preferred ${imageLabel}`}
+                ? translate('series.images.unsetPreferred', { type: imageTypeLabel })
+                : translate('series.images.setPreferred', { type: imageTypeLabel })}
             </Button>
             <Button
               buttonType="danger"
               buttonSize="normal"
               disabled={!selectedImage || selectedImage.Source !== 'User'}
               tooltip={selectedImage && selectedImage.Source !== 'User'
-                ? 'Only user-uploaded images can be deleted'
+                ? translate('series.images.deleteTooltip')
                 : ''}
               onClick={() => setShowDeleteConfirm(true)}
             >
-              Delete {imageLabel}
+              {translate('series.images.delete', { type: imageTypeLabel })}
             </Button>
           </ShokoPanel>
         </div>
@@ -199,7 +207,7 @@ const SeriesImages = () => {
                 buttonType="primary"
                 buttonSize="small"
                 onClick={toggleUploadModal}
-                tooltip={`Upload ${tabType.slice(0, -1)}`}
+                tooltip={translate('series.images.upload', { type: imageTypeLabel })}
               >
                 <Icon path={mdiImagePlusOutline} size={1} />
               </Button>
@@ -295,13 +303,13 @@ const SeriesImages = () => {
       />
       <ConfirmationPromptModal
         show={showDeleteConfirm}
-        title={`Delete ${imageLabel}`}
+        title={translate('series.images.delete', { type: imageTypeLabel })}
         onConfirm={handleDeleteImage}
         onClose={() => setShowDeleteConfirm(false)}
         confirmText={translate('common.delete')}
         confirmButtonType="danger"
       >
-        {`Are you sure you want to delete this ${imageLabel.toLowerCase()}?`}
+        {translate('series.images.deleteConfirm', { type: imageTypeLabel.toLowerCase() })}
       </ConfirmationPromptModal>
     </>
   );

@@ -33,9 +33,13 @@ const zhCollection: Record<CollectionKey, TranslationValue> = {
   'collection.imageUpload.onlyImages': '仅支持图片文件。',
   'collection.imageUpload.or': '或',
   'collection.imageUpload.previewAlt': '预览',
+  'collection.imageUpload.type.backdrop': '背景图',
+  'collection.imageUpload.type.logo': '标志',
+  'collection.imageUpload.type.poster': '海报',
   'collection.list.current': '连载中',
   'collection.list.editGroup': '编辑合集',
   'collection.list.editSeries': '编辑系列',
+  'collection.list.fileSourceUnknown': '未知',
   'collection.list.ongoingSeries': '连载中系列',
   'collection.poster.allWatched': '所有文件均已观看',
   'collection.poster.episodeCount': {

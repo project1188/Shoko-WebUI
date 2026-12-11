@@ -23,6 +23,16 @@ import type { LogLevelType } from '@/core/react-query/logging/types';
 // offered as a filter here.
 const logLevels: LogLevelType[] = ['Trace', 'Debug', 'Information', 'Warning', 'Error', 'Critical'];
 
+const logLevelLabels: Record<LogLevelType, string> = {
+  Trace: translate('logs.level.trace'),
+  Debug: translate('logs.level.debug'),
+  Information: translate('logs.level.information'),
+  Warning: translate('logs.level.warning'),
+  Error: translate('logs.level.error'),
+  Critical: translate('logs.level.critical'),
+  None: translate('logs.level.none'),
+};
+
 const LogsPage = () => {
   const logLines = useLogsQuery().data;
   const { isPending: isDownloading, mutate: downloadLogs } = useLogsDownloadMutation();
@@ -72,8 +82,8 @@ const LogsPage = () => {
             </div>
             <div className="text-sm opacity-65">
               {filtersActive
-                ? 'Searching the full log history on the server'
-                : `${formatThousand(logLines.length)} lines in the live tail`}
+                ? translate('logs.subtitle.searching')
+                : translate('logs.subtitle.liveTail', { count: formatThousand(logLines.length) })}
             </div>
           </div>
 
@@ -83,7 +93,10 @@ const LogsPage = () => {
                 <Button
                   key={level}
                   onClick={() => toggleLevel(level)}
-                  tooltip={`${activeLevels.has(level) ? 'Hide' : 'Show'} ${level} logs`}
+                  tooltip={translate(
+                    activeLevels.has(level) ? 'logs.filters.hideLevel' : 'logs.filters.showLevel',
+                    { level: logLevelLabels[level] },
+                  )}
                 >
                   <LogLevelChip level={level} active={activeLevels.has(level)} />
                 </Button>

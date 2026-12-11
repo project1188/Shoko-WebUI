@@ -25,12 +25,12 @@ type TriggerTypeDefinitionType = {
  * missing here, so lookups are guarded and fall back to the raw type, which is then kept as it is on save.
  */
 export const triggerTypes: Record<ActionTriggerTypeValues, TriggerTypeDefinitionType> = {
-  Interval: { label: 'Interval', fields: ['interval'] },
-  Daily: { label: 'Daily', fields: ['timeOfDay'] },
-  Weekly: { label: 'Weekly', fields: ['daysOfWeek', 'timeOfDay'] },
-  Monthly: { label: 'Monthly', fields: ['daysOfMonth', 'timeOfDay'] },
-  Startup: { label: 'At start-up', fields: [] },
-  QueueCleared: { label: 'When the queue is cleared', fields: [] },
+  Interval: { label: translate('plugins.scheduledActions.trigger.interval'), fields: ['interval'] },
+  Daily: { label: translate('plugins.scheduledActions.trigger.daily'), fields: ['timeOfDay'] },
+  Weekly: { label: translate('plugins.scheduledActions.trigger.weekly'), fields: ['daysOfWeek', 'timeOfDay'] },
+  Monthly: { label: translate('plugins.scheduledActions.trigger.monthly'), fields: ['daysOfMonth', 'timeOfDay'] },
+  Startup: { label: translate('plugins.scheduledActions.trigger.startup'), fields: [] },
+  QueueCleared: { label: translate('plugins.scheduledActions.trigger.queueCleared'), fields: [] },
 };
 
 export const daysOfWeek: DayOfWeekValues[] = [
@@ -43,7 +43,15 @@ export const daysOfWeek: DayOfWeekValues[] = [
   'Sunday',
 ];
 
-const plural = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'}`;
+const dayLabels: Record<DayOfWeekValues, string> = {
+  Friday: translate('plugins.scheduledActions.day.friday'),
+  Monday: translate('plugins.scheduledActions.day.monday'),
+  Saturday: translate('plugins.scheduledActions.day.saturday'),
+  Sunday: translate('plugins.scheduledActions.day.sunday'),
+  Thursday: translate('plugins.scheduledActions.day.thursday'),
+  Tuesday: translate('plugins.scheduledActions.day.tuesday'),
+  Wednesday: translate('plugins.scheduledActions.day.wednesday'),
+};
 
 export const MINUTES_PER_DAY = 1440;
 
@@ -64,13 +72,14 @@ export const minutesToTimeSpan = (minutes: number) => {
 
 /** Whole minutes in words, e.g. "1 day 6 hours". */
 export const describeMinutes = (minutes: number) => {
-  const parts = [
-    [Math.floor(minutes / MINUTES_PER_DAY), 'day'],
-    [Math.floor((minutes % MINUTES_PER_DAY) / 60), 'hour'],
-    [minutes % 60, 'minute'],
-  ] as const;
-  const text = parts.filter(([count]) => count > 0).map(([count, unit]) => plural(count, unit)).join(' ');
-  return text || '0 minutes';
+  const days = Math.floor(minutes / MINUTES_PER_DAY);
+  const hours = Math.floor((minutes % MINUTES_PER_DAY) / 60);
+  const remainder = minutes % 60;
+  const parts: string[] = [];
+  if (days > 0) parts.push(translate('plugins.scheduledActions.duration.days', { count: days }));
+  if (hours > 0) parts.push(translate('plugins.scheduledActions.duration.hours', { count: hours }));
+  if (remainder > 0) parts.push(translate('plugins.scheduledActions.duration.minutes', { count: remainder }));
+  return parts.join(' ') || translate('plugins.scheduledActions.duration.zero');
 };
 
 /** A `HH:mm:ss` time of day as `HH:mm`, as a time input takes it. */
@@ -96,9 +105,11 @@ const toOrdinal = (value: number) => {
 
 /** A day of the month, counted from the start (1 to 31) or from the end (-1 to -31). */
 export const describeDayOfMonth = (day: number) => {
-  if (day === -1) return 'the last day';
-  if (day < 0) return `the ${toOrdinal(-day)} day from the end`;
-  return `the ${toOrdinal(day)}`;
+  if (day === -1) return translate('plugins.scheduledActions.dayOfMonth.last');
+  if (day < 0) {
+    return translate('plugins.scheduledActions.dayOfMonth.fromEnd', { count: -day, ordinal: toOrdinal(-day) });
+  }
+  return translate('plugins.scheduledActions.dayOfMonth.absolute', { count: day, ordinal: toOrdinal(day) });
 };
 
 /** Reads a list of days of the month such as `1, 15, -1`, dropping what is not a whole number. */
@@ -114,13 +125,21 @@ export const describeTrigger = (trigger: ScheduledActionTriggerType) => {
   const time = toTimeInput(trigger.TimeOfDay);
   switch (trigger.Type) {
     case 'Interval':
-      return `Every ${describeMinutes(timeSpanToMinutes(trigger.Interval))}`;
+      return translate('plugins.scheduledActions.describe.everyInterval', {
+        interval: describeMinutes(timeSpanToMinutes(trigger.Interval)),
+      });
     case 'Daily':
-      return `Daily at ${time}`;
+      return translate('plugins.scheduledActions.describe.dailyAt', { time });
     case 'Weekly':
-      return `Weekly on ${(trigger.DaysOfWeek ?? []).join(', ')} at ${time}`;
+      return translate('plugins.scheduledActions.describe.weeklyAt', {
+        days: (trigger.DaysOfWeek ?? []).map(day => dayLabels[day] ?? day).join(', '),
+        time,
+      });
     case 'Monthly':
-      return `Monthly on ${(trigger.DaysOfMonth ?? []).map(describeDayOfMonth).join(', ')} at ${time}`;
+      return translate('plugins.scheduledActions.describe.monthlyAt', {
+        days: (trigger.DaysOfMonth ?? []).map(describeDayOfMonth).join(', '),
+        time,
+      });
     case 'Startup':
     case 'QueueCleared':
       return triggerTypes[trigger.Type]?.label ?? trigger.Type;
@@ -164,7 +183,9 @@ export const getStateBadge = (action: ScheduledActionType) => {
     case 'Running':
       return {
         className: 'text-panel-text-primary',
-        label: action.Progress === null ? 'Running' : `Running ${Math.round(action.Progress)}%`,
+        label: action.Progress === null
+          ? translate('plugins.scheduledActions.status.running')
+          : translate('plugins.scheduledActions.status.runningProgress', { progress: Math.round(action.Progress) }),
       };
     case 'CancellationRequested':
       return { className: 'text-panel-text-danger', label: translate('plugins.scheduledActions.status.cancelling') };
