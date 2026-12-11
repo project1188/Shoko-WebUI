@@ -14,6 +14,7 @@ import { useToggle } from 'usehooks-ts';
 
 import BackgroundImagePlaceholderDiv from '@/components/BackgroundImagePlaceholderDiv';
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { useHideEpisodeMutation, useWatchEpisodeMutation } from '@/core/react-query/episode/mutations';
 import { useEpisodeFilesQuery } from '@/core/react-query/episode/queries';
 import useEpisodeThumbnail from '@/hooks/useEpisodeThumbnail';
@@ -72,7 +73,7 @@ const SelectedStateButton = (
         <Button
           onClick={onClick}
           className="text-panel-text"
-          tooltip={selected ? 'Unselect' : 'Select'}
+          tooltip={translate(selected ? 'series.unselect' : 'common.select')}
         >
           <Icon
             path={selected ? mdiCheckboxMarkedCircleOutline : mdiCheckboxBlankCircleOutline}
@@ -145,7 +146,9 @@ const EpisodeSummary = (
                     icon={mdiEyeCheckOutline}
                     active={!!episode.Watched}
                     onClick={handleMarkWatched}
-                    tooltip={`Mark ${episode.Watched ? 'Unwatched' : 'Watched'}`}
+                    tooltip={translate(
+                      episode.Watched ? 'series.episodes.markUnwatched' : 'series.episodes.markWatched',
+                    )}
                     disabled={markWatchedPending}
                   />
                 )}
@@ -153,7 +156,9 @@ const EpisodeSummary = (
                   icon={mdiEyeOffOutline}
                   active={episode.IsHidden}
                   onClick={handleMarkHidden}
-                  tooltip={`${episode.IsHidden ? 'Unhide' : 'Hide'} Episode`}
+                  tooltip={translate(
+                    episode.IsHidden ? 'series.episodes.unhideEpisode' : 'series.episodes.hideEpisode',
+                  )}
                   disabled={markHiddenPending}
                 />
               </div>
@@ -175,7 +180,7 @@ const EpisodeSummary = (
             className="flex cursor-pointer justify-center gap-x-4 border-t-2 border-panel-border py-4 font-semibold"
             onClick={toggleOpen}
           >
-            File Info
+            {translate('series.episodes.fileInfo')}
             <Icon
               path={episodeFilesQuery.isFetching ? mdiLoading : mdiChevronDown}
               size={1}

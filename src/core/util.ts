@@ -9,6 +9,7 @@ import formatThousands from 'format-thousands';
 import { enableMapSet } from 'immer';
 import { find, reduce, toNumber } from 'lodash';
 
+import { getLanguage, translate } from '@/core/i18n';
 import toast from '@/core/toast';
 
 import type { CollectionGroupType } from './types/api/collection';
@@ -104,13 +105,16 @@ const getPartialDateUnit = (date: string | null | undefined) => {
  * precision they carry, ignoring `dayFormat`. Invalid or empty input renders
  * as an empty string, never "Invalid Date".
  */
-export const formatDate = (date: string | null | undefined, dayFormat = 'MMM DD, YYYY') => {
+export const formatDate = (
+  date: string | null | undefined,
+  dayFormat = getLanguage() === 'zh-CN' ? 'YYYY年M月D日' : 'MMM DD, YYYY',
+) => {
   if (!date) return '';
   const parsed = dayjs(date);
   if (!parsed.isValid()) return '';
   const unit = getPartialDateUnit(date);
   if (unit === 'year') return parsed.format('YYYY');
-  if (unit === 'month') return parsed.format('MMM YYYY');
+  if (unit === 'month') return parsed.format(getLanguage() === 'zh-CN' ? 'YYYY年M月' : 'MMM YYYY');
   return parsed.format(dayFormat);
 };
 
@@ -124,7 +128,7 @@ export const padNumber = (num: number | string, size = 2) => num.toString().padS
 
 export const processError = (axiosError: AxiosError) => {
   const errorData = axiosError.response?.data as ShokoError;
-  if (!errorData) return 'Please check the logs.';
+  if (!errorData) return translate('common.checkLogs');
 
   const errors = reduce(
     errorData.errors,
@@ -192,7 +196,7 @@ export const pxPerRem = parseFloat(getComputedStyle(document.documentElement).fo
 
 /** Standard display label pairing the managed folder name with the folder-relative path. */
 export const getManagedFolderName = (managedFolders: ManagedFolderType[], managedFolderID?: number) =>
-  find(managedFolders, { ID: managedFolderID ?? -1 })?.Name ?? '<Unknown>';
+  find(managedFolders, { ID: managedFolderID ?? -1 })?.Name ?? translate('common.unknownName');
 
 /** Saves a blob to the user's device under the given file name. */
 export const downloadBlob = (blob: Blob, fileName: string) => {
@@ -212,7 +216,7 @@ export const downloadBlob = (blob: Blob, fileName: string) => {
 export const extractFileNameFromPath = (path: string) => {
   const parts = path.split(/[/\\]/g);
   const fileName = parts.pop();
-  const relativePath = parts.filter(Boolean).join('/') || 'Root Level';
+  const relativePath = parts.filter(Boolean).join('/') || translate('common.rootLevel');
   return {
     fileName,
     relativePath,

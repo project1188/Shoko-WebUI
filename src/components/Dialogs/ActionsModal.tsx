@@ -3,6 +3,7 @@ import cx from 'classnames';
 import { map } from 'lodash';
 
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import quickActions from '@/core/quick-actions';
 import { useRunActionMutation } from '@/core/react-query/action/mutations';
 import { useInvalidatePlexTokenMutation } from '@/core/react-query/plex/mutations';
@@ -87,7 +88,7 @@ const Action = ({ actionKey, length }: { actionKey: string, length: number }) =>
   const handleAction = () => {
     if (actionKey === 'plex-force-unlink') {
       invalidatePlexToken(undefined, {
-        onSuccess: () => toast.success('Plex token invalidated!'),
+        onSuccess: () => toast.success(translate('shared.actionsModal.plexTokenInvalidated')),
       });
       return;
     }
@@ -121,7 +122,7 @@ const ActionsModal = ({ onClose, show }: Props) => {
     <ModalPanel
       show={show}
       onRequestClose={onClose}
-      header="Actions"
+      header={translate('shared.actionsModal.title')}
       size="md"
       noPadding
     >

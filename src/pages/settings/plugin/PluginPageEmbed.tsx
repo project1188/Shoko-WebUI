@@ -2,6 +2,7 @@ import { useParams } from 'react-router';
 import { mdiLoading } from '@mdi/js';
 import { Icon } from '@mdi/react';
 
+import { translate } from '@/core/i18n';
 import { usePluginPagesForPluginQuery } from '@/core/react-query/plugin/queries';
 
 const PluginPageEmbed = () => {
@@ -22,7 +23,7 @@ const PluginPageEmbed = () => {
   if (!page) {
     return (
       <div className="flex grow items-center justify-center text-panel-text-primary">
-        Plugin page not found.
+        {translate('plugins.page.notFound')}
       </div>
     );
   }

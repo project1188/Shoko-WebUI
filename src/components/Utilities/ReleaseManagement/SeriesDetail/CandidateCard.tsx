@@ -10,6 +10,7 @@ import { Badge } from '@/components/Badge';
 import Button from '@/components/Input/Button';
 import CandidateCardFileList from '@/components/Utilities/ReleaseManagement/SeriesDetail/CandidateCardFileList';
 import CandidateCardSignals from '@/components/Utilities/ReleaseManagement/SeriesDetail/CandidateCardSignals';
+import { translate } from '@/core/i18n';
 import { useMarkVariationMutation } from '@/core/react-query/file/mutations';
 import { resetQueries } from '@/core/react-query/queryClient';
 import toast from '@/core/toast';
@@ -60,7 +61,7 @@ const CandidateCard = ({
       resetQueries(['release-management']);
       toast.success(`Marked ${realFiles.length} file${realFiles.length !== 1 ? 's' : ''} as variations`);
     } catch (_error) {
-      toast.error('Failed to mark files as variations');
+      toast.error(translate('utilities.candidate.markFailed'));
     }
     setMarkVariationsPending(false);
   };
@@ -78,7 +79,8 @@ const CandidateCard = ({
         {isPrimary && <Icon path={mdiStar} size={0.8333} className="text-panel-text-primary" />}
 
         <div className="font-semibold">
-          Rank&nbsp;
+          {translate('utilities.candidate.rank')}
+          &nbsp;
           {candidate.Rank}
         </div>
 
@@ -86,7 +88,11 @@ const CandidateCard = ({
           {candidate.Name}
         </div>
 
-        {candidate.IsMixed && <Badge className="bg-panel-text-warning text-button-primary-text">MIXED</Badge>}
+        {candidate.IsMixed && (
+          <Badge className="bg-panel-text-warning text-button-primary-text">
+            {translate('utilities.candidate.mixed')}
+          </Badge>
+        )}
 
         {strategyLabel && <Badge className="bg-panel-text-primary text-button-primary-text">{strategyLabel}</Badge>}
 
@@ -104,7 +110,7 @@ const CandidateCard = ({
             size={0.8333}
             className="shrink-0 text-panel-text-warning"
             data-tooltip-id="tooltip"
-            data-tooltip-content="Quality signals are incomplete  -  some files are unrecognized"
+            data-tooltip-content={translate('utilities.candidate.incompleteSignalsTooltip')}
           />
         )}
 
@@ -120,7 +126,7 @@ const CandidateCard = ({
             disabled={isPrimary}
           >
             <Icon path={mdiSwapVertical} size={0.8333} />
-            Select as Primary
+            {translate('utilities.candidate.selectAsPrimary')}
           </Button>
 
           <Button
@@ -131,11 +137,11 @@ const CandidateCard = ({
               event.stopPropagation();
               handleMarkAllAsVariations().catch(console.error);
             }}
-            tooltip="Mark all files in this candidate as variations"
+            tooltip={translate('utilities.candidate.markAllTooltip')}
             loading={markVariationsPending}
           >
             <Icon path={mdiFlagOutline} size={0.8333} />
-            Mark all as Variations
+            {translate('utilities.candidate.markAll')}
           </Button>
 
           <Icon
@@ -150,11 +156,12 @@ const CandidateCard = ({
       {/* Deciding signal */}
       {!isPrimary && candidate.DecidingSignal && candidate.WinnerValue && candidate.LoserValue && (
         <div className="text-sm opacity-65">
-          Ranked lower by:&nbsp;
+          {translate('utilities.candidate.rankedLowerBy')}
+          &nbsp;
           <span className="font-semibold">
             {signalLabels[candidate.DecidingSignal] ?? candidate.DecidingSignal}
           </span>
-          {candidate.DecidingType && ' for '}
+          {candidate.DecidingType && translate('utilities.candidate.forDecidingType')}
           {candidate.DecidingType && <span className="font-semibold">{candidate.DecidingType}s</span>}
           &nbsp;(
           {isVersion && 'v'}
@@ -172,13 +179,14 @@ const CandidateCard = ({
 
       {/* Episode coverage + file summary */}
       <div className="border-t border-panel-border pt-3 text-sm">
-        Coverage:&nbsp;
-        <span className="font-semibold">{coverageString !== '' ? coverageString : 'None'}</span>
+        {translate('utilities.candidate.coverage')}
+        &nbsp;
+        <span className="font-semibold">{coverageString !== '' ? coverageString : translate('common.none')}</span>
         {multiFileEpisodeCount > 0 && (
           <span
             className="ml-2 text-panel-text-warning"
             data-tooltip-id="tooltip"
-            data-tooltip-content="Multiple files legitimately cover the same episode - a multi-part release, or files with no detectable difference"
+            data-tooltip-content={translate('utilities.candidate.multiFileTooltip')}
           >
             (
             {multiFileEpisodeCount}
@@ -189,7 +197,8 @@ const CandidateCard = ({
         )}
 
         <div className="mt-1">
-          Files:&nbsp;
+          {translate('utilities.candidate.files')}
+          &nbsp;
           <span className="font-semibold">{realFiles.length}</span>
           {candidate.RedundantFileCount > 0 && (
             <>

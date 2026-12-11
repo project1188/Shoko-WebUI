@@ -5,6 +5,7 @@ import { Icon } from '@mdi/react';
 import DnDList from '@/components/DnDList/DnDList';
 import Button from '@/components/Input/Button';
 import InsetPanel from '@/components/Panels/InsetPanel';
+import { translate } from '@/core/i18n';
 
 import type { DropResult } from '@hello-pangea/dnd';
 
@@ -53,7 +54,7 @@ const OrderList = ({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-x-1">
           {label}
-          {items.length > 0 && <span className="text-xs opacity-65">(Drag to Reorder)</span>}
+          {items.length > 0 && <span className="text-xs opacity-65">{translate('common.dragToReorder')}</span>}
         </div>
         <Button disabled={!isReady} onClick={onAdd} tooltip={addTooltip}>
           <Icon className="text-panel-icon-action" path={mdiPlusCircleOutline} size={1} />
@@ -73,7 +74,7 @@ const OrderList = ({
                   item: (
                     <div className="flex items-center justify-between py-1">
                       {content}
-                      <Button onClick={() => removeItem(key)} tooltip="Remove">
+                      <Button onClick={() => removeItem(key)} tooltip={translate('common.remove')}>
                         <Icon className="text-panel-icon-action" path={mdiMinusCircleOutline} size={1} />
                       </Button>
                     </div>

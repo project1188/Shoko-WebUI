@@ -9,6 +9,7 @@ import { filter, findIndex, map } from 'lodash';
 import Button from '@/components/Input/Button';
 import Input from '@/components/Input/Input';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useAniDBTagsQuery, useUserTagsQuery } from '@/core/react-query/tag/queries';
 import { updateLeafValue } from '@/core/slices/collection';
 import { useDispatch } from '@/core/store';
@@ -67,7 +68,7 @@ const TagList = (
                         path={mdiTagOutline}
                         size={1}
                         data-tooltip-id="tooltip"
-                        data-tooltip-content="Include Tag"
+                        data-tooltip-content={translate('filter.tags.includeTag')}
                         data-tooltip-delay-show={500}
                       />
                     </div>
@@ -77,7 +78,7 @@ const TagList = (
                         path={mdiTagOffOutline}
                         size={1}
                         data-tooltip-id="tooltip"
-                        data-tooltip-content="Exclude Tag"
+                        data-tooltip-content={translate('filter.tags.excludeTag')}
                         data-tooltip-delay-show={500}
                       />
                     </div>
@@ -175,7 +176,7 @@ const TagCriteriaModal = ({ catalogEntry, node, onClose, onRemove, show }: Props
           id="search"
           startIcon={mdiMagnify}
           type="text"
-          placeholder="Search..."
+          placeholder={translate('common.searchEllipsis')}
           value={search}
           onChange={(event: ChangeEvent<HTMLInputElement>) => setSearch(event.target.value)}
         />
@@ -183,20 +184,20 @@ const TagCriteriaModal = ({ catalogEntry, node, onClose, onRemove, show }: Props
       </div>
       <div className="flex grow basis-0 flex-col gap-y-4">
         <div className="flex items-center gap-x-2 font-semibold">
-          <span>Selected Tags</span>
+          <span>{translate('filter.tags.selectedTags')}</span>
           <Icon path={mdiChevronRight} size={1} />
           <span
             className={cx('cursor-pointer', { 'text-panel-text-primary': selectMode })}
             onClick={handleSetSelectMode(true)}
           >
-            Included
+            {translate('filter.tags.includedMode')}
           </span>
           <span>|</span>
           <span
             className={cx('cursor-pointer', { 'text-panel-text-primary': !selectMode })}
             onClick={handleSetSelectMode(false)}
           >
-            Excluded
+            {translate('filter.tags.excludedMode')}
           </span>
         </div>
         <div className="flex grow basis-0 overflow-y-auto rounded-lg bg-panel-input p-4">
@@ -212,7 +213,7 @@ const TagCriteriaModal = ({ catalogEntry, node, onClose, onRemove, show }: Props
                       path={mdiMinusCircleOutline}
                       size={1}
                       data-tooltip-id="tooltip"
-                      data-tooltip-content="Remove Tag"
+                      data-tooltip-content={translate('filter.tags.removeTag')}
                       data-tooltip-delay-show={500}
                     />
                   </div>
@@ -223,13 +224,15 @@ const TagCriteriaModal = ({ catalogEntry, node, onClose, onRemove, show }: Props
         </div>
       </div>
       <div className="flex justify-end gap-x-3 font-semibold">
-        <Button onClick={handleCancel} buttonType="secondary" className="px-6 py-2">Cancel</Button>
+        <Button onClick={handleCancel} buttonType="secondary" className="px-6 py-2">
+          {translate('common.cancel')}
+        </Button>
         <Button
           onClick={handleSave}
           buttonType="primary"
           className="px-6 py-2"
         >
-          Save
+          {translate('common.save')}
         </Button>
       </div>
     </ModalPanel>

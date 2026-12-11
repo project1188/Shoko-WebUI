@@ -6,6 +6,7 @@ import Icon from '@mdi/react';
 import Button from '@/components/Input/Button';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
 import AVDumpFileIcon from '@/components/Utilities/Unrecognized/AvDumpFileIcon';
+import { translate } from '@/core/i18n';
 import { useRescanFileMutation } from '@/core/react-query/file/mutations';
 import { useFilesInfiniteQuery } from '@/core/react-query/file/queries';
 import { useSelector } from '@/core/store';
@@ -17,7 +18,8 @@ import type { FileType } from '@/core/types/api/file';
 
 const FileItem = ({ file }: { file: FileType }) => {
   const navigate = useNavigateVoid();
-  const fileName = file.Locations[0]?.RelativePath.split(/[/\\]/g).pop() ?? '<missing file path>';
+  const fileName = file.Locations[0]?.RelativePath.split(/[/\\]/g).pop()
+    ?? translate('dashboard.unrecognizedFiles.missingFilePath');
   const { mutate: rescanFile } = useRescanFileMutation();
   const handleRescan = (id: number) =>
     rescanFile(id, {
@@ -44,7 +46,7 @@ const FileItem = ({ file }: { file: FileType }) => {
           {fileName}
         </span>
       </div>
-      <Button onClick={() => handleRescan(file.ID)} tooltip="Rescan File">
+      <Button onClick={() => handleRescan(file.ID)} tooltip={translate('dashboard.unrecognizedFiles.rescan')}>
         <Icon
           className="text-panel-icon-action"
           path={mdiDatabaseSearchOutline}
@@ -52,7 +54,7 @@ const FileItem = ({ file }: { file: FileType }) => {
         />
       </Button>
       <Button
-        tooltip="Link With Providers (beta)"
+        tooltip={translate('dashboard.unrecognizedFiles.linkWithProviders')}
         className="relative ml-3"
         onClick={() => navigate('/webui/utilities/link-with-providers', { state: { selectedRows: [file] } })}
       >
@@ -97,7 +99,7 @@ const UnrecognizedFiles = () => {
     <ShokoPanel
       title={
         <div className="flex w-full flex-row items-center gap-x-2">
-          <span>Unrecognized Files</span>
+          <span>{translate('dashboard.unrecognizedFiles.title')}</span>
           <NavLink to="/webui/utilities/unrecognized">
             <Icon className="text-panel-icon-action" path={mdiChevronRight} size={1} />
           </NavLink>
@@ -116,7 +118,7 @@ const UnrecognizedFiles = () => {
       {files.map(file => <FileItem file={file} key={file.ID} />)}
       {fileCount === 0 && (
         <div className="flex grow items-center justify-center pb-14 font-semibold" key="no-files">
-          No unrecognized files. Good job!
+          {translate('dashboard.unrecognizedFiles.empty')}
         </div>
       )}
     </ShokoPanel>

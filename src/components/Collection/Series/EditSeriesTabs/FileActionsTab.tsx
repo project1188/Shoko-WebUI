@@ -1,4 +1,5 @@
 import Action from '@/components/Collection/Series/EditSeriesTabs/Action';
+import { translate } from '@/core/i18n';
 import {
   useRehashSeriesFilesMutation,
   useRelocateSeriesFilesMutation,
@@ -17,18 +18,18 @@ const FileActionsTab = ({ seriesId }: Props) => {
   return (
     <div className="flex h-88 grow flex-col gap-y-4 overflow-y-auto">
       <Action
-        name="Rescan Files"
-        description="Rescans every file associated with the series."
+        name={translate('series.fileActions.rescan.name')}
+        description={translate('series.fileActions.rescan.description')}
         onClick={rescanSeriesFiles}
       />
       <Action
-        name="Rehash Files"
-        description="Rehashes every file associated with the series."
+        name={translate('series.fileActions.rehash.name')}
+        description={translate('series.fileActions.rehash.description')}
         onClick={rehashSeriesFiles}
       />
       <Action
-        name="Relocate Files"
-        description="Rename/Move every file associated with the group."
+        name={translate('series.fileActions.relocate.name')}
+        description={translate('series.fileActions.relocate.description')}
         onClick={relocateSeriesFiles}
       />
     </div>

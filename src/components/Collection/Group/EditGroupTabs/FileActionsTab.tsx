@@ -1,4 +1,5 @@
 import Action from '@/components/Collection/Group/EditGroupTabs/Action';
+import { translate } from '@/core/i18n';
 import { useRelocateGroupFilesMutation } from '@/core/react-query/group/mutations';
 
 type Props = {
@@ -11,8 +12,8 @@ const FileActionsTab = ({ groupId }: Props) => {
   return (
     <div className="flex h-88 grow flex-col gap-y-4 overflow-y-auto">
       <Action
-        name="Relocate Files"
-        description="Rename/Move every file associated with the group."
+        name={translate('filter.group.relocateFiles')}
+        description={translate('filter.group.relocateDescription')}
         onClick={relocateGroupFiles}
       />
     </div>

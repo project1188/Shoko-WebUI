@@ -3,6 +3,7 @@ import cx from 'classnames';
 import { useToggle } from 'usehooks-ts';
 
 import Input from '@/components/Input/Input';
+import { translate } from '@/core/i18n';
 import { useOverrideSeriesTitleMutation } from '@/core/react-query/series/mutations';
 import { useSeriesQuery } from '@/core/react-query/series/queries';
 import useSyncedState from '@/hooks/useSyncedState';
@@ -29,7 +30,7 @@ const NameTab = ({ seriesId }: Props) => {
         icon: mdiPencilCircleOutline,
         className: 'text-panel-text-primary',
         onClick: toggleNameEditable,
-        tooltip: 'Edit name',
+        tooltip: translate('series.name.editTooltip'),
       },
     ];
   } else if (isSuccess) {
@@ -41,7 +42,7 @@ const NameTab = ({ seriesId }: Props) => {
           setName(seriesData.Name ?? '');
           toggleNameEditable();
         },
-        tooltip: 'Cancel',
+        tooltip: translate('common.cancel'),
       },
       {
         icon: mdiCheckUnderlineCircleOutline,
@@ -50,7 +51,7 @@ const NameTab = ({ seriesId }: Props) => {
           overrideTitle(name, {
             onSuccess: () => toggleNameEditable(),
           }),
-        tooltip: 'Save name',
+        tooltip: translate('series.name.saveTooltip'),
       },
     ];
   }
@@ -59,7 +60,7 @@ const NameTab = ({ seriesId }: Props) => {
     <div className="flex h-full flex-col">
       {isError && (
         <div className="m-auto text-lg font-semibold text-panel-text-danger">
-          Series data could not be loaded!
+          {translate('series.name.loadFailed')}
         </div>
       )}
 
@@ -68,8 +69,8 @@ const NameTab = ({ seriesId }: Props) => {
         type="text"
         onChange={event => setName(event.target.value)}
         value={name}
-        placeholder={isFetching ? 'Loading...' : undefined}
-        label="Name"
+        placeholder={isFetching ? translate('common.loading') : undefined}
+        label={translate('common.name')}
         className="mb-4"
         inputClassName={cx(nameInputIcons.length > 1 ? 'pr-20' : 'pr-12', 'truncate')}
         endIcons={nameInputIcons}

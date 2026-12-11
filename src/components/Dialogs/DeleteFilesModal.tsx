@@ -4,6 +4,7 @@ import Icon from '@mdi/react';
 
 import Button from '@/components/Input/Button';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 
 import type { FileType } from '@/core/types/api/file';
 
@@ -17,7 +18,7 @@ type Props = {
 
 const Title = ({ fileCount }: { fileCount: number }) => (
   <div className="flex flex-row justify-between gap-x-0.5 text-xl font-semibold">
-    <div>Delete Confirmation</div>
+    <div>{translate('dialogs.deleteFiles.title')}</div>
     <div>
       <span className="text-panel-text-important">{fileCount}</span>
       &nbsp;
@@ -68,13 +69,8 @@ const DeleteFilesModal = (props: Props) => {
       header={<Title fileCount={fileList.length} />}
     >
       <div className="flex flex-col gap-y-4">
-        <p>
-          Please confirm you would like to delete the following files. This is a destructive process and cannot be
-          undone.
-        </p>
-        <p>
-          If you&apos;ve added a file by mistake, click the icon to the right of the filename to remove it.
-        </p>
+        <p>{translate('dialogs.deleteFiles.confirm')}</p>
+        <p>{translate('dialogs.deleteFiles.removeHint')}</p>
       </div>
       <div className="flex flex-row">
         <div className="mt-2 w-full rounded-lg border border-panel-border bg-panel-background-alt p-4">
@@ -84,8 +80,12 @@ const DeleteFilesModal = (props: Props) => {
         </div>
       </div>
       <div className="flex justify-end gap-x-3 font-semibold">
-        <Button onClick={onClose} buttonType="secondary" className="px-6 py-2">Cancel</Button>
-        <Button onClick={handleConfirm} buttonType="danger" className="px-6 py-2">Delete Files</Button>
+        <Button onClick={onClose} buttonType="secondary" className="px-6 py-2">
+          {translate('common.cancel')}
+        </Button>
+        <Button onClick={handleConfirm} buttonType="danger" className="px-6 py-2">
+          {translate('dialogs.deleteFiles.confirmButton')}
+        </Button>
       </div>
     </ModalPanel>
   );

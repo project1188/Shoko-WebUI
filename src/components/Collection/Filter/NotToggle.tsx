@@ -1,4 +1,5 @@
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 
 type Props = {
   negate: boolean;
@@ -14,9 +15,9 @@ const NotToggle = ({ negate, onToggle }: Props) => (
     buttonType={negate ? 'primary' : 'secondary'}
     buttonSize="small"
     onClick={onToggle}
-    tooltip="Toggle NOT"
+    tooltip={translate('filter.criteria.toggleNot')}
   >
-    NOT
+    {translate('filter.criteria.not')}
   </Button>
 );
 

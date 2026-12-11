@@ -7,6 +7,7 @@ import cx from 'classnames';
 
 import BackgroundImagePlaceholderDiv from '@/components/BackgroundImagePlaceholderDiv';
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { invalidateQueries } from '@/core/react-query/queryClient';
 import { useRefreshAniDBSeriesMutation } from '@/core/react-query/series/mutations';
 import toast from '@/core/toast';
@@ -52,12 +53,12 @@ const SeriesPoster = (props: Props) => {
 
     refreshSeries({ anidbID: anidbId, immediate: true, createSeriesEntry: true, force: true }, {
       onSuccess: () => {
-        toast.success('Series added successfully!');
+        toast.success(translate('generic.seriesPoster.added'));
         invalidateQueries(['series']);
       },
       onError: (error) => {
         console.error(error);
-        toast.error('Failed to add series! Unable to create series entry.');
+        toast.error(translate('generic.seriesPoster.addFailed'));
       },
     });
   };
@@ -84,7 +85,7 @@ const SeriesPoster = (props: Props) => {
               : (
                 <>
                   <div className="metadata-link-icon AniDB" />
-                  View on AniDB
+                  {translate('generic.seriesPoster.viewOnAniDB')}
                 </>
               )}
           </div>
@@ -95,7 +96,7 @@ const SeriesPoster = (props: Props) => {
             <Button
               disabled={isCreatePending}
               onClick={event => createSeries(anidbSeriesId, event)}
-              tooltip="Add to collection"
+              tooltip={translate('generic.seriesPoster.addToCollection')}
             >
               <Icon path={mdiPlusCircleOutline} size={1} />
             </Button>
@@ -106,7 +107,7 @@ const SeriesPoster = (props: Props) => {
 
         {inCollection && (
           <div className="absolute bottom-4 left-3 flex w-[90%] justify-center rounded-lg bg-panel-background-overlay py-2 text-sm font-semibold text-panel-text opacity-100 transition-opacity group-hover:opacity-0">
-            In Collection
+            {translate('generic.seriesPoster.inCollection')}
           </div>
         )}
       </BackgroundImagePlaceholderDiv>

@@ -12,6 +12,7 @@ import SelectSmall from '@/components/Input/SelectSmall';
 import MetadataSearchSettings from '@/components/Settings/MetadataSitesSettings/MetadataSearchSettings';
 import MetadataSourceList from '@/components/Settings/MetadataSitesSettings/MetadataSourceList';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import { translate } from '@/core/i18n';
 import { useMetadataLinkSourcesQuery } from '@/core/react-query/metadata/queries';
 import useSettingsContext from '@/hooks/useSettingsContext';
 
@@ -33,19 +34,17 @@ const MetadataSettings = () => {
 
   return (
     <>
-      <SettingsHeader title="Metadata">
-        Choose the sources and providers Shoko gets information and images from for the series in your collection.
-        Everything here, the providers and auto-linking included, waits for Save at the bottom of the page, except each
-        provider&apos;s own settings, which are saved with their own button.
+      <SettingsHeader title={translate('settings.metadata.title')}>
+        {translate('settings.metadata.description')}
       </SettingsHeader>
 
       <div className="border-b border-panel-border" />
 
       <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">General Options</div>
+        <div className="flex items-center font-semibold">{translate('settings.metadata.generalOptions')}</div>
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
-            Purge Orphaned Metadata After (Days)
+            {translate('settings.metadata.purgeOrphanedAfterDays')}
             <InputSmall
               id="Metadata_PurgeOrphanedAfterDays"
               value={PurgeOrphanedAfterDays}
@@ -57,7 +56,7 @@ const MetadataSettings = () => {
             />
           </div>
           <div className="flex items-center justify-between">
-            Purge Unlinked Metadata After (Days)
+            {translate('settings.metadata.purgeUnlinkedAfterDays')}
             <InputSmall
               id="Metadata_AutoPurgeUnlinkedAfterDays"
               value={AutoPurgeUnlinkedAfterDays}
@@ -69,7 +68,7 @@ const MetadataSettings = () => {
             />
           </div>
           <div className="text-sm opacity-65">
-            Unlinked series, movies and collections are kept forever at 0 days.
+            {translate('settings.metadata.purgeNote')}
           </div>
           <MetadataSearchSettings newSettings={newSettings} setNewSettings={setNewSettings} />
         </div>
@@ -85,13 +84,12 @@ const MetadataSettings = () => {
       />
 
       <div className="flex flex-col gap-y-6">
-        <div className="font-semibold">Cross-References</div>
+        <div className="font-semibold">{translate('settings.metadata.crossReferences')}</div>
         <div>
-          Back up or restore the links between your AniDB anime and the series, movies and episodes of a source, or
-          share them with another Shoko Server.
+          {translate('settings.metadata.crossReferencesDescription')}
         </div>
         {linkSources.length === 0
-          ? <div className="opacity-65">No source can be linked to.</div>
+          ? <div className="opacity-65">{translate('settings.metadata.noSourceToLink')}</div>
           : (
             <div className="flex items-center justify-between gap-x-2">
               <div className="flex items-center gap-x-2">
@@ -115,7 +113,7 @@ const MetadataSettings = () => {
                   tooltip={`Export AniDB/${crossReferenceName} cross-references to a CSV file`}
                 >
                   <Icon path={mdiExport} size={0.85} />
-                  <span>Export</span>
+                  <span>{translate('common.export')}</span>
                 </Button>
                 <Button
                   buttonType="secondary"
@@ -125,7 +123,7 @@ const MetadataSettings = () => {
                   tooltip={`Import AniDB/${crossReferenceName} cross-references from a CSV file`}
                 >
                   <Icon path={mdiImport} size={0.85} />
-                  <span>Import</span>
+                  <span>{translate('common.import')}</span>
                 </Button>
               </div>
             </div>

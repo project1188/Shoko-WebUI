@@ -5,6 +5,7 @@ import cx from 'classnames';
 import { useToggle } from 'usehooks-ts';
 
 import Input from '@/components/Input/Input';
+import { translate } from '@/core/i18n';
 import { usePatchGroupMutation } from '@/core/react-query/group/mutations';
 import { useGroupQuery, useGroupSeriesQuery } from '@/core/react-query/group/queries';
 import useSyncedState from '@/hooks/useSyncedState';
@@ -63,7 +64,7 @@ const NameTab = ({ groupId }: Props) => {
         icon: mdiPencilCircleOutline,
         className: 'text-panel-text-primary',
         onClick: toggleNameEditable,
-        tooltip: 'Edit name',
+        tooltip: translate('filter.group.editName'),
       }];
     }
 
@@ -74,13 +75,13 @@ const NameTab = ({ groupId }: Props) => {
         icon: mdiCloseCircleOutline,
         className: 'text-panel-text-danger',
         onClick: resetName,
-        tooltip: 'Cancel',
+        tooltip: translate('common.cancel'),
       },
       {
         icon: mdiCheckUnderlineCircleOutline,
         className: 'text-panel-text-success',
         onClick: renameGroup,
-        tooltip: 'Confirm',
+        tooltip: translate('common.confirm'),
       },
     ];
   }, [
@@ -98,7 +99,7 @@ const NameTab = ({ groupId }: Props) => {
     <div className="flex h-full flex-col">
       {(groupError || seriesError) && (
         <div className="m-auto text-lg font-semibold text-panel-text-danger">
-          Group & Series data could not be loaded!
+          {translate('filter.group.loadFailed')}
         </div>
       )}
 
@@ -107,8 +108,8 @@ const NameTab = ({ groupId }: Props) => {
         type="text"
         onChange={updateName}
         value={groupName}
-        placeholder={(groupFetching || seriesFetching) ? 'Loading...' : undefined}
-        label="Name"
+        placeholder={(groupFetching || seriesFetching) ? translate('common.loading') : undefined}
+        label={translate('common.name')}
         className="mb-4"
         inputClassName={cx(nameInputIcons.length > 1 ? 'pr-20' : 'pr-12', 'truncate')}
         endIcons={nameInputIcons}

@@ -6,6 +6,7 @@ import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import SelectSmall from '@/components/Input/SelectSmall';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { usePatchSettingsMutation } from '@/core/react-query/settings/mutations';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import { convertMsToTimeSpan, convertTimeSpanToMs, dayjs } from '@/core/util';
@@ -57,12 +58,12 @@ const PluginUpdateSettingsModal = ({ onClose, show }: Props) => {
     <ModalPanel
       show={show}
       onRequestClose={onClose}
-      header="Plugin Update Settings"
+      header={translate('plugins.updateSettings.title')}
       size="sm"
       footer={
         <div className="flex justify-end gap-x-3 font-semibold">
           <Button onClick={handleCancel} buttonType="secondary" buttonSize="normal">
-            Cancel
+            {translate('common.cancel')}
           </Button>
           <Button
             onClick={handleSave}
@@ -71,30 +72,30 @@ const PluginUpdateSettingsModal = ({ onClose, show }: Props) => {
             loading={isSavePending}
             disabled={!unsavedChanges}
           >
-            Save
+            {translate('common.save')}
           </Button>
         </div>
       }
     >
       <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">Plugin Updates</div>
+        <div className="flex items-center font-semibold">{translate('plugins.updateSettings.section')}</div>
         <div className="flex flex-col gap-y-1">
           <Checkbox
             justify
-            label="Automatically Sync Repositories"
+            label={translate('plugins.updateSettings.autoSync')}
             id="is-auto-sync-enabled"
             isChecked={IsAutoSyncEnabled}
             onChange={event => updateUpdatesSetting('IsAutoSyncEnabled', event.target.checked)}
           />
           <Checkbox
             justify
-            label="Automatically Upgrade Plugins"
+            label={translate('plugins.updateSettings.autoUpgrade')}
             id="is-auto-upgrade-enabled"
             isChecked={IsAutoUpgradeEnabled}
             onChange={event => updateUpdatesSetting('IsAutoUpgradeEnabled', event.target.checked)}
           />
           <div className="flex items-center justify-between">
-            <span>Inactive Version Retention</span>
+            <span>{translate('plugins.updateSettings.inactiveRetention')}</span>
             <SelectSmall
               id="inactive-plugin-version-retention"
               value={Math.round(dayjs.duration(convertTimeSpanToMs(InactivePluginVersionRetention)).asDays())}

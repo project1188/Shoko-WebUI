@@ -3,6 +3,7 @@ import { Icon } from '@mdi/react';
 import cx from 'classnames';
 
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { padNumber } from '@/core/util';
 import { getEpisodePrefixAlt } from '@/core/utilities/getEpisodePrefix';
 
@@ -33,7 +34,7 @@ const AniDBEpisode = ({ episode, extra, isOdd, onIconClick }: Props) => (
       data-tooltip-content={episode.AniDB?.Title ?? `Episode ${episode.AniDB?.EpisodeNumber ?? '??'}`}
     >
       <div className="line-clamp-1 text-xs font-semibold opacity-65">
-        {episode.AniDB?.AirDate ?? 'Airdate Unknown'}
+        {episode.AniDB?.AirDate ?? translate('metadata.linking.airdateUnknown')}
       </div>
       <div className="line-clamp-1">
         {episode.AniDB?.Title ?? `Episode ${episode.AniDB?.EpisodeNumber ?? '??'}`}
@@ -41,7 +42,10 @@ const AniDBEpisode = ({ episode, extra, isOdd, onIconClick }: Props) => (
     </div>
 
     {onIconClick && (
-      <Button onClick={onIconClick} tooltip={extra ? 'Remove link' : 'Add link'}>
+      <Button
+        onClick={onIconClick}
+        tooltip={translate(extra ? 'metadata.linking.removeLink' : 'metadata.linking.addLink')}
+      >
         <Icon path={extra ? mdiMinus : mdiPlus} size={1} className="text-panel-icon-action" />
       </Button>
     )}

@@ -4,6 +4,7 @@ import cx from 'classnames';
 
 import Button from '@/components/Input/Button';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useSetPreferredMetadataOrderingMutation } from '@/core/react-query/metadata/mutations';
 import { useMetadataSeriesOrderingsQuery } from '@/core/react-query/metadata/queries';
 import toast from '@/core/toast';
@@ -47,11 +48,11 @@ const MetadataSeriesSettingsModal = ({ onClose, seriesId, show, source, sourceNa
     // The default ordering is chosen by unsetting the preferred one.
     setOrdering(ordering.IsDefault ? null : ordering.ID, {
       onSuccess: () => {
-        toast.success('Ordering has been updated!');
+        toast.success(translate('metadata.seriesSettings.orderingUpdated'));
         onClose();
       },
       onError: () => {
-        toast.error('Failed to update ordering!');
+        toast.error(translate('metadata.seriesSettings.orderingUpdateFailed'));
       },
     });
   };
@@ -66,7 +67,7 @@ const MetadataSeriesSettingsModal = ({ onClose, seriesId, show, source, sourceNa
     >
       <div className="flex grow flex-col gap-y-2">
         <div className="flex justify-between font-semibold">
-          Ordering
+          {translate('metadata.seriesSettings.ordering')}
         </div>
 
         <div className="h-60 rounded-md border border-panel-border bg-panel-background-alt px-4 py-2">
@@ -101,7 +102,7 @@ const MetadataSeriesSettingsModal = ({ onClose, seriesId, show, source, sourceNa
       </div>
 
       <div className="flex justify-end gap-x-3 font-semibold">
-        <Button onClick={onClose} buttonType="secondary" buttonSize="normal">Close</Button>
+        <Button onClick={onClose} buttonType="secondary" buttonSize="normal">{translate('common.close')}</Button>
         <Button
           onClick={handleSave}
           buttonType="primary"
@@ -109,7 +110,7 @@ const MetadataSeriesSettingsModal = ({ onClose, seriesId, show, source, sourceNa
           loading={setOrderingPending}
           disabled={selectedOrdering === preferredOrderingId}
         >
-          Save
+          {translate('common.save')}
         </Button>
       </div>
     </ModalPanel>

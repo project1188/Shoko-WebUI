@@ -2,6 +2,7 @@ import { mdiOpenInNew } from '@mdi/js';
 import { Icon } from '@mdi/react';
 import cx from 'classnames';
 
+import { translate } from '@/core/i18n';
 import { formatDate, getAnidbEpisodeLink, padNumber } from '@/core/util';
 
 import type { WebuiSeriesFileSummaryMissingEpisodeType } from '@/core/types/api/webui';
@@ -39,7 +40,7 @@ const MissingEpisode = ({ episode, rowId }: FileMissingEpisodeProps) => (
       </a>
     </div>
     <div>
-      {formatDate(episode.AirDate, 'MMMM DD YYYY') || 'Unknown'}
+      {formatDate(episode.AirDate, 'MMMM DD YYYY') || translate('common.unknown')}
     </div>
   </div>
 );
@@ -52,7 +53,7 @@ const FileMissingEpisodes = ({ missingEps }: Props) => (
   missingEps.length === 0
     ? (
       <div className="flex h-full flex-col justify-center rounded-lg border border-panel-border bg-panel-background-transparent p-6 text-center font-semibold transition-colors">
-        <div>You have no missing episodes or specials. Well done!</div>
+        <div>{translate('series.files.noMissing')}</div>
       </div>
     )
     : (
@@ -60,13 +61,13 @@ const FileMissingEpisodes = ({ missingEps }: Props) => (
         <div className="sticky top-0 z-1 flex bg-panel-background-alt">
           <div className="mb-1 flex grow items-center gap-16 rounded-lg border border-panel-border bg-panel-table-header p-4 text-left font-semibold transition-colors">
             <div className="w-50 text-left">
-              Type
+              {translate('common.type')}
             </div>
             <div className="w-187.5 text-left">
-              Title
+              {translate('common.title')}
             </div>
             <div className="w-35 text-left">
-              Airing Date
+              {translate('series.files.airingDate')}
             </div>
           </div>
         </div>

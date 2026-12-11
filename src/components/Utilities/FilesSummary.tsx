@@ -1,6 +1,8 @@
 import { groupBy } from 'lodash';
 import prettyBytes from 'pretty-bytes';
 
+import { translate } from '@/core/i18n';
+
 import type { FileType } from '@/core/types/api/file';
 
 type Props = {
@@ -21,18 +23,18 @@ const FilesSummary = ({ items, title }: Props) => {
 
   return (
     <>
-      <div className="flex w-full text-xl font-semibold">{title ?? 'Files Summary'}</div>
+      <div className="flex w-full text-xl font-semibold">{title ?? translate('utilities.filesSummary.title')}</div>
       <div className="flex flex-col gap-y-1">
         <div className="flex justify-between capitalize">
-          <span className="font-semibold">Series Count</span>
+          <span className="font-semibold">{translate('utilities.filesSummary.seriesCount')}</span>
           <span className="font-semibold text-panel-text-important">{seriesCount}</span>
         </div>
         <div className="flex justify-between capitalize">
-          <span className="font-semibold">Episode Count</span>
+          <span className="font-semibold">{translate('utilities.filesSummary.episodeCount')}</span>
           <span className="font-semibold text-panel-text-important">{episodeCount}</span>
         </div>
         <div className="flex justify-between capitalize">
-          <span className="font-semibold">Total Size</span>
+          <span className="font-semibold">{translate('utilities.filesSummary.totalSize')}</span>
           <span className="font-semibold text-panel-text-important">{prettyBytes(totalSize, { binary: true })}</span>
         </div>
       </div>

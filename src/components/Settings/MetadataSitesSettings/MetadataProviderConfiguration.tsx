@@ -8,6 +8,7 @@ import { useToggle } from 'usehooks-ts';
 import DynamicForm from '@/components/Dynamic/DynamicForm';
 import Button from '@/components/Input/Button';
 import InsetPanel from '@/components/Panels/InsetPanel';
+import { translate } from '@/core/i18n';
 import { useUpdateConfigurationMutation } from '@/core/react-query/configuration/mutations';
 import { useConfigurationQuery } from '@/core/react-query/configuration/queries';
 import { invalidateQueries } from '@/core/react-query/queryClient';
@@ -84,7 +85,9 @@ const MetadataProviderConfiguration = ({ configuration, providerName }: Props) =
               <Icon path={mdiLoading} size={2} spin />
             </div>
           )}
-          {configQuery.isError && <div className="text-panel-text-danger">Failed to load the settings.</div>}
+          {configQuery.isError && (
+            <div className="text-panel-text-danger">{translate('settings.metadata.failedToLoadSettings')}</div>
+          )}
           {configQuery.isSuccess && (
             <>
               <DynamicForm
@@ -100,7 +103,7 @@ const MetadataProviderConfiguration = ({ configuration, providerName }: Props) =
                   onClick={() => setDraft(toDraft(configQuery.data))}
                   disabled={!isEdited || isPending}
                 >
-                  Discard
+                  {translate('common.discard')}
                 </Button>
                 <Button
                   buttonType="primary"

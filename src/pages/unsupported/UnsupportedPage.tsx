@@ -1,6 +1,7 @@
 import ShokoMascot from '@/../images/shoko_mascot.png';
 import Button from '@/components/Input/Button';
 import Events from '@/core/events';
+import { translate } from '@/core/i18n';
 import { useVersionQuery } from '@/core/react-query/init/queries';
 import { useUpdateWebuiMutation } from '@/core/react-query/webui/mutations';
 import { useDispatch } from '@/core/store';
@@ -25,38 +26,25 @@ const UnsupportedPage = () => {
 
   return (
     <>
-      <title>Unsupported Version | Shoko</title>
+      <title>{translate('status.unsupported.title')}</title>
       <div className="relative flex grow items-center justify-center overflow-hidden p-6">
         <div className="z-20 flex h-full max-w-225.75 flex-col items-center justify-center gap-y-4 overflow-y-auto md:gap-y-6">
-          <div className="text-2xl text-panel-text md:text-5xl">STOP!</div>
-          <div className="text-2xl text-panel-text md:text-5xl">You Shall Not Pass!</div>
+          <div className="text-2xl text-panel-text md:text-5xl">{translate('status.unsupported.stop')}</div>
+          <div className="text-2xl text-panel-text md:text-5xl">{translate('status.unsupported.blocked')}</div>
           <div className="flex flex-col gap-y-4">
             {isVersionUnreadable
-              ? (
-                <div>
-                  We are unable to read the version of your Shoko Server, so we cannot confirm it is compatible with
-                  this version of the Web UI. Servers that do not report their version are not supported.
-                </div>
-              )
-              : (
-                <div>
-                  It looks like you&apos;re attempting to use a version of the Web UI that is not compatible with the
-                  version of Shoko Server you have installed.
-                </div>
-              )}
+              ? <div>{translate('status.unsupported.unreadableVersion')}</div>
+              : <div>{translate('status.unsupported.incompatibleVersion')}</div>}
+            <div>{translate('status.unsupported.daily')}</div>
             <div>
-              If you are using the daily version of Shoko Server, you should update your server to the latest daily. If
-              you do not want to update your server, find the daily Web UI version which works and manually downgrade to
-              it.
+              {translate('status.unsupported.stablePrefix')}&nbsp;
+              <span className="font-semibold text-panel-text-important">
+                {translate('status.unsupported.stableHighlight')}&nbsp;
+              </span>
+              {translate('status.unsupported.stableSuffix')}
             </div>
             <div>
-              If you are running the stable version of Shoko Server, select the&nbsp;
-              <span className="font-semibold text-panel-text-important">Force Update to Stable Web UI&nbsp;</span>
-              button to have Shoko download the latest stable version of the Web UI which will work with your version of
-              Shoko Server.
-            </div>
-            <div>
-              Still need help? Hop on our&nbsp;
+              {translate('status.unsupported.helpPrefix')}&nbsp;
               <a
                 href="https://discord.gg/vpeHDsg"
                 target="_blank"
@@ -65,17 +53,17 @@ const UnsupportedPage = () => {
               >
                 Discord
               </a>
-              &nbsp;server and provide the above error.
+              &nbsp;{translate('status.unsupported.helpSuffix')}
             </div>
             {versionQuery.data?.Server && (
               <div>
-                Server Version:&nbsp;
+                {translate('status.unsupported.serverVersion')}&nbsp;
                 {versionQuery.data.Server.Version}
                 <br />
-                Minimum Supported Server Version:&nbsp;
+                {translate('status.unsupported.minimumServerVersion')}&nbsp;
                 {getMinimumServerVersion()}
                 <br />
-                Web UI Version:&nbsp;
+                {translate('status.unsupported.webuiVersion')}&nbsp;
                 {versionQuery.data.WebUI?.Version}
               </div>
             )}
@@ -87,13 +75,13 @@ const UnsupportedPage = () => {
               buttonType="primary"
               loading={isUpdateWebuiPending}
             >
-              Force update to Stable Web UI
+              {translate('status.unsupported.forceUpdate')}
             </Button>
           </div>
         </div>
         <img
           src={ShokoMascot}
-          alt="mascot"
+          alt={translate('status.mascotAlt')}
           className="absolute -right-36 -bottom-40 z-10 opacity-30"
         />
       </div>

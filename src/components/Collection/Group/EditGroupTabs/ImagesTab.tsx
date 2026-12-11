@@ -8,6 +8,7 @@ import BackgroundImagePlaceholderDiv from '@/components/BackgroundImagePlacehold
 import ImageUploadModal from '@/components/Collection/ImageUploadModal';
 import ConfirmationPromptModal from '@/components/Dialogs/ConfirmationPromptModal';
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { useSetGroupDefaultImageMutation, useUnsetGroupDefaultImageMutation } from '@/core/react-query/group/mutations';
 import { useGroupImagesQuery } from '@/core/react-query/group/queries';
 import { useDeleteImageMutation } from '@/core/react-query/image-management/mutations';
@@ -55,21 +56,21 @@ const ImagesTab = ({ groupId }: Props) => {
     <div className="flex h-full flex-col gap-y-4">
       {imagesQuery.isError && (
         <div className="m-auto text-lg font-semibold text-panel-text-danger">
-          Group images could not be loaded!
+          {translate('filter.group.imagesLoadFailed')}
         </div>
       )}
 
       <div className="flex items-center justify-between">
         <div className="text-xl font-semibold">
-          Posters |&nbsp;
+          {translate('filter.group.posters')} |&nbsp;
           <span className="text-panel-text-important">{imagesQuery.data?.length ?? '-'}</span>
-          &nbsp;Listed
+          &nbsp;{translate('filter.group.listed')}
         </div>
         <div className="flex items-center gap-x-3">
           <Button
             className="text-panel-text-primary"
             onClick={toggleUploadModal}
-            tooltip="Upload Poster"
+            tooltip={translate('filter.group.uploadPoster')}
           >
             <Icon path={mdiImagePlusOutline} size={1} />
           </Button>
@@ -77,7 +78,9 @@ const ImagesTab = ({ groupId }: Props) => {
             disabled={!selectedImage}
             className={selectedImage?.Preferred ? 'text-panel-text-important' : undefined}
             onClick={handleTogglePreferredImage}
-            tooltip={selectedImage?.Preferred ? 'Unset Preferred Poster' : 'Set As Preferred Poster'}
+            tooltip={selectedImage?.Preferred
+              ? translate('filter.group.unsetPreferredPoster')
+              : translate('filter.group.setPreferredPoster')}
           >
             <Icon path={mdiStarCircleOutline} size={1} />
           </Button>
@@ -86,8 +89,8 @@ const ImagesTab = ({ groupId }: Props) => {
             className="text-panel-text-danger"
             onClick={() => setShowDeleteConfirm(true)}
             tooltip={selectedImage && selectedImage.Source !== 'User'
-              ? 'Only user-uploaded images can be deleted'
-              : 'Delete Poster'}
+              ? translate('filter.group.onlyUserImagesDeletable')
+              : translate('filter.group.deletePoster')}
           >
             <Icon path={mdiTrashCanOutline} size={1} />
           </Button>
@@ -103,7 +106,7 @@ const ImagesTab = ({ groupId }: Props) => {
 
         {imagesQuery.isSuccess && imagesQuery.data.length === 0 && (
           <div className="flex h-full items-center justify-center font-semibold">
-            No posters found for this group.
+            {translate('filter.group.noPosters')}
           </div>
         )}
 
@@ -132,7 +135,7 @@ const ImagesTab = ({ groupId }: Props) => {
                     <div
                       className="absolute top-0 right-0 z-10 rounded-bl-lg bg-panel-background-overlay p-2 text-panel-text-important"
                       data-tooltip-id="tooltip"
-                      data-tooltip-content="Preferred"
+                      data-tooltip-content={translate('common.preferred')}
                     >
                       <Icon path={mdiStarCircleOutline} size={1} />
                     </div>
@@ -154,13 +157,13 @@ const ImagesTab = ({ groupId }: Props) => {
 
       <ConfirmationPromptModal
         show={showDeleteConfirm}
-        title="Delete Poster"
+        title={translate('filter.group.deletePoster')}
         onConfirm={handleDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}
-        confirmText="Delete"
+        confirmText={translate('common.delete')}
         confirmButtonType="danger"
       >
-        Are you sure? This purges the image everywhere it is used.
+        {translate('filter.group.deletePosterConfirm')}
       </ConfirmationPromptModal>
     </div>
   );

@@ -4,6 +4,7 @@ import { Icon } from '@mdi/react';
 import Button from '@/components/Input/Button';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
 import ManagedFolder from '@/components/Settings/ManagedFolder';
+import { translate } from '@/core/i18n';
 import { useManagedFoldersQuery } from '@/core/react-query/managed-folder/queries';
 import { setStatus } from '@/core/slices/modals/managedFolder';
 import { useDispatch, useSelector } from '@/core/store';
@@ -13,7 +14,7 @@ import type { ManagedFolderType } from '@/core/types/api/managed-folder';
 const Options = ({ onClick }: { onClick: () => void }) => (
   <Button
     onClick={onClick}
-    tooltip="Add Folder"
+    tooltip={translate('common.addFolder')}
   >
     <Icon className="text-panel-icon-action" path={mdiFolderPlusOutline} size={1} />
   </Button>
@@ -28,14 +29,18 @@ const ManagedFolders = () => {
 
   return (
     <ShokoPanel
-      title="Managed Folders"
+      title={translate('dashboard.managedFolders.title')}
       options={<Options onClick={() => setManagedFolderModalStatus(true)} />}
       isFetching={managedFolderQuery.isPending}
       editMode={layoutEditMode}
       contentClassName={managedFolders.length > 2 && ('pr-4')}
     >
       {managedFolders.length === 0
-        ? <div className="mt-4 flex justify-center font-semibold" key="no-folders">No Managed Folders Added!</div>
+        ? (
+          <div className="mt-4 flex justify-center font-semibold" key="no-folders">
+            {translate('dashboard.managedFolders.empty')}
+          </div>
+        )
         : (
           <>
             <div className="border-b border-panel-border" />

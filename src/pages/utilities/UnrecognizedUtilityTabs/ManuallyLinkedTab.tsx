@@ -22,6 +22,7 @@ import ItemCount from '@/components/Utilities/ItemCount';
 import MenuButton from '@/components/Utilities/Unrecognized/MenuButton';
 import Title from '@/components/Utilities/Unrecognized/Title';
 import UtilitiesTable from '@/components/Utilities/UtilitiesTable';
+import { translate } from '@/core/i18n';
 import { useDeleteFileLinkMutation, useRescanFileMutation } from '@/core/react-query/file/mutations';
 import { resetQueries } from '@/core/react-query/queryClient';
 import {
@@ -53,7 +54,7 @@ const seriesColumns: UtilityHeaderType<SeriesType>[] = [
           target="_blank"
           rel="noreferrer noopener"
           className="cursor-pointer text-panel-text-primary"
-          aria-label="Open AniDB series page"
+          aria-label={translate('unrecognized.manuallyLinked.openAnidbSeries')}
           onClick={event =>
             event.stopPropagation()}
         >
@@ -107,7 +108,7 @@ const episodeColumns: UtilityHeaderType<EpisodeType>[] = [
           target="_blank"
           rel="noreferrer noopener"
           className="cursor-pointer text-panel-text-primary"
-          aria-label="Open AniDB episode page"
+          aria-label={translate('unrecognized.manuallyLinked.openAnidbEpisode')}
           onClick={event => event.stopPropagation()}
         >
           <div className="flex items-center gap-x-2 font-semibold text-panel-text-primary">
@@ -159,13 +160,17 @@ const Menu = (props: { selectedFileIds: number[], setSelectedRows: Updater<Recor
 
   return (
     <div className="relative box-border flex h-13 grow items-center rounded-lg border border-panel-border bg-panel-background-alt px-4 py-3">
-      <MenuButton onClick={handleRefresh} icon={mdiRefresh} name="Refresh" />
+      <MenuButton onClick={handleRefresh} icon={mdiRefresh} name={translate('common.refresh')} />
       <TransitionDiv className="ml-4 flex grow gap-x-4" show={selectedFileIds.length !== 0}>
-        <MenuButton onClick={rescanFiles} icon={mdiDatabaseSearchOutline} name="Rescan" />
+        <MenuButton
+          onClick={rescanFiles}
+          icon={mdiDatabaseSearchOutline}
+          name={translate('unrecognized.actions.rescan')}
+        />
         <MenuButton
           onClick={() => setSelectedRows({})}
           icon={mdiCloseCircleOutline}
-          name="Cancel Selection"
+          name={translate('common.cancelSelection')}
           highlightType="primary"
         />
       </TransitionDiv>
@@ -226,7 +231,7 @@ const ManuallyLinkedTab = () => {
 
   return (
     <>
-      <title>Manually Linked Files | Shoko</title>
+      <title>{translate('unrecognized.manuallyLinked.documentTitle')}</title>
       <TransitionDiv className="flex grow flex-col gap-y-6 overflow-y-auto">
         <ShokoPanel
           title={<Title />}
@@ -234,15 +239,15 @@ const ManuallyLinkedTab = () => {
             <ItemCount
               count={seriesCount}
               selected={selectedFileIds.length}
-              suffix="Series"
-              selectedSuffix={selectedFileIds.length === 1 ? 'File' : 'Files'}
+              suffix={translate('common.series')}
+              selectedSuffix={translate(selectedFileIds.length === 1 ? 'common.file' : 'common.files')}
             />
           }
         >
           <div className="flex items-center gap-x-3">
             <Input
               type="text"
-              placeholder="Search..."
+              placeholder={translate('common.searchEllipsis')}
               startIcon={mdiMagnify}
               id="search"
               value={search}
@@ -259,7 +264,7 @@ const ManuallyLinkedTab = () => {
                 loading={unlinkingInProgress}
               >
                 <Icon path={mdiLinkOff} size={1} />
-                Unlink
+                {translate('unrecognized.manuallyLinked.unlink')}
               </Button>
             </TransitionDiv>
           </div>
@@ -275,7 +280,7 @@ const ManuallyLinkedTab = () => {
 
             {!seriesQuery.isPending && seriesCount === 0 && (
               <div className="flex grow items-center justify-center text-lg font-semibold">
-                No series with manually linked files!
+                {translate('unrecognized.manuallyLinked.empty')}
               </div>
             )}
 
@@ -294,7 +299,11 @@ const ManuallyLinkedTab = () => {
           </div>
 
           <div className="flex w-1/2 overflow-y-auto rounded-md border border-panel-border bg-panel-background p-6">
-            {selectedSeries === 0 && <div className="m-auto text-lg font-semibold">Select Series to Populate</div>}
+            {selectedSeries === 0 && (
+              <div className="m-auto text-lg font-semibold">
+                {translate('unrecognized.manuallyLinked.selectSeries')}
+              </div>
+            )}
 
             {selectedSeries > 0 && episodesQuery.isPending && (
               <div className="flex grow items-center justify-center text-panel-text-primary">

@@ -4,6 +4,7 @@ import { map } from 'lodash';
 import MultiStateButton from '@/components/Input/MultiStateButton';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
 import TransitionDiv from '@/components/TransitionDiv';
+import { translate } from '@/core/i18n';
 import {
   useDashboardRecentlyAddedEpisodesQuery,
   useDashboardRecentlyAddedSeriesQuery,
@@ -59,7 +60,7 @@ const RecentlyImported = () => {
 
   return (
     <ShokoPanel
-      title="Recently Imported"
+      title={translate('dashboard.recentlyImported.title')}
       editMode={layoutEditMode}
       isFetching={recentlyImportedView === 'series' ? recentSeriesQuery.isPending : recentEpisodesQuery.isPending}
       options={
@@ -78,7 +79,7 @@ const RecentlyImported = () => {
       >
         {(!recentEpisodesQuery.data || recentEpisodesQuery.data.length === 0) && (
           <div className="flex size-full flex-col justify-center pb-10 text-center">
-            No Recently Imported Episodes!
+            {translate('dashboard.recentlyImported.emptyEpisodes')}
           </div>
         )}
 
@@ -94,7 +95,7 @@ const RecentlyImported = () => {
       >
         {(!recentSeriesQuery.data || recentSeriesQuery.data.length === 0) && (
           <div className="flex size-full flex-col justify-center pb-10 text-center">
-            No Recently Imported Series!
+            {translate('dashboard.recentlyImported.emptySeries')}
           </div>
         )}
 

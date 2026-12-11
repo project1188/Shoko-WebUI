@@ -10,6 +10,7 @@ import LanguageOrderList from '@/components/Settings/LanguageOrderList';
 import OrderList from '@/components/Settings/OrderList';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
 import TextSourceLabel from '@/components/Settings/TextSourceLabel';
+import { translate } from '@/core/i18n';
 import { getTextSourceOrder, getTextSources } from '@/core/react-query/metadata/helpers';
 import { useMetadataLinkSourcesQuery, useMetadataProvidersQuery } from '@/core/react-query/metadata/queries';
 import useSettingsContext from '@/hooks/useSettingsContext';
@@ -60,69 +61,69 @@ const CollectionSettings = () => {
       }))}
       onOrderChange={sources => handleSourceOrderChange(key, sources)}
       onAdd={() => setShowSourcesModal(key)}
-      addTooltip="Add Source"
+      addTooltip={translate('settings.collection.addSource')}
       isPending={linkSourcesQuery.isPending}
-      errorMessage={linkSourcesQuery.isError ? 'Failed to load metadata sources.' : undefined}
-      emptyStateMessage="No source set."
+      errorMessage={linkSourcesQuery.isError ? translate('settings.collection.sourcesLoadFailed') : undefined}
+      emptyStateMessage={translate('settings.collection.noSourceSet')}
     />
   );
 
   const exclusionMapping = {
     dissimilarTitles: {
       id: 'AllowDissimilarTitleExclusion',
-      name: 'Dissimilar Titles',
+      name: translate('settings.collection.relationDissimilarTitles'),
     },
     prequel: {
       id: 'prequel',
-      name: 'Prequel',
+      name: translate('settings.collection.relationPrequel'),
     },
     sequel: {
       id: 'sequel',
-      name: 'Sequel',
+      name: translate('settings.collection.relationSequel'),
     },
     ova: {
       id: 'ova',
-      name: 'OVA',
+      name: translate('settings.collection.relationOva'),
     },
     movie: {
       id: 'movie',
-      name: 'Movie',
+      name: translate('settings.collection.relationMovie'),
     },
     sameSetting: {
       id: 'same setting',
-      name: 'Same Setting',
+      name: translate('settings.collection.relationSameSetting'),
     },
     altSetting: {
       id: 'alternative setting',
-      name: 'Alternative Setting',
+      name: translate('settings.collection.relationAlternativeSetting'),
     },
     altVersion: {
       id: 'alternative version',
-      name: 'Alternative Version',
+      name: translate('settings.collection.relationAlternativeVersion'),
     },
     parentStory: {
       id: 'parent story',
-      name: 'Parent Story',
+      name: translate('settings.collection.relationParentStory'),
     },
     sideStory: {
       id: 'side story',
-      name: 'Side Story',
+      name: translate('settings.collection.relationSideStory'),
     },
     fullStory: {
       id: 'full story',
-      name: 'Full Story',
+      name: translate('settings.collection.relationFullStory'),
     },
     summary: {
       id: 'summary',
-      name: 'Summary',
+      name: translate('settings.collection.relationSummary'),
     },
     character: {
       id: 'character',
-      name: 'Character',
+      name: translate('settings.collection.relationCharacter'),
     },
     other: {
       id: 'other',
-      name: 'Other',
+      name: translate('settings.collection.relationOther'),
     },
   };
 
@@ -147,19 +148,18 @@ const CollectionSettings = () => {
 
   return (
     <>
-      <SettingsHeader title="Collection">
-        Set your preferred languages and sources for the titles and descriptions in your collection, and determine how
-        Shoko groups related series within your collection.
+      <SettingsHeader title={translate('settings.collection.title')}>
+        {translate('settings.collection.description')}
       </SettingsHeader>
 
       <div className="border-b border-panel-border" />
 
       {/* Language Settings */}
       <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">Language Options</div>
+        <div className="flex items-center font-semibold">{translate('settings.collection.languageOptions')}</div>
         <div className="flex flex-col gap-y-1">
           <Checkbox
-            label="Also Use Synonyms"
+            label={translate('settings.collection.alsoUseSynonyms')}
             id="LanguageUseSynonyms"
             isChecked={Language.UseSynonyms}
             onChange={event =>
@@ -171,28 +171,28 @@ const CollectionSettings = () => {
           />
           <div className="flex flex-col gap-y-3">
             <LanguageOrderList
-              label="Series Title Language"
+              label={translate('settings.collection.seriesTitleLanguage')}
               order={Language.SeriesTitleLanguageOrder}
               onAddLanguage={() => setShowLanguagesModal('Series')}
               onOrderChange={languages => handleLanguageOrderChange('SeriesTitleLanguageOrder', languages)}
             />
             {renderSourceOrder('SeriesTitleSourceOrder')}
             <LanguageOrderList
-              label="Episode Title Language"
+              label={translate('settings.collection.episodeTitleLanguage')}
               order={Language.EpisodeTitleLanguageOrder}
               onAddLanguage={() => setShowLanguagesModal('Episode')}
               onOrderChange={languages => handleLanguageOrderChange('EpisodeTitleLanguageOrder', languages)}
             />
             {renderSourceOrder('EpisodeTitleSourceOrder')}
             <LanguageOrderList
-              label="Description Language"
+              label={translate('settings.collection.descriptionLanguage')}
               order={Language.DescriptionLanguageOrder}
               onAddLanguage={() => setShowLanguagesModal('Description')}
               onOrderChange={languages => handleLanguageOrderChange('DescriptionLanguageOrder', languages)}
             />
             {renderSourceOrder('DescriptionSourceOrder')}
             <div className="text-sm opacity-65">
-              Titles and descriptions users add or pick always apply, whatever the source order.
+              {translate('settings.collection.userTitlesNote')}
             </div>
           </div>
         </div>
@@ -210,24 +210,24 @@ const CollectionSettings = () => {
 
       {/*   Relation Settings */}
       <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">Relation Options</div>
+        <div className="flex items-center font-semibold">{translate('settings.collection.relationOptions')}</div>
         <div className="flex flex-col gap-y-1">
           <Checkbox
             justify
-            label="Auto Group Series"
+            label={translate('settings.collection.autoGroupSeries')}
             id="auto-group-series"
             isChecked={AutoGroupSeries}
             onChange={event => setNewSettings({ ...newSettings, AutoGroupSeries: event.target.checked })}
           />
           <Checkbox
             justify
-            label="Determine Main Series Using Relation Weighing"
+            label={translate('settings.collection.relationWeighing')}
             id="auto-group-using-score"
             isChecked={AutoGroupSeriesUseScoreAlgorithm}
             onChange={event =>
               setNewSettings({ ...newSettings, AutoGroupSeriesUseScoreAlgorithm: event.target.checked })}
           />
-          Exclude following relations
+          {translate('settings.collection.excludeRelations')}
           <InsetPanel className="mt-2 flex flex-col gap-y-1.5 px-4 py-2">
             {keys(exclusionMapping).map((item: keyof typeof exclusionMapping) => (
               <Checkbox

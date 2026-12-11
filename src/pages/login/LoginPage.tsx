@@ -11,6 +11,7 @@ import Checkbox from '@/components/Input/Checkbox';
 import Input from '@/components/Input/Input';
 import ShokoIcon from '@/components/ShokoIcon';
 import ToastContainer from '@/components/ToastContainer';
+import { translate } from '@/core/i18n';
 import { useLoginMutation } from '@/core/react-query/auth/mutations';
 import { useRandomImageMetadataQuery } from '@/core/react-query/image/queries';
 import { useServerStatusQuery, useVersionQuery } from '@/core/react-query/init/queries';
@@ -86,7 +87,7 @@ const LoginPage = () => {
         onSuccess: () => {
           navigate(searchParams.get('redirectTo') ?? '/webui');
         },
-        onError: () => toast.error('Invalid Username or Password. Try again.'),
+        onError: () => toast.error(translate('login.toast.invalidCredentials')),
       },
     );
   };
@@ -102,7 +103,7 @@ const LoginPage = () => {
 
   return (
     <>
-      <title>Login | Shoko</title>
+      <title>{translate('login.title')}</title>
       <ToastContainer toastPosition="bottom-right" />
       <div className="relative flex h-screen w-screen flex-col items-center justify-center gap-y-2">
         <div className="flex flex-col items-center rounded-lg border border-panel-border bg-panel-background-transparent drop-shadow-md">
@@ -110,7 +111,7 @@ const LoginPage = () => {
             <div className="flex w-80 flex-col items-center gap-y-6 py-6">
               <ShokoIcon className="size-32" />
               <div className="flex flex-col gap-y-1 text-center font-semibold">
-                <span>Version</span>
+                <span>{translate('common.version')}</span>
                 <span>{parsedVersion}</span>
               </div>
             </div>
@@ -126,24 +127,24 @@ const LoginPage = () => {
                     autoFocus
                     id="username"
                     value={username}
-                    label="Username"
+                    label={translate('login.username')}
                     type="text"
-                    placeholder="Username"
+                    placeholder={translate('login.username')}
                     onChange={event =>
                       setUsername(event.target.value)}
                   />
                   <Input
                     id="password"
                     value={password}
-                    label="Password"
+                    label={translate('login.password')}
                     type="password"
-                    placeholder="Password"
+                    placeholder={translate('login.password')}
                     onChange={event =>
                       setPassword(event.target.value)}
                   />
                   <Checkbox
                     id="rememberUser"
-                    label="Remember Me"
+                    label={translate('login.rememberMe')}
                     isChecked={rememberUser}
                     onChange={event => setRememberUser(event.target.checked)}
                     className="font-semibold"
@@ -157,24 +158,25 @@ const LoginPage = () => {
                     loading={isLoginPending}
                     disabled={versionQuery.isFetching || username === ''}
                   >
-                    Login
+                    {translate('login.submit')}
                   </Button>
                 </form>
               )}
               {serverStatusQuery.data?.State === 'Waiting' && (
                 <div className="flex flex-col gap-y-6">
                   <div className="flex flex-col gap-y-4">
-                    <div>Welcome, and thank you for installing Shoko!</div>
+                    <div>{translate('login.firstTime.welcome')}</div>
                     <div>
-                      Before Shoko can begin organizing your anime collection, you&apos;ll need to go through the
-                      <span className="font-semibold text-panel-text-important">&nbsp;First Time Setup&nbsp;</span>
-                      process. This step lets you tailor Shoko according to your preferences, and is designed to be
-                      quick and straightforward, requiring only a few minutes of your time.
+                      {translate('login.firstTime.setupPrefix')}
+                      <span className="font-semibold text-panel-text-important">
+                        &nbsp;{translate('login.firstTime.setupHighlight')}&nbsp;
+                      </span>
+                      {translate('login.firstTime.setupSuffix')}
                     </div>
                     <div>
-                      Click&nbsp;
-                      <span className="font-semibold text-panel-text-important">Continue</span>
-                      &nbsp;below to proceed.
+                      {translate('login.firstTime.continuePrefix')}&nbsp;
+                      <span className="font-semibold text-panel-text-important">{translate('common.continue')}</span>
+                      &nbsp;{translate('login.firstTime.continueSuffix')}
                     </div>
                   </div>
                   <Button
@@ -182,7 +184,7 @@ const LoginPage = () => {
                     buttonType="primary"
                     className="py-2 font-semibold"
                   >
-                    Continue
+                    {translate('common.continue')}
                   </Button>
                 </div>
               )}
@@ -201,7 +203,7 @@ const LoginPage = () => {
                 {imageMetadataQuery.isError
                   ? 'One Piece'
                   : imageMetadataQuery.data?.Series === undefined
-                  ? 'Series Not Found'
+                  ? translate('login.art.seriesNotFound')
                   : (
                     <>
                       <span className="truncate" title={loginImage.seriesName}>{loginImage.seriesName}</span>
@@ -210,7 +212,7 @@ const LoginPage = () => {
                   )}
               </div>
             </div>
-            <div className="flex flex-row gap-x-6">
+            <div className="flex flex-row items-center gap-x-6">
               <a
                 href="https://discord.gg/vpeHDsg"
                 target="_blank"
@@ -218,7 +220,7 @@ const LoginPage = () => {
                 className="flex items-center gap-x-2 transition-colors hover:text-header-icon-primary"
               >
                 <Icon path={siDiscord.path} size={1} />
-                Discord
+                {translate('shell.discord')}
               </a>
               <a
                 href={docsUrl}
@@ -227,7 +229,7 @@ const LoginPage = () => {
                 className="flex items-center gap-x-2 transition-colors hover:text-header-icon-primary"
               >
                 <Icon path={mdiHelpCircleOutline} size={1} />
-                Docs
+                {translate('shell.docs')}
               </a>
               <a
                 href="https://github.com/ShokoAnime"
@@ -236,7 +238,7 @@ const LoginPage = () => {
                 className="flex items-center gap-x-2 transition-colors hover:text-header-icon-primary"
               >
                 <Icon path={mdiGithub} size={1} />
-                GitHub
+                {translate('shell.github')}
               </a>
             </div>
           </div>

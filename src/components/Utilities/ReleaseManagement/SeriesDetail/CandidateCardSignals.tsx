@@ -1,5 +1,7 @@
 import cx from 'classnames';
 
+import { translate } from '@/core/i18n';
+
 import type { ReleaseCandidateType } from '@/core/types/api/release-management';
 
 type Props = {
@@ -21,79 +23,109 @@ const CandidateCardSignals = ({ candidate }: Props) => (
   <div className="flex flex-col gap-y-1">
     <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-3 lg:grid-cols-4">
       <div>
-        Source:&nbsp;
-        <span className="font-semibold">{candidate.Source ?? 'Unknown'}</span>
+        {translate('utilities.candidateSignals.source')}
+        &nbsp;
+        <span className="font-semibold">{candidate.Source ?? translate('common.unknown')}</span>
       </div>
       <div>
-        Resolution:&nbsp;
-        <span className="font-semibold">{candidate.Resolution ?? 'Unknown'}</span>
+        {translate('utilities.candidateSignals.resolution')}
+        &nbsp;
+        <span className="font-semibold">{candidate.Resolution ?? translate('common.unknown')}</span>
       </div>
       <div>
-        Video:&nbsp;
-        <span className="font-semibold">{candidate.VideoCodec ?? 'Unknown'}</span>
+        {translate('utilities.candidateSignals.video')}
+        &nbsp;
+        <span className="font-semibold">{candidate.VideoCodec ?? translate('common.unknown')}</span>
       </div>
       <div>
-        Bit Depth:&nbsp;
+        {translate('utilities.candidateSignals.bitDepth')}
+        &nbsp;
         <span className="font-semibold">
-          {candidate.BitDepth > 0 ? `${candidate.BitDepth}-bit` : 'Unknown'}
+          {candidate.BitDepth > 0 ? `${candidate.BitDepth}-bit` : translate('common.unknown')}
         </span>
       </div>
       <div>
-        Audio:&nbsp;
-        <span className="font-semibold">{candidate.AudioCodec ?? 'Unknown'}</span>
+        {translate('utilities.candidateSignals.audio')}
+        &nbsp;
+        <span className="font-semibold">{candidate.AudioCodec ?? translate('common.unknown')}</span>
       </div>
       <div>
-        Audio Streams:&nbsp;
+        {translate('utilities.candidateSignals.audioStreams')}
+        &nbsp;
         <span className="font-semibold">{candidate.AudioStreamCount}</span>
       </div>
       <div>
-        Subtitle Streams:&nbsp;
+        {translate('utilities.candidateSignals.subtitleStreams')}
+        &nbsp;
         <span className="font-semibold">{candidate.SubtitleStreamCount}</span>
       </div>
       <div>
-        Version:&nbsp;
+        {translate('utilities.candidateSignals.version')}
+        &nbsp;
         <span className="font-semibold">
           v
           {candidate.Version > 0 ? candidate.Version : 1}
         </span>
       </div>
       <div>
-        Chaptered:&nbsp;
+        {translate('utilities.candidateSignals.chaptered')}
+        &nbsp;
         <span className="font-semibold">
-          {parseMixedFlag(candidate.IsChapteredMixed, 'Chaptered', 'Unchaptered', candidate.IsChaptered)}
+          {parseMixedFlag(
+            candidate.IsChapteredMixed,
+            translate('utilities.common.chaptered'),
+            translate('utilities.common.unchaptered'),
+            candidate.IsChaptered,
+          )}
         </span>
       </div>
       <div>
-        Censored:&nbsp;
+        {translate('utilities.candidateSignals.censored')}
+        &nbsp;
         <span
           className={cx(
             'font-semibold',
             candidate.IsCensored && !candidate.IsCensoredMixed && 'text-panel-text-warning',
           )}
         >
-          {parseMixedFlag(candidate.IsCensoredMixed, 'Censored', 'Uncensored', candidate.IsCensored)}
+          {parseMixedFlag(
+            candidate.IsCensoredMixed,
+            translate('utilities.common.censored'),
+            translate('utilities.common.uncensored'),
+            candidate.IsCensored,
+          )}
         </span>
       </div>
       <div>
-        Creditless:&nbsp;
+        {translate('utilities.candidateSignals.creditless')}
+        &nbsp;
         <span className="font-semibold">
-          {parseMixedFlag(candidate.IsCreditlessMixed, 'Creditless', 'Not Creditless', candidate.IsCreditless)}
+          {parseMixedFlag(
+            candidate.IsCreditlessMixed,
+            translate('utilities.common.creditless'),
+            translate('utilities.common.notCreditless'),
+            candidate.IsCreditless,
+          )}
         </span>
       </div>
-      {candidate.IsCorrupted && <div className="font-semibold text-panel-text-danger">Corrupted</div>}
+      {candidate.IsCorrupted && (
+        <div className="font-semibold text-panel-text-danger">{translate('utilities.common.corrupted')}</div>
+      )}
     </div>
 
     {((candidate.AudioLanguages?.length ?? 0) > 0 || (candidate.SubtitleLanguages?.length ?? 0) > 0) && (
       <div className="grid grid-cols-2 gap-x-6 text-sm">
         {(candidate.AudioLanguages?.length ?? 0) > 0 && (
           <div>
-            Audio Languages:&nbsp;
+            {translate('utilities.candidateSignals.audioLanguages')}
+            &nbsp;
             <span className="font-semibold">{candidate.AudioLanguages!.join(', ')}</span>
           </div>
         )}
         {(candidate.SubtitleLanguages?.length ?? 0) > 0 && (
           <div>
-            Subtitle Languages:&nbsp;
+            {translate('utilities.candidateSignals.subtitleLanguages')}
+            &nbsp;
             <span className="font-semibold">{candidate.SubtitleLanguages!.join(', ')}</span>
           </div>
         )}

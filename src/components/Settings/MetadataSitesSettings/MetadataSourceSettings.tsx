@@ -7,6 +7,7 @@ import Checkbox from '@/components/Input/Checkbox';
 import InsetPanel from '@/components/Panels/InsetPanel';
 import MetadataAutoLinkSettings from '@/components/Settings/MetadataSitesSettings/MetadataAutoLinkSettings';
 import MetadataProviderConfiguration from '@/components/Settings/MetadataSitesSettings/MetadataProviderConfiguration';
+import { translate } from '@/core/i18n';
 import { applyKindDrafts, withAutoLinkDraft, withKindDraft } from '@/core/react-query/metadata/draft';
 import { getEntityTypeName, getSourceKinds } from '@/core/react-query/metadata/helpers';
 import { useMetadataSourceProvidersQuery } from '@/core/react-query/metadata/queries';
@@ -61,18 +62,26 @@ const describeSuspension = ({ Kind, Reason }: SuspensionDetailsType) => {
 
 const getStatus = (status: MetadataSourceStatusType) => {
   if (!status.IsConfigured) {
-    return { className: 'text-panel-text-danger', label: 'Not Configured', reason: status.NotConfiguredReason };
+    return {
+      className: 'text-panel-text-danger',
+      label: translate('settings.metadata.status.notConfigured'),
+      reason: status.NotConfiguredReason,
+    };
   }
   if (status.IsPaused) {
     const suspensions = status.Suspensions.map(describeSuspension).join(' ');
     const resumes = status.ResumesAt ? `Resumes ${dayjs(status.ResumesAt).format('MMMM Do, HH:mm')}.` : null;
     return {
       className: 'text-panel-text-warning',
-      label: 'Suspended',
+      label: translate('settings.metadata.status.suspended'),
       reason: [suspensions || status.Reason, resumes].filter(Boolean).join(' '),
     };
   }
-  return { className: 'text-panel-text-important', label: 'Configured', reason: null };
+  return {
+    className: 'text-panel-text-important',
+    label: translate('settings.metadata.status.configured'),
+    reason: null,
+  };
 };
 
 const MetadataSourceSettings = ({ children, metadataDraft, setMetadataDraft, summary }: Props) => {
@@ -111,8 +120,16 @@ const MetadataSourceSettings = ({ children, metadataDraft, setMetadataDraft, sum
   };
 
   const renderProviderState = (provider: MetadataKindProviderType) => {
-    if (provider.isActive) return <span className="text-xs font-semibold text-panel-text-important">Active</span>;
-    if (provider.isEnabled) return <span className="text-xs font-semibold opacity-65">Standby</span>;
+    if (provider.isActive) {
+      return (
+        <span className="text-xs font-semibold text-panel-text-important">
+          {translate('settings.metadata.providerActive')}
+        </span>
+      );
+    }
+    if (provider.isEnabled) {
+      return <span className="text-xs font-semibold opacity-65">{translate('settings.metadata.providerStandby')}</span>;
+    }
     return null;
   };
 
@@ -156,7 +173,7 @@ const MetadataSourceSettings = ({ children, metadataDraft, setMetadataDraft, sum
       <div key={kind.entityType} className="flex flex-col gap-y-1">
         <div className="flex items-center gap-x-1">
           {kindName}
-          <span className="text-xs opacity-65">(Drag to Reorder)</span>
+          <span className="text-xs opacity-65">{translate('common.dragToReorder')}</span>
         </div>
         <div className="flex rounded-lg border border-panel-border px-3 py-1">
           <DnDList onDragEnd={result => handleReorder(kind, result)}>
@@ -193,14 +210,13 @@ const MetadataSourceSettings = ({ children, metadataDraft, setMetadataDraft, sum
       </div>
 
       <div className={cx('flex flex-col gap-y-2', isPending && 'pointer-events-none opacity-65')}>
-        <div>Providers</div>
+        <div>{translate('settings.metadata.providers')}</div>
         <InsetPanel className="flex flex-col gap-y-2 px-4 py-2">
           {kinds.map(renderKind)}
         </InsetPanel>
         <div className="text-sm opacity-65">
-          The kinds of entries the providers answer for.
-          {hasSharedKind
-            && ' Where several can, the first enabled one answers and the others stand by, taking over in order when it is turned off or removed. A suspended provider is not skipped.'}
+          {translate('settings.metadata.providersDescription')}
+          {hasSharedKind && ` ${translate('settings.metadata.providersDescriptionShared')}`}
         </div>
       </div>
 

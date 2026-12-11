@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 
 import { axios } from '@/core/axios';
+import { translate } from '@/core/i18n';
 import { imageEntityLabels } from '@/core/react-query/image-management/helpers';
 import { invalidateQueries } from '@/core/react-query/queryClient';
 import toast from '@/core/toast';
@@ -34,10 +35,10 @@ export const useOverrideSeriesTitleMutation = (seriesId: number) =>
   useMutation({
     mutationFn: (Title: string) => axios.post(`Series/${seriesId}/OverrideTitle`, { Title }),
     onSuccess: (_) => {
-      toast.success('Name updated successfully!');
+      toast.success(translate('messages.series.nameUpdated'));
       invalidateQueries(['series', seriesId, 'data']);
     },
-    onError: () => toast.error('Name could not be updated!'),
+    onError: () => toast.error(translate('messages.series.nameUpdateFailed')),
   });
 
 export const useRefreshAniDBSeriesMutation = () =>
@@ -59,29 +60,29 @@ export const useRefreshSeriesAniDBInfoMutation = (seriesId: number) =>
   useMutation({
     mutationFn: (params: RefreshSeriesAniDBInfoRequestType) =>
       axios.post(`Series/${seriesId}/AniDB/Refresh`, null, { params }),
-    onSuccess: () => toast.success('AniDB refresh queued!'),
+    onSuccess: () => toast.success(translate('messages.series.anidbRefreshQueued')),
   });
 
 export const useRehashSeriesFilesMutation = (seriesId: number) =>
   useMutation({
     mutationFn: () => axios.post(`Series/${seriesId}/File/Rehash`),
-    onSuccess: () => toast.success('Series files rehash queued!'),
+    onSuccess: () => toast.success(translate('messages.series.rehashQueued')),
   });
 
 export const useRescanSeriesFilesMutation = (seriesId: number) =>
   useMutation({
     mutationFn: () => axios.post(`Series/${seriesId}/File/Rescan`),
-    onSuccess: () => toast.success('Series files rescan queued!'),
+    onSuccess: () => toast.success(translate('messages.series.rescanQueued')),
   });
 
 export const useVoteSeriesMutation = (seriesId: number) =>
   useMutation({
     mutationFn: (rating: number) => axios.post(`Series/${seriesId}/Vote`, { Value: rating, MaxValue: 10 }),
     onSuccess: (_) => {
-      toast.success('Voted!');
+      toast.success(translate('messages.series.voted'));
       invalidateQueries(['series', seriesId, 'data']);
     },
-    onError: () => toast.error('Failed to vote!'),
+    onError: () => toast.error(translate('messages.series.voteFailed')),
   });
 
 export const useWatchSeriesEpisodesMutation = (seriesId: number) =>
@@ -89,17 +90,18 @@ export const useWatchSeriesEpisodesMutation = (seriesId: number) =>
     mutationFn: (params: WatchSeriesEpisodesRequestType) =>
       axios.post(`Series/${seriesId}/Episode/Watched`, null, { params }),
     onSuccess: (_, { value }) => {
-      toast.success(`Episodes marked as ${value ? 'watched' : 'unwatched'}!`);
+      toast.success(translate(value ? 'messages.series.watched' : 'messages.series.unwatched'));
       invalidateQueries(['series', seriesId, 'data']);
       invalidateQueries(['series', seriesId, 'episodes']);
     },
-    onError: (_, { value }) => toast.error(`Failed to mark episodes as ${value ? 'watched' : 'unwatched'}!`),
+    onError: (_, { value }) =>
+      toast.error(translate(value ? 'messages.series.watchFailed' : 'messages.series.unwatchFailed')),
   });
 
 export const useAutoSearchTmdbMatchMutation = (seriesId: number) =>
   useMutation({
     mutationFn: () => axios.post(`Series/${seriesId}/TMDB/Action/AutoSearch`),
-    onSuccess: () => toast.success('TMDB auto-search queued!'),
+    onSuccess: () => toast.success(translate('messages.series.tmdbAutoSearchQueued')),
   });
 
 export const useRefreshSeriesTMDBInfoMutation = (seriesId: number) =>
@@ -109,7 +111,7 @@ export const useRefreshSeriesTMDBInfoMutation = (seriesId: number) =>
         axios.post(`Series/${seriesId}/TMDB/Show/Action/Refresh`, {}),
         axios.post(`Series/${seriesId}/TMDB/Movie/Action/Refresh`, {}),
       ]),
-    onSuccess: () => toast.success('TMDB refresh queued!'),
+    onSuccess: () => toast.success(translate('messages.series.tmdbRefreshQueued')),
   });
 
 export const useUpdateSeriesTMDBImagesMutation = (seriesId: number) =>
@@ -119,13 +121,13 @@ export const useUpdateSeriesTMDBImagesMutation = (seriesId: number) =>
         axios.post(`Series/${seriesId}/TMDB/Show/Action/DownloadImages`, { force }),
         axios.post(`Series/${seriesId}/TMDB/Movie/Action/DownloadImages`, { force }),
       ]),
-    onSuccess: () => toast.success('TMDB image download queued!'),
+    onSuccess: () => toast.success(translate('messages.series.tmdbImagesQueued')),
   });
 
 export const useRelocateSeriesFilesMutation = (seriesId: number) =>
   useMutation({
     mutationFn: () => axios.post(`Series/${seriesId}/File/Relocate`),
-    onSuccess: () => toast.success('Series files renamed/moved!'),
+    onSuccess: () => toast.success(translate('messages.series.filesRelocated')),
   });
 
 export const useUploadSeriesImageMutation = () =>

@@ -3,6 +3,7 @@ import { useOutletContext } from 'react-router';
 
 import Button from '@/components/Input/Button';
 import TransitionDiv from '@/components/TransitionDiv';
+import { translate } from '@/core/i18n';
 import { useLoginMutation } from '@/core/react-query/auth/mutations';
 import { useCompleteSetupMutation } from '@/core/react-query/init/mutations';
 import { useServerStatusQuery } from '@/core/react-query/init/queries';
@@ -62,17 +63,15 @@ const StartServer = () => {
     <>
       <title>First Run &gt; Start Server | Shoko</title>
       <TransitionDiv className="flex max-w-152 flex-col justify-center gap-y-6">
-        <div className="text-xl font-semibold">Start Server</div>
-        <div className="text-justify">
-          On this page you can try and start the server, startup progress will be reported below. After the startup and
-          database creation process is complete you will be able to setup managed folders.
-        </div>
+        <div className="text-xl font-semibold">{translate('firstRun.step.startServer')}</div>
+        <div className="text-justify">{translate('firstRun.startServer.description')}</div>
         <div className="flex flex-col">
           <div className="flex gap-x-2">
-            <span className="font-semibold">Status:</span>
+            <span className="font-semibold">{translate('common.status')}:</span>
             {serverStatusQuery.data?.State === 'Started'
-              ? <span className="font-semibold">Started!</span>
-              : (serverStatusQuery.data?.StartupMessage ?? <span className="font-semibold">Not Started!</span>)}
+              ? <span className="font-semibold">{translate('firstRun.startServer.started')}</span>
+              : (serverStatusQuery.data?.StartupMessage
+                ?? <span className="font-semibold">{translate('firstRun.startServer.notStarted')}</span>)}
           </div>
           <div className="mt-24 flex items-center justify-center">
             {pollingInterval === 0
@@ -80,7 +79,7 @@ const StartServer = () => {
                 || serverStatusQuery.data?.State === 'Waiting')
               && (
                 <Button onClick={() => handleStart()} buttonType="primary" className="w-64 py-2 font-semibold">
-                  Start Server
+                  {translate('firstRun.step.startServer')}
                 </Button>
               )}
           </div>

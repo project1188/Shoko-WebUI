@@ -5,6 +5,7 @@ import { reduce } from 'lodash';
 
 import BackgroundImagePlaceholderDiv from '@/components/BackgroundImagePlaceholderDiv';
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import { getMainPoster } from '@/core/util';
 import useEditGroupCallback from '@/hooks/collection/useEditGroupCallback';
@@ -38,6 +39,9 @@ const PosterViewItem = ({ isSeries = false, item }: Props) => {
   const routeLink = useRouteLink(item);
   const editSeriesModalCallback = useEditSeriesCallback(item);
   const editGroupModalCallback = useEditGroupCallback(item);
+  const editTooltip = (isSeries || item.Size === 1)
+    ? translate('collection.list.editSeries')
+    : translate('collection.list.editGroup');
 
   return (
     <div
@@ -57,7 +61,7 @@ const PosterViewItem = ({ isSeries = false, item }: Props) => {
                 ? (
                   <Icon
                     data-tooltip-id="tooltip"
-                    data-tooltip-content="All files have been watched"
+                    data-tooltip-content={translate('collection.poster.allWatched')}
                     path={mdiCheckboxMarkedCircleOutline}
                     size={1}
                     className="text-panel-icon-important"
@@ -66,7 +70,7 @@ const PosterViewItem = ({ isSeries = false, item }: Props) => {
                 : (
                   <Icon
                     data-tooltip-id="tooltip"
-                    data-tooltip-content="Series does not have files"
+                    data-tooltip-content={translate('collection.poster.noFiles')}
                     path={mdiFileDocumentRemoveOutline}
                     size={1}
                     className="text-panel-icon-warning"
@@ -78,7 +82,7 @@ const PosterViewItem = ({ isSeries = false, item }: Props) => {
             <Button
               className="pointer-events-auto h-fit"
               onClick={(isSeries || item.Size === 1) ? editSeriesModalCallback : editGroupModalCallback}
-              tooltip={(isSeries || item.Size === 1) ? 'Edit Series' : 'Edit Group'}
+              tooltip={editTooltip}
             >
               <Icon path={mdiPencilCircleOutline} size="2rem" />
             </Button>
@@ -86,7 +90,7 @@ const PosterViewItem = ({ isSeries = false, item }: Props) => {
           {showGroupIndicator && !isSeries && groupCount > 1 && (
             <div className="absolute bottom-4 left-3 flex w-[90%] justify-center rounded-lg bg-panel-background-overlay py-2 text-sm font-semibold text-panel-text opacity-100 transition-opacity group-hover:opacity-0">
               {groupCount}
-              &nbsp;Series
+              &nbsp;{translate('collection.countLabel.series')}
             </div>
           )}
         </BackgroundImagePlaceholderDiv>

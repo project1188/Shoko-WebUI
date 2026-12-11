@@ -8,6 +8,7 @@ import { siDiscord } from 'simple-icons';
 import Button from '@/components/Input/Button';
 import ShokoIcon from '@/components/ShokoIcon';
 import ToastContainer from '@/components/ToastContainer';
+import { translate } from '@/core/i18n';
 import { useServerStatusQuery, useVersionQuery } from '@/core/react-query/init/queries';
 import { emptyMetadataDraft, isMetadataDraftEmpty, saveMetadataDraft } from '@/core/react-query/metadata/draft';
 import { usePatchSettingsMutation } from '@/core/react-query/settings/mutations';
@@ -108,19 +109,19 @@ const FirstRunPage = () => {
             <div className="flex flex-col items-center gap-y-4">
               <ShokoIcon className="size-32" />
               <div className="flex items-center gap-x-2 font-semibold">
-                Version:&nbsp;
+                {translate('common.version')}:&nbsp;
                 {parsedVersion}
               </div>
             </div>
 
             <div className="-mt-48 flex grow flex-col justify-center gap-y-4 p-4">
-              <MenuItem text="Acknowledgement" id="acknowledgement" />
-              <MenuItem text="Local Account" id="local-account" />
-              <MenuItem text="AniDB Account" id="anidb-account" />
-              <MenuItem text="Metadata Sources" id="metadata-sources" />
-              <MenuItem text="Start Server" id="start-server" />
-              <MenuItem text="Managed Folders" id="managed-folders" />
-              <MenuItem text="Data Collection" id="data-collection" />
+              <MenuItem text={translate('firstRun.step.acknowledgement')} id="acknowledgement" />
+              <MenuItem text={translate('firstRun.step.localAccount')} id="local-account" />
+              <MenuItem text={translate('firstRun.step.anidbAccount')} id="anidb-account" />
+              <MenuItem text={translate('firstRun.step.metadataSources')} id="metadata-sources" />
+              <MenuItem text={translate('firstRun.step.startServer')} id="start-server" />
+              <MenuItem text={translate('firstRun.step.managedFolders')} id="managed-folders" />
+              <MenuItem text={translate('firstRun.step.dataCollection')} id="data-collection" />
             </div>
 
             <div className="flex w-full flex-col gap-y-4 font-semibold">
@@ -129,16 +130,15 @@ const FirstRunPage = () => {
                 className="flex items-center justify-center gap-x-1 py-2"
                 onClick={() => window.open('https://discord.gg/vpeHDsg', '_blank')}
               >
-                Get Help on&nbsp;
                 <Icon path={siDiscord.path} size={0.75} />
-                &nbsp;Discord
+                &nbsp;{translate('firstRun.getHelpOnDiscord')}
               </Button>
               <Button
                 buttonType="primary"
                 className="py-2"
                 onClick={() => window.open(docsUrl, '_blank')}
               >
-                Documentation
+                {translate('firstRun.documentation')}
               </Button>
             </div>
           </div>

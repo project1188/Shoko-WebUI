@@ -7,6 +7,7 @@ import cx from 'classnames';
 import Button from '@/components/Input/Button';
 import Input from '@/components/Input/Input';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { invalidateQueries } from '@/core/react-query/queryClient';
 import { useSeriesUserTagsSetQuery } from '@/core/react-query/series/queries';
 import {
@@ -44,9 +45,9 @@ const CustomTagModal = ({ onClose, seriesId, show }: Props) => {
   const changed = mode === 'edit' && selectedTag
     && (selectedTag.Name !== tagName || selectedTag.Description !== tagDesc);
 
-  let subHeader = 'Add/Remove Tags';
-  if (mode === 'edit') subHeader = 'Edit Tags';
-  if (mode === 'create') subHeader = 'Create Tag';
+  let subHeader = translate('filter.customTag.addRemoveMode');
+  if (mode === 'edit') subHeader = translate('filter.customTag.editMode');
+  if (mode === 'create') subHeader = translate('filter.customTag.createMode');
 
   const handleTagNameChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (lockedControls) return;
@@ -164,7 +165,9 @@ const CustomTagModal = ({ onClose, seriesId, show }: Props) => {
     if (mode === 'create') {
       return (
         <>
-          <Button key="add-cancel" onClick={handleCancel} buttonType="secondary" className="px-6 py-2">Cancel</Button>
+          <Button key="add-cancel" onClick={handleCancel} buttonType="secondary" className="px-6 py-2">
+            {translate('common.cancel')}
+          </Button>
           <Button
             key="add-confirm"
             onClick={handleCreate}
@@ -172,7 +175,7 @@ const CustomTagModal = ({ onClose, seriesId, show }: Props) => {
             disabled={!canCreate}
             className="px-6 py-2"
           >
-            Create
+            {translate('common.create')}
           </Button>
         </>
       );
@@ -187,11 +190,13 @@ const CustomTagModal = ({ onClose, seriesId, show }: Props) => {
             disabled={!selectedTag}
             className="px-6 py-2"
           >
-            Delete
+            {translate('common.delete')}
           </Button>
-          <Button key="edit-cancel" onClick={handleCancel} buttonType="secondary" className="px-6 py-2">Cancel</Button>
+          <Button key="edit-cancel" onClick={handleCancel} buttonType="secondary" className="px-6 py-2">
+            {translate('common.cancel')}
+          </Button>
           <Button key="edit-save" onClick={handleSave} buttonType="primary" disabled={!changed} className="px-6 py-2">
-            Save
+            {translate('common.save')}
           </Button>
         </>
       );
@@ -200,10 +205,10 @@ const CustomTagModal = ({ onClose, seriesId, show }: Props) => {
       return (
         <>
           <Button key="remove-cancel" onClick={handleCancel} buttonType="secondary" className="px-6 py-2">
-            Cancel
+            {translate('common.cancel')}
           </Button>
           <Button key="remove" onClick={handleRemove} buttonType="danger" disabled={!selectedTag} className="px-6 py-2">
-            Remove
+            {translate('common.remove')}
           </Button>
         </>
       );
@@ -211,14 +216,20 @@ const CustomTagModal = ({ onClose, seriesId, show }: Props) => {
     if (selectedTag) {
       return (
         <>
-          <Button key="add-cancel" onClick={handleCancel} buttonType="secondary" className="px-6 py-2">Cancel</Button>
+          <Button key="add-cancel" onClick={handleCancel} buttonType="secondary" className="px-6 py-2">
+            {translate('common.cancel')}
+          </Button>
           <Button key="add" onClick={handleAdd} buttonType="primary" disabled={!selectedTag} className="px-6 py-2">
-            Add
+            {translate('common.add')}
           </Button>
         </>
       );
     }
-    return <Button key="cancel" onClick={handleCancel} buttonType="secondary" className="px-6 py-2">Close</Button>;
+    return (
+      <Button key="cancel" onClick={handleCancel} buttonType="secondary" className="px-6 py-2">
+        {translate('common.close')}
+      </Button>
+    );
   }, [
     activeTagSet,
     canCreate,
@@ -244,7 +255,7 @@ const CustomTagModal = ({ onClose, seriesId, show }: Props) => {
     <ModalPanel
       show={show}
       onRequestClose={handleClose}
-      header="Custom Tags"
+      header={translate('filter.customTag.title')}
       size="sm"
       overlayClassName="!z-[90]"
       subHeader={subHeader}
@@ -252,13 +263,17 @@ const CustomTagModal = ({ onClose, seriesId, show }: Props) => {
       <div className="flex grow flex-col gap-y-2">
         <div className="flex justify-between">
           <div className="mb-2 font-semibold">
-            Available Tags
+            {translate('filter.customTag.availableTags')}
           </div>
           <div className="flex gap-x-2">
-            <Button onClick={handleEditModeToggle} disabled={!!mode} tooltip="Edit Tags">
+            <Button onClick={handleEditModeToggle} disabled={!!mode} tooltip={translate('filter.customTag.editMode')}>
               <Icon className="text-panel-icon-action" path={mdiPencilCircleOutline} size={1} />
             </Button>
-            <Button onClick={handleCreateModeToggle} disabled={!!mode} tooltip="Create Tag">
+            <Button
+              onClick={handleCreateModeToggle}
+              disabled={!!mode}
+              tooltip={translate('filter.customTag.createMode')}
+            >
               <Icon className="text-panel-icon-action" path={mdiPlusCircleOutline} size={1} />
             </Button>
           </div>
@@ -290,7 +305,7 @@ const CustomTagModal = ({ onClose, seriesId, show }: Props) => {
       </div>
       <div>
         <div className="mb-2 font-semibold">
-          Name
+          {translate('common.name')}
         </div>
         <Input
           id="tag-name"
@@ -305,7 +320,7 @@ const CustomTagModal = ({ onClose, seriesId, show }: Props) => {
       </div>
       <div>
         <div className="mb-2 font-semibold">
-          Description
+          {translate('common.description')}
         </div>
         <Input
           id="tag-desc"

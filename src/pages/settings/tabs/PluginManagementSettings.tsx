@@ -13,6 +13,7 @@ import InstalledSection from '@/components/Settings/PluginManagement/Sections/In
 import RepositoriesSection from '@/components/Settings/PluginManagement/Sections/RepositoriesSection';
 import UpdatesSection from '@/components/Settings/PluginManagement/Sections/UpdatesSection';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import { translate } from '@/core/i18n';
 import useNavigateVoid from '@/hooks/useNavigateVoid';
 
 const sections = [
@@ -39,14 +40,14 @@ const PluginManagementSettings = () => {
   return (
     <>
       <SettingsHeader
-        title="Plugin Management"
+        title={translate('plugins.management.title')}
         actions={
-          <Button onClick={toggleSettingsModal} tooltip="Settings">
+          <Button onClick={toggleSettingsModal} tooltip={translate('plugins.management.settingsTooltip')}>
             <Icon className="text-panel-icon-action" path={mdiCogOutline} size={1} />
           </Button>
         }
       >
-        Manage plugin repositories, browse plugin packages, review installed plugins, and manually apply updates.
+        {translate('plugins.management.description')}
       </SettingsHeader>
 
       <div className="border-b border-panel-border" />
@@ -62,7 +63,7 @@ const PluginManagementSettings = () => {
         type="text"
         value={query}
         onChange={event => setQuery(event.target.value)}
-        placeholder="Search plugins and repositories"
+        placeholder={translate('plugins.management.searchPlaceholder')}
         startIcon={mdiMagnify}
       />
 

@@ -5,6 +5,7 @@ import { filter, map, pull } from 'lodash';
 import Button from '@/components/Input/Button';
 import Select from '@/components/Input/Select';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { updateLeafValue } from '@/core/slices/collection';
 import { useDispatch } from '@/core/store';
 
@@ -108,8 +109,8 @@ const MultiValueCriteriaModal = ({ catalogEntry, node, onClose, onRemove, show }
       fullHeight
     >
       <Select id="match" onChange={handleMatchChange} value={match}>
-        <option value="Or">Match Any</option>
-        <option value="And">Match All</option>
+        <option value="Or">{translate('filter.criteria.matchAny')}</option>
+        <option value="And">{translate('filter.criteria.matchAll')}</option>
       </Select>
       <div className="flex grow basis-0 overflow-y-auto rounded-lg bg-panel-input p-4">
         <div className="flex w-full flex-col gap-y-2 overflow-y-auto bg-panel-input">
@@ -127,7 +128,7 @@ const MultiValueCriteriaModal = ({ catalogEntry, node, onClose, onRemove, show }
         </div>
       </div>
       <div className="flex grow flex-col gap-y-4">
-        <div className="font-semibold">Selected Values</div>
+        <div className="font-semibold">{translate('filter.criteria.selectedValues')}</div>
         <div className="flex grow basis-0 overflow-y-auto rounded-lg bg-panel-input p-4">
           <div className="flex w-full flex-col gap-y-2 overflow-y-auto bg-panel-input">
             {map([...selectedDisplayValues, ...unsavedValues], value => (
@@ -145,13 +146,15 @@ const MultiValueCriteriaModal = ({ catalogEntry, node, onClose, onRemove, show }
         </div>
       </div>
       <div className="flex justify-end gap-x-3 font-semibold">
-        <Button onClick={handleCancel} buttonType="secondary" className="px-6 py-2">Cancel</Button>
+        <Button onClick={handleCancel} buttonType="secondary" className="px-6 py-2">
+          {translate('common.cancel')}
+        </Button>
         <Button
           onClick={handleSave}
           buttonType="primary"
           className="px-6 py-2"
         >
-          Save
+          {translate('common.save')}
         </Button>
       </div>
     </ModalPanel>

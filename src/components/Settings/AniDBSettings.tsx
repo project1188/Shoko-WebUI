@@ -3,6 +3,7 @@ import type { ChangeEventHandler, ReactNode } from 'react';
 import Checkbox from '@/components/Input/Checkbox';
 import InputSmall from '@/components/Input/InputSmall';
 import SelectSmall from '@/components/Input/SelectSmall';
+import { translate } from '@/core/i18n';
 
 import type { SettingsAnidbMyListType } from '@/core/types/api/settings';
 import type { SettingsContextType } from '@/core/types/context';
@@ -77,30 +78,30 @@ const AniDBSettings = (props: Props) => {
 
   return (
     <>
-      <Section title="Download Options" isFirstRun={isFirstRun}>
+      <Section title={translate('settings.anidb.downloadOptions')} isFirstRun={isFirstRun}>
         <Checkbox
           justify
-          label="Character Images"
+          label={translate('settings.anidb.characterImages')}
           id="DownloadCharacters"
           isChecked={DownloadCharacters}
           onChange={handleInputChange}
         />
         <Checkbox
           justify
-          label="Creator Images"
+          label={translate('settings.anidb.creatorImages')}
           id="DownloadCreators"
           isChecked={DownloadCreators}
           onChange={handleInputChange}
         />
         <Checkbox
           justify
-          label="Always Download Related Anime"
+          label={translate('settings.anidb.downloadRelatedAnime')}
           id="DownloadRelatedAnime"
           isChecked={DownloadRelatedAnime}
           onChange={handleInputChange}
         />
         <div className="flex items-center justify-between transition-opacity">
-          Related Depth
+          <div>{translate('settings.anidb.relatedDepth')}</div>
           <InputSmall
             id="MaxRelationDepth"
             value={MaxRelationDepth}
@@ -112,72 +113,72 @@ const AniDBSettings = (props: Props) => {
           />
         </div>
       </Section>
-      <Section title="MyList Options" isFirstRun={isFirstRun}>
+      <Section title={translate('settings.anidb.myListOptions')} isFirstRun={isFirstRun}>
         <Checkbox
           justify
-          label="Add Files"
+          label={translate('settings.anidb.addFiles')}
           id="AddFiles"
           isChecked={AddFiles}
           onChange={handleMyListChange}
         />
         <Checkbox
           justify
-          label="Read Watched"
+          label={translate('settings.anidb.readWatched')}
           id="ReadWatched"
           isChecked={ReadWatched}
           onChange={handleMyListChange}
         />
         <Checkbox
           justify
-          label="Read Unwatched"
+          label={translate('settings.anidb.readUnwatched')}
           id="ReadUnwatched"
           isChecked={ReadUnwatched}
           onChange={handleMyListChange}
         />
         <Checkbox
           justify
-          label="Set Watched"
+          label={translate('settings.anidb.setWatched')}
           id="SetWatched"
           isChecked={SetWatched}
           onChange={handleMyListChange}
         />
         <Checkbox
           justify
-          label="Set Unwatched"
+          label={translate('settings.anidb.setUnwatched')}
           id="SetUnwatched"
           isChecked={SetUnwatched}
           onChange={handleMyListChange}
         />
         <SelectSmall
-          label="Storage State"
+          label={translate('settings.anidb.storageState')}
           id="StorageState"
           value={StorageState}
           onChange={handleMyListChange}
         >
-          <option value="Unknown">Unknown</option>
-          <option value="HDD">HDD</option>
-          <option value="Disk">Disk</option>
-          <option value="Deleted">Deleted</option>
-          <option value="Remote">Remote</option>
+          <option value="Unknown">{translate('settings.anidb.storageUnknown')}</option>
+          <option value="HDD">{translate('settings.anidb.storageHdd')}</option>
+          <option value="Disk">{translate('settings.anidb.storageDisk')}</option>
+          <option value="Deleted">{translate('settings.anidb.storageDeleted')}</option>
+          <option value="Remote">{translate('settings.anidb.storageRemote')}</option>
         </SelectSmall>
         <SelectSmall
-          label="Delete Action"
+          label={translate('settings.anidb.deleteAction')}
           id="DeleteType"
           value={DeleteType}
           onChange={handleMyListChange}
         >
-          <option value="Delete">Delete File (AniDB)</option>
-          <option value="DeleteLocalOnly">Delete File (Local)</option>
-          <option value="MarkDeleted">Mark Deleted</option>
-          <option value="MarkExternalStorage">Mark External (CD/DVD)</option>
-          <option value="MarkUnknown">Mark Unknown</option>
-          <option value="MarkDisk">DVD/BD</option>
+          <option value="Delete">{translate('settings.anidb.deleteFileAnidb')}</option>
+          <option value="DeleteLocalOnly">{translate('settings.anidb.deleteFileLocal')}</option>
+          <option value="MarkDeleted">{translate('settings.anidb.markDeleted')}</option>
+          <option value="MarkExternalStorage">{translate('settings.anidb.markExternal')}</option>
+          <option value="MarkUnknown">{translate('settings.anidb.markUnknown')}</option>
+          <option value="MarkDisk">{translate('settings.anidb.dvdBluRay')}</option>
         </SelectSmall>
       </Section>
-      <Section title="Update Options" isFirstRun={isFirstRun}>
+      <Section title={translate('settings.anidb.updateOptions')} isFirstRun={isFirstRun}>
         <Checkbox
           justify
-          label="Handle Moved Files"
+          label={translate('settings.anidb.handleMovedFiles')}
           id="Notification_HandleMovedFiles"
           isChecked={Notification_HandleMovedFiles}
           onChange={handleInputChange}

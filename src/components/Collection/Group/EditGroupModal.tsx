@@ -7,6 +7,7 @@ import ImagesTab from '@/components/Collection/Group/EditGroupTabs/ImagesTab';
 import NameTab from '@/components/Collection/Group/EditGroupTabs/NameTab';
 import SeriesTab from '@/components/Collection/Group/EditGroupTabs/SeriesTab';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { setGroupId } from '@/core/slices/modals/editGroup';
 import { useDispatch, useSelector } from '@/core/store';
 
@@ -53,7 +54,7 @@ const EditGroupModal = () => {
     <ModalPanel
       show={groupId !== -1}
       onRequestClose={onClose}
-      header="Edit Group"
+      header={translate('filter.group.editGroup')}
       size="lg"
       noPadding
       noGap

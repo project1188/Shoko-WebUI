@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 
 import BackgroundImagePlaceholderDiv from '@/components/BackgroundImagePlaceholderDiv';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
+import { translate } from '@/core/i18n';
 import { dayjs, getMainPoster } from '@/core/util';
 
 import type { SeriesType } from '@/core/types/api/series';
@@ -45,7 +46,7 @@ const TimelineItem = ({ series }: { series: SeriesType }) => {
 
 const TimelineSidebar = ({ isFetching, series }: { isFetching: boolean, series: SeriesType[] }) => (
   <ShokoPanel
-    title="Timeline"
+    title={translate('collection.timeline.title')}
     className="sticky top-24 ml-6 h-[calc(100vh-18rem)]! w-106"
     contentClassName="gap-y-3"
     isFetching={isFetching}

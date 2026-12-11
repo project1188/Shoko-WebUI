@@ -1,6 +1,7 @@
 import { isAxiosError } from 'axios';
 import { toNumber } from 'lodash';
 
+import { translate } from '@/core/i18n';
 import { convertTimeSpanToMs, dayjs, padNumber } from '@/core/util';
 
 import type {
@@ -42,6 +43,8 @@ export const daysOfWeek: DayOfWeekValues[] = [
   'Sunday',
 ];
 
+const plural = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'}`;
+
 export const MINUTES_PER_DAY = 1440;
 
 /** The largest interval a trigger takes, in minutes: 366 days. */
@@ -58,8 +61,6 @@ export const minutesToTimeSpan = (minutes: number) => {
   const time = `${padNumber(Math.floor((minutes % MINUTES_PER_DAY) / 60))}:${padNumber(minutes % 60)}:00`;
   return days > 0 ? `${days}.${time}` : time;
 };
-
-const plural = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'}`;
 
 /** Whole minutes in words, e.g. "1 day 6 hours". */
 export const describeMinutes = (minutes: number) => {
@@ -150,21 +151,23 @@ export const formatRunTime = (time: string) => dayjs(time).format(RUN_TIME_FORMA
 // Without a next run time, the triggers have no time of their own (start-up, the queue being cleared), or there are
 // none.
 export const describeNextRun = (nextRunAt: string | null, triggersText: string) => {
-  if (!nextRunAt) return triggersText || 'Manual only';
-  return dayjs(nextRunAt).isBefore(dayjs()) ? 'Due now' : formatRunTime(nextRunAt);
+  if (!nextRunAt) return triggersText || translate('plugins.scheduledActions.describe.manualOnly');
+  return dayjs(nextRunAt).isBefore(dayjs())
+    ? translate('plugins.scheduledActions.describe.dueNow')
+    : formatRunTime(nextRunAt);
 };
 
 export const getStateBadge = (action: ScheduledActionType) => {
   switch (action.State) {
     case 'Waiting':
-      return { className: 'text-panel-text-warning', label: 'Waiting in Queue' };
+      return { className: 'text-panel-text-warning', label: translate('plugins.scheduledActions.status.waiting') };
     case 'Running':
       return {
         className: 'text-panel-text-primary',
         label: action.Progress === null ? 'Running' : `Running ${Math.round(action.Progress)}%`,
       };
     case 'CancellationRequested':
-      return { className: 'text-panel-text-danger', label: 'Cancelling' };
+      return { className: 'text-panel-text-danger', label: translate('plugins.scheduledActions.status.cancelling') };
     default:
       return null;
   }

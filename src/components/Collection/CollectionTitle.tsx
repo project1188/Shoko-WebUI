@@ -3,6 +3,7 @@ import { mdiChevronRight } from '@mdi/js';
 import { Icon } from '@mdi/react';
 import cx from 'classnames';
 
+import { translate } from '@/core/i18n';
 import { resetFilter } from '@/core/slices/collection';
 import { useDispatch } from '@/core/store';
 
@@ -28,7 +29,7 @@ const CollectionTitle = ({ count, filterActive, filterName, groupName, searchQue
         to="/webui/collection"
         className={cx((filterName ?? groupName ?? filterActive) ? 'text-panel-text-primary' : 'pointer-events-none')}
       >
-        Collection
+        {translate('shell.nav.collection')}
       </Link>
       {groupName && (
         <>
@@ -58,14 +59,14 @@ const CollectionTitle = ({ count, filterActive, filterName, groupName, searchQue
       {filterActive && (
         <>
           <Icon className="flex-none" path={mdiChevronRight} size={1} />
-          Filtered
+          {translate('collection.title.filtered')}
         </>
       )}
       {searchQuery && (
         <>
           <Icon className="flex-none" path={mdiChevronRight} size={1} />
           <span className="flex-none">
-            Search Results
+            {translate('collection.title.searchResults')}
           </span>
         </>
       )}

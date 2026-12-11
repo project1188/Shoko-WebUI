@@ -12,6 +12,7 @@ import EditGroupModal from '@/components/Collection/Group/EditGroupModal';
 import EditSeriesModal from '@/components/Collection/Series/EditSeriesModal';
 import TimelineSidebar from '@/components/Collection/TimelineSidebar';
 import TitleOptions from '@/components/Collection/TitleOptions';
+import { translate } from '@/core/i18n';
 import {
   useAllFilterExpressionsQuery,
   useFilterQuery,
@@ -141,7 +142,7 @@ const Collection = () => {
       // Without the catalog, every leaf would fail its lookup and get misclassified as
       // permanently unsupported instead of just not being ready yet - refuse to parse
       // rather than silently corrupting the loaded tree.
-      toast.error('Could not load filter expressions, try again.');
+      toast.error(translate('collection.toast.filterExpressionsLoadFailed'));
       return;
     }
     dispatch(setTree(parseFilterTree(filterQuery.data.Expression, catalogQuery.data)));
@@ -267,7 +268,7 @@ const Collection = () => {
 
   return (
     <>
-      <title>{`${isSeries ? groupQuery?.data?.Name : 'Collection'} | Shoko`}</title>
+      <title>{`${isSeries ? groupQuery?.data?.Name : translate('shell.nav.collection')} | Shoko`}</title>
       <div className="flex grow flex-col gap-y-6">
         <div className="sticky -top-6 z-10 flex items-center justify-between rounded-lg border border-panel-border bg-panel-background p-6">
           <CollectionTitle

@@ -4,6 +4,7 @@ import { useRouteError } from 'react-router';
 import ShokoMascot from '@/../images/shoko_mascot.png';
 import Button from '@/components/Input/Button';
 import Events from '@/core/events';
+import { translate } from '@/core/i18n';
 import { useVersionQuery } from '@/core/react-query/init/queries';
 import { useUpdateWebuiMutation } from '@/core/react-query/webui/mutations';
 import { useDispatch } from '@/core/store';
@@ -45,11 +46,13 @@ const ErrorBoundary = ({ error, resetError }: { error?: Error, resetError?: () =
 
   return (
     <>
-      <title>Error! | Shoko</title>
+      <title>{translate('generic.errorBoundary.title')}</title>
       <div className="relative flex grow items-center justify-center overflow-hidden p-6">
         <div className="z-20 flex h-full max-w-225.75 flex-col items-center justify-center gap-y-4 overflow-y-auto md:gap-y-6">
-          <div className="text-4xl text-panel-text md:text-5xl">Congratulations!</div>
-          <div className="text-2xl text-panel-text md:text-2xl">You Broke The Web UI!</div>
+          <div className="text-4xl text-panel-text md:text-5xl">{translate('generic.errorBoundary.headline')}</div>
+          <div className="text-2xl text-panel-text md:text-2xl">
+            {translate('generic.errorBoundary.subheadline')}
+          </div>
           <pre className="flex max-h-100 max-w-full flex-col overflow-y-auto rounded-lg border border-panel-border bg-panel-input p-4 whitespace-pre-wrap md:p-6">
             {routeError?.status === 404
               ? (
@@ -57,12 +60,12 @@ const ErrorBoundary = ({ error, resetError }: { error?: Error, resetError?: () =
                   {routeError.error.message}
                   <br />
                   <br />
-                  Check the URL and try again.
+                  {translate('generic.errorBoundary.checkUrl')}
                 </>
               )
               : (
                 <>
-                  The information below is absolutely (maybe) useless!
+                  {translate('generic.errorBoundary.uselessInfo')}
                   <br />
                   <br />
                   {error ? `${error.message}\n${error.stack}` : routeError.data}
@@ -76,22 +79,26 @@ const ErrorBoundary = ({ error, resetError }: { error?: Error, resetError?: () =
                 className="px-4 py-2 drop-shadow-md"
                 buttonType="primary"
               >
-                Go back home
+                {translate('generic.errorBoundary.goHome')}
               </Button>
             )
             : (
               <>
                 <div className="flex flex-col gap-y-4">
-                  <div>Lets get you back into the Web UI.</div>
+                  <div>{translate('generic.errorBoundary.recoverIntro')}</div>
                   <div>
-                    If you are seeing this page after updating, select&nbsp;
-                    <span className="font-semibold text-panel-text-important">Force Update to Stable Web UI</span>
-                    , otherwise select&nbsp;
-                    <span className="font-semibold text-panel-text-important">Logout of Web UI</span>
-                    &nbsp;to clear local storage.
+                    {translate('generic.errorBoundary.updateHintBefore')}&nbsp;
+                    <span className="font-semibold text-panel-text-important">
+                      {translate('generic.errorBoundary.forceStable')}
+                    </span>
+                    {translate('generic.errorBoundary.updateHintBetween')}&nbsp;
+                    <span className="font-semibold text-panel-text-important">
+                      {translate('generic.errorBoundary.logout')}
+                    </span>
+                    &nbsp;{translate('generic.errorBoundary.updateHintAfter')}
                   </div>
                   <div>
-                    Still need help? Hop on our&nbsp;
+                    {translate('generic.errorBoundary.helpBefore')}&nbsp;
                     <a
                       href="https://discord.gg/vpeHDsg"
                       target="_blank"
@@ -100,7 +107,7 @@ const ErrorBoundary = ({ error, resetError }: { error?: Error, resetError?: () =
                     >
                       Discord
                     </a>
-                    &nbsp;server and provide the above error.
+                    &nbsp;{translate('generic.errorBoundary.helpAfter')}
                   </div>
                 </div>
                 <div className="flex flex-col gap-y-2 md:flex-row md:gap-x-4">
@@ -110,7 +117,7 @@ const ErrorBoundary = ({ error, resetError }: { error?: Error, resetError?: () =
                     buttonType="primary"
                     loading={updateChannel === 'Stable' && isUpdateWebuiPending}
                   >
-                    Force update to Stable Web UI
+                    {translate('generic.errorBoundary.forceStableButton')}
                   </Button>
 
                   {versionQuery.data?.Server.ReleaseChannel !== 'Stable' && (
@@ -120,7 +127,7 @@ const ErrorBoundary = ({ error, resetError }: { error?: Error, resetError?: () =
                       buttonType="primary"
                       loading={updateChannel === 'Dev' && isUpdateWebuiPending}
                     >
-                      Force update to Dev Web UI
+                      {translate('generic.errorBoundary.forceDevButton')}
                     </Button>
                   )}
 
@@ -129,7 +136,7 @@ const ErrorBoundary = ({ error, resetError }: { error?: Error, resetError?: () =
                     className="px-4 py-2 drop-shadow-md"
                     buttonType="primary"
                   >
-                    Logout of Web UI
+                    {translate('generic.errorBoundary.logout')}
                   </Button>
                 </div>
               </>
@@ -138,7 +145,7 @@ const ErrorBoundary = ({ error, resetError }: { error?: Error, resetError?: () =
 
         <img
           src={ShokoMascot}
-          alt="mascot"
+          alt={translate('generic.errorBoundary.mascotAlt')}
           className="absolute -right-36 -bottom-40 z-10 opacity-30"
         />
       </div>

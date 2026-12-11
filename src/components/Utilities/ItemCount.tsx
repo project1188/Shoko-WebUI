@@ -1,3 +1,5 @@
+import { translate } from '@/core/i18n';
+
 type Props = {
   count: number;
   selected?: number;
@@ -13,7 +15,7 @@ const ItemCount = ({ count, selected, selectedSuffix, suffix }: Props) => (
         &nbsp;
       </span>
       {suffix && suffix}
-      {!suffix && (count === 1 ? 'File' : 'Files')}
+      {!suffix && translate(count === 1 ? 'common.file' : 'common.files')}
     </span>
     {(selected ?? 0) > 0 && (
       <>
@@ -24,7 +26,7 @@ const ItemCount = ({ count, selected, selectedSuffix, suffix }: Props) => (
             &nbsp;
           </span>
           {selectedSuffix && `${selectedSuffix} `}
-          Selected
+          {translate('common.selected')}
         </span>
       </>
     )}

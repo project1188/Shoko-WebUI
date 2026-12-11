@@ -8,6 +8,7 @@ import { Badge } from '@/components/Badge';
 import Button from '@/components/Input/Button';
 import InsetPanel from '@/components/Panels/InsetPanel';
 import PluginInstallModal from '@/components/Settings/PluginManagement/Dialogs/PluginInstallModal';
+import { translate } from '@/core/i18n';
 import { useCheckPluginPackageUpdatesMutation } from '@/core/react-query/plugin-package/mutations';
 import { usePluginPackageUpdatesQuery } from '@/core/react-query/plugin-package/queries';
 import toast from '@/core/toast';
@@ -41,9 +42,9 @@ const UpdatesSection = ({ query }: Props) => {
   if (pluginUpdatesQuery.isError) {
     return (
       <InsetPanel className="flex flex-col gap-y-2 p-6">
-        <div className="text-lg font-semibold">Updates unavailable</div>
+        <div className="text-lg font-semibold">{translate('plugins.updates.unavailable')}</div>
         <div className="opacity-65">
-          Plugin update data could not be loaded.
+          {translate('plugins.updates.loadFailed')}
         </div>
       </InsetPanel>
     );
@@ -57,19 +58,19 @@ const UpdatesSection = ({ query }: Props) => {
           buttonSize="normal"
           onClick={() =>
             checkUpdates({ forceSync: true, performUpgrade: false }, {
-              onSuccess: () => toast.success('Update check complete'),
-              onError: () => toast.error('Failed to check for updates'),
+              onSuccess: () => toast.success(translate('plugins.updates.checkComplete')),
+              onError: () => toast.error(translate('plugins.updates.checkFailed')),
             })}
           loading={isPending}
         >
-          Check For Updates
+          {translate('plugins.updates.check')}
         </Button>
       </div>
 
       {pluginUpdates.length === 0
         ? (
           <InsetPanel className="p-6">
-            No plugin updates are currently available.
+            {translate('plugins.updates.none')}
           </InsetPanel>
         )
         : (
@@ -82,7 +83,7 @@ const UpdatesSection = ({ query }: Props) => {
                       {update.Name}
                       {update.Latest.Release.IsInstalled && (
                         <Badge className="bg-panel-text-warning text-button-primary-text">
-                          Restart required
+                          {translate('plugins.management.restartRequired')}
                         </Badge>
                       )}
                     </div>
@@ -101,7 +102,7 @@ const UpdatesSection = ({ query }: Props) => {
                     }}
                     disabled={update.Latest.Release.IsInstalled}
                   >
-                    Upgrade
+                    {translate('plugins.install.upgrade')}
                   </Button>
                 </div>
               </InsetPanel>

@@ -8,6 +8,7 @@ import GroupTab from '@/components/Collection/Series/EditSeriesTabs/GroupTab';
 import NameTab from '@/components/Collection/Series/EditSeriesTabs/NameTab';
 import UpdateActionsTab from '@/components/Collection/Series/EditSeriesTabs/UpdateActionsTab';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { setSeriesId } from '@/core/slices/modals/editSeries';
 import { useDispatch, useSelector } from '@/core/store';
 
@@ -57,7 +58,14 @@ const EditSeriesModal = () => {
   const [activeTab, setActiveTab] = useState('name');
 
   return (
-    <ModalPanel show={seriesId !== -1} onRequestClose={onClose} header="Edit Series" size="md" noPadding noGap>
+    <ModalPanel
+      show={seriesId !== -1}
+      onRequestClose={onClose}
+      header={translate('series.edit.title')}
+      size="md"
+      noPadding
+      noGap
+    >
       <div className="flex h-104 flex-row gap-x-6 p-6">
         <div className="flex shrink-0 gap-y-6 font-semibold">
           <div className="flex flex-col gap-y-1">

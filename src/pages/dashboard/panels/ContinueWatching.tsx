@@ -1,6 +1,7 @@
 import { map } from 'lodash';
 
 import ShokoPanel from '@/components/Panels/ShokoPanel';
+import { translate } from '@/core/i18n';
 import { useDashboardContinueWatchingQuery } from '@/core/react-query/dashboard/queries';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import { useSelector } from '@/core/store';
@@ -15,15 +16,15 @@ const ContinueWatching = () => {
 
   return (
     <ShokoPanel
-      title="Continue Watching"
+      title={translate('dashboard.continueWatching.title')}
       isFetching={continueWatchingQuery.isPending}
       editMode={layoutEditMode}
       contentClassName="!flex-row gap-x-6"
     >
       {(!continueWatchingQuery.data || continueWatchingQuery.data.length === 0) && (
         <div className="flex size-full flex-col justify-center gap-y-2 pb-10 text-center">
-          <div>No Episodes In Progress.</div>
-          <div>Stop An Episode During Playback To Populate This Section.</div>
+          <div>{translate('dashboard.episodesInProgress.empty')}</div>
+          <div>{translate('dashboard.episodesInProgress.emptyHint')}</div>
         </div>
       )}
 

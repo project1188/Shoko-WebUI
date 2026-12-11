@@ -8,6 +8,7 @@ import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import InputSmall from '@/components/Input/InputSmall';
 import SelectSmall from '@/components/Input/SelectSmall';
+import { translate } from '@/core/i18n';
 import {
   MINUTES_PER_DAY,
   daysOfWeek,
@@ -75,7 +76,7 @@ const TriggerEditor = ({ errors, id, minimumMinutes, onChange, onRemove, trigger
     >
       <div className="flex items-center justify-between">
         <span className="font-semibold">{triggerTypes[trigger.Type]?.label ?? trigger.Type}</span>
-        <Button onClick={onRemove} tooltip="Remove Trigger">
+        <Button onClick={onRemove} tooltip={translate('plugins.triggerEditor.remove')}>
           <Icon className="text-panel-icon-action" path={mdiMinusCircleOutline} size={1} />
         </Button>
       </div>
@@ -83,7 +84,7 @@ const TriggerEditor = ({ errors, id, minimumMinutes, onChange, onRemove, trigger
       {hasInterval && (
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between gap-x-2">
-            Every
+            {translate('plugins.triggerEditor.every')}
             <div className="flex items-center gap-x-2">
               <InputSmall
                 id={`${id}-interval`}
@@ -121,7 +122,7 @@ const TriggerEditor = ({ errors, id, minimumMinutes, onChange, onRemove, trigger
             <Checkbox
               key={day}
               id={`${id}-${day}`}
-              label={day.slice(0, 3)}
+              label={day}
               labelRight
               isChecked={selectedDays.includes(day)}
               onChange={event => toggleDayOfWeek(day, event.target.checked)}
@@ -133,7 +134,7 @@ const TriggerEditor = ({ errors, id, minimumMinutes, onChange, onRemove, trigger
       {fields.includes('daysOfMonth') && (
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between gap-x-2">
-            Days of the Month
+            {translate('plugins.triggerEditor.daysOfMonth')}
             <InputSmall
               id={`${id}-days-of-month`}
               type="text"
@@ -147,15 +148,14 @@ const TriggerEditor = ({ errors, id, minimumMinutes, onChange, onRemove, trigger
             />
           </div>
           <div className="text-xs opacity-65">
-            1 to 31 from the start of the month, or -1 to -31 from its end (-1 is the last day). A day a month does not
-            have is skipped that month.
+            {translate('plugins.triggerEditor.daysOfMonthHelp')}
           </div>
         </div>
       )}
 
       {fields.includes('timeOfDay') && (
         <div className="flex items-center justify-between gap-x-2">
-          At (Server Time)
+          {translate('plugins.triggerEditor.atServerTime')}
           <InputSmall
             id={`${id}-time`}
             type="time"

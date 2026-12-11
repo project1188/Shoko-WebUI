@@ -9,6 +9,7 @@ import prettyBytes from 'pretty-bytes';
 import Button from '@/components/Input/Button';
 import { buttonSizeClasses, buttonTypeClasses } from '@/components/Input/Button.utils';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useUploadGroupImageMutation } from '@/core/react-query/group/mutations';
 import { useUploadSeriesImageMutation } from '@/core/react-query/series/mutations';
 import toast from '@/core/toast';
@@ -44,7 +45,7 @@ const ImageUploadModal = ({ id, imageType, onClose, show, type }: ImageUploadMod
   const selectFile = (selectedFile?: File) => {
     if (!selectedFile) return;
     if (!selectedFile.type.startsWith('image/')) {
-      toast.error('Only image files are supported.');
+      toast.error(translate('collection.imageUpload.onlyImages'));
       return;
     }
     if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -95,7 +96,7 @@ const ImageUploadModal = ({ id, imageType, onClose, show, type }: ImageUploadMod
             onClick={onClose}
             disabled={isPending}
           >
-            Cancel
+            {translate('common.cancel')}
           </Button>
           <Button
             buttonType="primary"
@@ -104,7 +105,7 @@ const ImageUploadModal = ({ id, imageType, onClose, show, type }: ImageUploadMod
             loading={isPending}
             onClick={handleUpload}
           >
-            Upload
+            {translate('common.upload')}
           </Button>
         </div>
       }
@@ -129,7 +130,7 @@ const ImageUploadModal = ({ id, imageType, onClose, show, type }: ImageUploadMod
             <>
               <img
                 src={previewUrl!}
-                alt="Preview"
+                alt={translate('collection.imageUpload.previewAlt')}
                 className="max-h-96 max-w-full rounded-lg object-contain"
               />
               <div className="text-sm font-bold">
@@ -140,11 +141,11 @@ const ImageUploadModal = ({ id, imageType, onClose, show, type }: ImageUploadMod
           : (
             <>
               <Icon path={mdiImagePlusOutline} size={2} className="text-panel-text-primary" />
-              <p className="text-lg font-semibold">Drag &amp; drop an image here</p>
+              <p className="text-lg font-semibold">{translate('collection.imageUpload.dropHere')}</p>
             </>
           )}
 
-        <div className="font-semibold">or</div>
+        <div className="font-semibold">{translate('collection.imageUpload.or')}</div>
 
         <label
           className={cx(
@@ -153,7 +154,7 @@ const ImageUploadModal = ({ id, imageType, onClose, show, type }: ImageUploadMod
             buttonSizeClasses.small,
           )}
         >
-          Browse
+          {translate('collection.imageUpload.browse')}
           <input
             type="file"
             accept="image/*"

@@ -10,6 +10,7 @@ import Input from '@/components/Input/Input';
 import ModalPanel from '@/components/Panels/ModalPanel';
 import AniDbRulesModal from '@/components/Utilities/Unrecognized/AniDbRulesModal';
 import { ANIDB_RULES_SNOOZE_KEY, anidbPrompts } from '@/components/Utilities/Unrecognized/AniDbRulesModal.constants';
+import { translate } from '@/core/i18n';
 import { useRescanFileMutation } from '@/core/react-query/file/mutations';
 import { useSeriesAniDBSearchQuery } from '@/core/react-query/series/queries';
 import { useSelector } from '@/core/store';
@@ -28,7 +29,7 @@ const Title = ({ count, step, stepCount }: { count: number, step: number, stepCo
   <div className="flex items-center gap-x-0.5 font-semibold">
     <div className="flex flex-col gap-y-1">
       <div className="flex text-xl">
-        Add Series to AniDB
+        {translate('unrecognized.avdump.addSeriesTitle')}
       </div>
       <div className="flex text-base font-semibold">
         Step &nbsp;
@@ -41,7 +42,7 @@ const Title = ({ count, step, stepCount }: { count: number, step: number, stepCo
     <div className="flex gap-x-1">
       <div className="text-panel-text-important">{count < 0 ? '-' : count}</div>
       &nbsp;
-      {count === 1 ? 'File' : 'Files'}
+      {translate(count === 1 ? 'common.file' : 'common.files')}
     </div>
   </div>
 );
@@ -84,7 +85,7 @@ const AvDumpSeriesSelectModal = ({ fileIds, links, onClose, show }: Props) => {
   };
 
   const handleCopy = () => {
-    copyToClipboard(ed2kLinks, 'ED2K hashes')
+    copyToClipboard(ed2kLinks, translate('unrecognized.ed2kHash'))
       .then(() => setActiveStep(step => step + 1))
       .catch((error) => {
         console.error(error);
@@ -157,18 +158,14 @@ const AvDumpSeriesSelectModal = ({ fileIds, links, onClose, show }: Props) => {
           <>
             <StepDescription>
               {copyFailed
-                ? (
-                  'Manually copy the ED2K hashes from the box below, then proceed to the next step.'
-                )
-                : (
-                  'Click the rightmost button below to copy the ED2K hashes for use in the next step.'
-                )}
+                ? translate('unrecognized.avdump.manualCopy')
+                : translate('unrecognized.avdump.clickCopy')}
             </StepDescription>
             <div className="flex grow rounded-lg border border-panel-border bg-panel-input p-4">
               <div className="flex h-58 flex-col gap-y-1 overflow-y-auto rounded-lg bg-panel-input pr-4 break-all">
                 {links.length
                   ? links.map(link => <div key={`link-${link.split('|')[4]}`}>{link}</div>)
-                  : <div>No files selected.</div>}
+                  : <div>{translate('unrecognized.avdump.noFiles')}</div>}
               </div>
             </div>
             <div className="flex justify-end gap-x-2.5">
@@ -177,7 +174,7 @@ const AvDumpSeriesSelectModal = ({ fileIds, links, onClose, show }: Props) => {
                 className="flex items-center justify-center px-4 py-2"
                 onClick={() => onClose(false)}
               >
-                Cancel
+                {translate('common.cancel')}
               </Button>
               {copyFailed || !links.length
                 ? (
@@ -186,7 +183,7 @@ const AvDumpSeriesSelectModal = ({ fileIds, links, onClose, show }: Props) => {
                     className="flex items-center justify-center px-4 py-2"
                     onClick={handleNextStep}
                   >
-                    Next Step
+                    {translate('unrecognized.avdump.nextStep')}
                   </Button>
                 )
                 : (
@@ -195,7 +192,7 @@ const AvDumpSeriesSelectModal = ({ fileIds, links, onClose, show }: Props) => {
                     className="flex items-center justify-center px-4 py-2"
                     onClick={handleCopy}
                   >
-                    Copy ED2K Hashes
+                    {translate('unrecognized.avdump.copyHashes')}
                   </Button>
                 )}
             </div>
@@ -204,15 +201,14 @@ const AvDumpSeriesSelectModal = ({ fileIds, links, onClose, show }: Props) => {
         {activeStep === 2 && (
           <>
             <StepDescription>
-              Search for a series using the provided search, then click on a result to add the copied hashes to AniDB.
-              Once all files have been dumped, you&apos;ll be able to click the &apos;Rescan Files &apos; button.
+              {translate('unrecognized.avdump.searchHint')}
             </StepDescription>
             <div className="flex flex-col gap-y-2">
               <Input
                 id="search"
                 value={searchText}
                 type="text"
-                placeholder="Search..."
+                placeholder={translate('common.searchEllipsis')}
                 onChange={event => setSearchText(event.target.value)}
                 startIcon={mdiMagnify}
               />
@@ -231,18 +227,18 @@ const AvDumpSeriesSelectModal = ({ fileIds, links, onClose, show }: Props) => {
                           onClick={() => handleMassAddClick(`${getAnidbAnimeLink(result.ID)}/release/add`)}
                           data-tooltip-id="tooltip"
                           className="line-clamp-1 text-left transition-colors hover:text-panel-text-primary"
-                          data-tooltip-content="Mass Add"
+                          data-tooltip-content={translate('unrecognized.avdump.massAdd')}
                         >
                           {result.Title}
                         </button>
                         <a
                           href={getAnidbAnimeLink(result.ID)}
-                          aria-label="Check Series"
+                          aria-label={translate('unrecognized.avdump.checkSeries')}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="items-center text-panel-text-primary"
                           data-tooltip-id="tooltip"
-                          data-tooltip-content="Check Series"
+                          data-tooltip-content={translate('unrecognized.avdump.checkSeries')}
                         >
                           <Icon path={mdiOpenInNew} size={0.833} />
                         </a>
@@ -257,7 +253,7 @@ const AvDumpSeriesSelectModal = ({ fileIds, links, onClose, show }: Props) => {
                 className="flex items-center justify-center px-4 py-2"
                 onClick={handlePreviousStep}
               >
-                Previous Step
+                {translate('unrecognized.avdump.previousStep')}
               </Button>
               <Button
                 buttonType="primary"
@@ -265,7 +261,7 @@ const AvDumpSeriesSelectModal = ({ fileIds, links, onClose, show }: Props) => {
                 disabled={!clickedLink || dumpInProgress}
                 onClick={rescanFiles}
               >
-                Rescan Files
+                {translate('unrecognized.avdump.rescanFiles')}
               </Button>
             </div>
           </>
@@ -278,7 +274,7 @@ const AvDumpSeriesSelectModal = ({ fileIds, links, onClose, show }: Props) => {
         show={showAniDbRulesModal}
         stepDescription={
           <StepDescription>
-            Review these AniDB file submission rules before opening the mass-add page.
+            {translate('unrecognized.anidbRules.reviewHint')}
           </StepDescription>
         }
       />

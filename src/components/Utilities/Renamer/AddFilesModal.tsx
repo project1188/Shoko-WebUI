@@ -10,6 +10,7 @@ import InputSmall from '@/components/Input/InputSmall';
 import ModalPanel from '@/components/Panels/ModalPanel';
 import AddFilesSeriesList from '@/components/Utilities/Renamer/AddFilesSeriesList';
 import { axios } from '@/core/axios';
+import { translate } from '@/core/i18n';
 import { useFilteredSeriesInfiniteQuery } from '@/core/react-query/filter/queries';
 import queryClient from '@/core/react-query/queryClient';
 import { addFiles } from '@/core/slices/utilities/renamer';
@@ -105,17 +106,17 @@ const AddFilesModal = ({ onClose, show }: Props) => {
         setSearch('');
         setPageSize(10);
       }}
-      header="Add Files"
+      header={translate('renamer.addFiles.title')}
       size="sm"
       noGap
     >
       <div className="flex flex-col gap-y-8">
         <div className="flex flex-col gap-y-4">
-          <div className="font-semibold">One Click Options</div>
+          <div className="font-semibold">{translate('renamer.addFiles.oneClickOptions')}</div>
           <div className="border-b border-panel-border" />
           <div className="flex flex-col gap-y-2">
             <div className="flex items-center justify-between">
-              <div className="text-sm font-semibold">Entire Collection</div>
+              <div className="text-sm font-semibold">{translate('renamer.addFiles.entireCollection')}</div>
               <Button
                 onClick={addEntireCollection}
               >
@@ -123,7 +124,7 @@ const AddFilesModal = ({ onClose, show }: Props) => {
               </Button>
             </div>
             <div className="flex items-center justify-between">
-              <div className="text-sm font-semibold">Recently Imported Files</div>
+              <div className="text-sm font-semibold">{translate('renamer.addFiles.recentlyImported')}</div>
               <div className="flex items-center gap-x-2">
                 <InputSmall
                   id="pageSize"
@@ -144,13 +145,13 @@ const AddFilesModal = ({ onClose, show }: Props) => {
         </div>
 
         <div className="flex flex-col gap-y-4">
-          <div className="font-semibold">Select Series</div>
+          <div className="font-semibold">{translate('renamer.addFiles.selectSeries')}</div>
           <div className="border-b border-panel-border" />
           <div className="flex flex-col gap-y-4">
             <Input
               id="search"
               type="text"
-              placeholder="Search..."
+              placeholder={translate('common.searchEllipsis')}
               startIcon={mdiMagnify}
               value={search}
               onChange={event => setSearch(event.target.value)}

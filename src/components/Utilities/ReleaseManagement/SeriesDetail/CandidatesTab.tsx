@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { mdiAlertOutline } from '@mdi/js';
 import { Icon } from '@mdi/react';
 
+import { translate } from '@/core/i18n';
 import { typeOrder } from '@/core/utilities/releaseManagementHelpers';
 
 import CandidateCard from './CandidateCard';
@@ -72,7 +73,7 @@ const CandidatesTab = ({ primaryCandidate, series, setPrimaryCandidate }: Props)
   if (series.Candidates.length === 0) {
     return (
       <div className="flex grow items-center justify-center">
-        The series does not have any candidates
+        {translate('utilities.candidates.none')}
       </div>
     );
   }
@@ -82,15 +83,14 @@ const CandidatesTab = ({ primaryCandidate, series, setPrimaryCandidate }: Props)
       {allCandidatesLackReleaseInfo && (
         <div className="flex items-center gap-2 rounded-lg border border-panel-text-warning bg-panel-background-alt p-3 text-sm text-panel-text-warning">
           <Icon path={mdiAlertOutline} size={0.8333} />
-          No release info available - rankings are estimates based on technical metadata only.
+          {translate('utilities.candidates.noReleaseInfo')}
         </div>
       )}
 
       {!series.HasRedundantCandidates && !primaryCandidate?.Key && (
         <div className="flex items-center gap-2 rounded-lg border border-panel-text-warning bg-panel-background-alt p-3 text-sm">
           <Icon path={mdiAlertOutline} size={0.8333} className="shrink-0 text-panel-text-warning" />
-          No candidates are fully redundant - manual review recommended. Use &ldquo;Select as primary&rdquo; to reorder
-          candidates.
+          {translate('utilities.candidates.noRedundant')}
         </div>
       )}
 

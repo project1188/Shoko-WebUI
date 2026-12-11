@@ -31,6 +31,7 @@ import FilesSummary from '@/components/Utilities/FilesSummary';
 import ItemCount from '@/components/Utilities/ItemCount';
 import MenuButton from '@/components/Utilities/Unrecognized/MenuButton';
 import UtilitiesTable from '@/components/Utilities/UtilitiesTable';
+import { translate } from '@/core/i18n';
 import { useEpisodeAniDBQuery } from '@/core/react-query/episode/queries';
 import {
   useDeleteFilesMutation,
@@ -149,24 +150,40 @@ const Menu = (
             invalidateQueries(['files']);
           }}
           icon={mdiRefresh}
-          name="Refresh"
+          name={translate('common.refresh')}
         />
       </div>
       <div className={cx('grow gap-x-4', selectedRows.length !== 0 ? 'flex' : 'hidden')}>
-        <MenuButton onClick={rescanFiles} icon={mdiDatabaseSearchOutline} name="Rescan" />
-        <MenuButton onClick={rehashFiles} icon={mdiDatabaseSyncOutline} name="Rehash" />
-        <MenuButton onClick={handleRename} icon={mdiFileDocumentEditOutline} name="Rename" />
-        <MenuButton onClick={navigateToEditLink} icon={mdiCreation} name="Edit Link" />
+        <MenuButton
+          onClick={rescanFiles}
+          icon={mdiDatabaseSearchOutline}
+          name={translate('utilities.fileSearch.rescan')}
+        />
+        <MenuButton
+          onClick={rehashFiles}
+          icon={mdiDatabaseSyncOutline}
+          name={translate('utilities.fileSearch.rehash')}
+        />
+        <MenuButton
+          onClick={handleRename}
+          icon={mdiFileDocumentEditOutline}
+          name={translate('utilities.fileSearch.rename')}
+        />
+        <MenuButton
+          onClick={navigateToEditLink}
+          icon={mdiCreation}
+          name={translate('utilities.fileSearch.editLink')}
+        />
         <MenuButton
           onClick={showDeleteConfirmation}
           icon={mdiMinusCircleOutline}
-          name="Delete"
+          name={translate('common.delete')}
           highlightType="danger"
         />
         <MenuButton
           onClick={() => setSelectedRows([])}
           icon={mdiCloseCircleOutline}
-          name="Cancel Selection"
+          name={translate('common.cancelSelection')}
           highlightType="primary"
         />
       </div>
@@ -187,45 +204,47 @@ const MediaInfoDetails = ({ file }: { file: FileType }) => {
 
   const copyEd2kLink = (event: MouseEvent<HTMLDivElement>) => {
     event.stopPropagation();
-    copyToClipboard(ed2kHash, 'ED2K Hash').catch(console.error);
+    copyToClipboard(ed2kHash, translate('utilities.fileSearch.ed2kHashLabel')).catch(console.error);
   };
 
   return (
     <>
       <div className="flex flex-col gap-y-1">
         <div className="flex justify-between capitalize">
-          <span className="font-semibold">Location</span>
+          <span className="font-semibold">{translate('common.location')}</span>
         </div>
-        <span className="break-all">{mediaInfo.Location ?? 'N/A'}</span>
+        <span className="break-all">{mediaInfo.Location ?? translate('common.notAvailable')}</span>
       </div>
       <div className="flex flex-col gap-y-1">
         <div className="flex justify-between capitalize">
-          <span className="font-semibold">Size</span>
-        </div>
-        <span className="break-all">{prettyBytes(mediaInfo.Size, { binary: true }) ?? 'N/A'}</span>
-      </div>
-      <div className="flex flex-col gap-y-1">
-        <div className="flex justify-between capitalize">
-          <span className="font-semibold">Video</span>
+          <span className="font-semibold">{translate('common.size')}</span>
         </div>
         <span className="break-all">
-          {mediaInfo.VideoInfo.length !== 0 ? mediaInfo.VideoInfo.join(' | ') : 'N/A'}
+          {prettyBytes(mediaInfo.Size, { binary: true }) ?? translate('common.notAvailable')}
         </span>
       </div>
       <div className="flex flex-col gap-y-1">
         <div className="flex justify-between capitalize">
-          <span className="font-semibold">Audio</span>
+          <span className="font-semibold">{translate('common.video')}</span>
         </div>
         <span className="break-all">
-          {mediaInfo.AudioInfo.length !== 0 ? mediaInfo.AudioInfo.join(' | ') : 'N/A'}
+          {mediaInfo.VideoInfo.length !== 0 ? mediaInfo.VideoInfo.join(' | ') : translate('common.notAvailable')}
         </span>
       </div>
       <div className="flex flex-col gap-y-1">
         <div className="flex justify-between capitalize">
-          <span className="font-semibold">Subtitles</span>
+          <span className="font-semibold">{translate('common.audio')}</span>
         </div>
         <span className="break-all">
-          {mediaInfo.SubtitleInfo || 'N/A'}
+          {mediaInfo.AudioInfo.length !== 0 ? mediaInfo.AudioInfo.join(' | ') : translate('common.notAvailable')}
+        </span>
+      </div>
+      <div className="flex flex-col gap-y-1">
+        <div className="flex justify-between capitalize">
+          <span className="font-semibold">{translate('common.subtitles')}</span>
+        </div>
+        <span className="break-all">
+          {mediaInfo.SubtitleInfo || translate('common.notAvailable')}
         </span>
       </div>
       <div className="flex flex-col gap-y-1">
@@ -296,7 +315,7 @@ const FileDetails = ({ fileId }: { fileId: number }) => {
   if (!file) {
     return (
       <div className="text-panel-text-danger">
-        Error fetching file data!
+        {translate('utilities.fileSearch.fileError')}
       </div>
     );
   }
@@ -305,12 +324,12 @@ const FileDetails = ({ fileId }: { fileId: number }) => {
     <div className="flex flex-col gap-y-4">
       <div className="flex flex-col gap-y-1">
         <div className="flex justify-between">
-          <span className="font-semibold">File Name</span>
+          <span className="font-semibold">{translate('utilities.table.filename')}</span>
           {isAnidbFileUri(file.Release?.ReleaseURI) && (
             <a href={file.Release.ReleaseURI} target="_blank" rel="noopener noreferrer">
               <div className="flex items-center gap-x-2 font-semibold text-panel-text-primary">
                 <div className="metadata-link-icon AniDB" />
-                AniDB File
+                {translate('utilities.fileSearch.anidbFile')}
                 <Icon className="text-panel-icon-action" path={mdiOpenInNew} size={1} />
               </div>
             </a>
@@ -323,7 +342,7 @@ const FileDetails = ({ fileId }: { fileId: number }) => {
         <>
           <div className="flex flex-col gap-y-1">
             <div className="flex justify-between">
-              <span className="font-semibold">Series Name</span>
+              <span className="font-semibold">{translate('utilities.fileSearch.seriesName')}</span>
               <Link to={`/webui/collection/series/${seriesId}`}>
                 <div className="flex items-center gap-x-2 font-semibold text-panel-text-primary">
                   <ShokoIcon className="size-6" />
@@ -336,10 +355,10 @@ const FileDetails = ({ fileId }: { fileId: number }) => {
           </div>
           <div className="flex flex-col gap-y-1">
             <div className="flex justify-between capitalize">
-              <span className="font-semibold">Episode Name</span>
+              <span className="font-semibold">{translate('utilities.table.episodeName')}</span>
             </div>
             <span className={cx('break-all', !episodeInfo && 'text-panel-text-danger')}>
-              {episodeInfo?.Title ?? '<missing data>'}
+              {episodeInfo?.Title ?? translate('utilities.fileSearch.missingData')}
             </span>
           </div>
         </>
@@ -400,13 +419,16 @@ const FileSearch = () => {
 
   return (
     <>
-      <title>File Search | Shoko</title>
+      <title>{`${translate('shell.utilities.fileSearch')} | Shoko`}</title>
       <div className="flex grow flex-col gap-y-6">
-        <ShokoPanel title="File Search" options={<ItemCount count={fileCount} selected={selectedRows?.length} />}>
+        <ShokoPanel
+          title={translate('shell.utilities.fileSearch')}
+          options={<ItemCount count={fileCount} selected={selectedRows?.length} />}
+        >
           <div className="flex items-center gap-x-3">
             <Input
               type="text"
-              placeholder="Search..."
+              placeholder={translate('common.searchEllipsis')}
               startIcon={mdiMagnify}
               id="search"
               onChange={setSearch}
@@ -428,7 +450,9 @@ const FileSearch = () => {
             )}
 
             {!filesQuery.isPending && fileCount === 0 && (
-              <div className="flex grow items-center justify-center font-semibold">No search results!</div>
+              <div className="flex grow items-center justify-center font-semibold">
+                {translate('utilities.fileSearch.noResults')}
+              </div>
             )}
 
             {filesQuery.isSuccess && fileCount > 0 && (
@@ -450,10 +474,10 @@ const FileSearch = () => {
             {selectedRows?.length > 0 && (
               <div className="flex size-full flex-col overflow-x-hidden overflow-y-auto rounded-lg border border-panel-border bg-panel-background p-6">
                 <div className="flex w-full grow flex-col gap-y-6 overflow-y-auto pr-4">
-                  <FilesSummary title="Selected Summary" items={selectedRows} />
+                  <FilesSummary title={translate('utilities.filesSummary.selectedTitle')} items={selectedRows} />
                   <div className="flex w-full text-xl font-semibold">
                     <div className="flex w-full justify-between">
-                      <span className="grow">Selected File</span>
+                      <span className="grow">{translate('utilities.fileSearch.selectedFile')}</span>
                       <div className={cx('flex', selectedRows.length <= 1 ? 'hidden' : '')}>
                         <Button buttonType="secondary" onClick={onPrevView}>
                           <Icon className="text-panel-icon-action" path={mdiChevronLeft} size={1} />
@@ -470,7 +494,9 @@ const FileSearch = () => {
             )}
             {!selectedRows?.length && (
               <div className="flex size-full flex-col rounded-lg border border-panel-border bg-panel-background p-6">
-                <div className="flex grow items-center justify-center font-semibold">Select File To Populate</div>
+                <div className="flex grow items-center justify-center font-semibold">
+                  {translate('utilities.fileSearch.selectFileToPopulate')}
+                </div>
               </div>
             )}
           </div>

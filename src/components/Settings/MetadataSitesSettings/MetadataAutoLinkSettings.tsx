@@ -2,6 +2,7 @@ import cx from 'classnames';
 
 import Checkbox from '@/components/Input/Checkbox';
 import SelectSmall from '@/components/Input/SelectSmall';
+import { translate } from '@/core/i18n';
 import { getAutoLinkTargetId, getServerAutoLink } from '@/core/react-query/metadata/draft';
 
 import type { MetadataAutoLinkDraftType } from '@/core/react-query/metadata/draft';
@@ -32,25 +33,25 @@ const MetadataAutoLinkSettings = ({ draft, onDraftChange, providers, source }: P
     <div className="flex flex-col gap-y-1">
       <SelectSmall
         id={`metadata-${source}-auto-linker`}
-        label="Auto-Linker"
+        label={translate('settings.metadata.autoLinker')}
         value={autoLinkerId ?? ''}
         onChange={event => onDraftChange({ autoLinkerId: event.target.value || null })}
       >
-        <option value="">None</option>
+        <option value="">{translate('common.none')}</option>
         {autoLinkers.map(provider => <option key={provider.ID} value={provider.ID}>{provider.Name}</option>)}
       </SelectSmall>
       <div className={cx('flex flex-col gap-y-1', !autoLinkerId && 'pointer-events-none opacity-65')}>
         <Checkbox
           justify
           id={`metadata-${source}-auto-link`}
-          label="Auto Link"
+          label={translate('settings.metadata.autoLink')}
           isChecked={autoLink}
           onChange={event => onDraftChange({ autoLink: event.target.checked })}
         />
         <Checkbox
           justify
           id={`metadata-${source}-auto-link-restricted`}
-          label="Auto Link Restricted"
+          label={translate('settings.metadata.autoLinkRestricted')}
           isChecked={autoLinkRestricted}
           onChange={event => onDraftChange({ autoLinkRestricted: event.target.checked })}
         />

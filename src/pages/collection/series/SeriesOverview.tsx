@@ -12,6 +12,7 @@ import SeriesSourceLinks from '@/components/Collection/SeriesSourceLinks';
 import MultiStateButton from '@/components/Input/MultiStateButton';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
 import SeriesPoster from '@/components/SeriesPoster';
+import { translate } from '@/core/i18n';
 import { isAnidbSource, isLinkableSource, isSameKey, isTmdbSource } from '@/core/react-query/metadata/helpers';
 import { useMetadataLinkSourcesQuery } from '@/core/react-query/metadata/queries';
 import {
@@ -38,8 +39,8 @@ const SeriesOverview = () => {
   const similarAnimeQuery = useSimilarAnimeQuery(series.IDs.ID);
 
   const tabStates = [
-    { label: 'Metadata Sites', value: 'metadata' },
-    { label: 'Series Links', value: 'links' },
+    { label: translate('series.overview.metadataSites'), value: 'metadata' },
+    { label: translate('series.overview.seriesLinks'), value: 'links' },
   ];
   const [currentTab, setCurrentTab] = useState<string>(tabStates[0].value);
 
@@ -89,7 +90,7 @@ const SeriesOverview = () => {
       <div className="flex gap-x-6">
         <div className="flex w-full gap-x-6">
           <ShokoPanel
-            title="Metadata Sites"
+            title={translate('series.overview.metadataSites')}
             className="flex w-full max-w-150"
             transparent
             disableOverflow
@@ -123,7 +124,7 @@ const SeriesOverview = () => {
                 ))}
                 {sourcesQuery.isPending && (
                   <div className="flex w-full shrink-0 cursor-wait items-center justify-center gap-x-2 rounded-lg border border-panel-border bg-panel-background px-4 py-3 font-semibold text-panel-text-primary opacity-65">
-                    Add link
+                    {translate('series.overview.addLink')}
                     <Icon path={mdiLoading} size={1} spin />
                   </div>
                 )}
@@ -132,7 +133,7 @@ const SeriesOverview = () => {
                     to="../metadata-linking"
                     className="flex w-full shrink-0 items-center justify-center gap-x-2 rounded-lg border border-panel-border bg-panel-background px-4 py-3 font-semibold text-panel-text-primary transition-colors hover:bg-panel-toggle-background-hover"
                   >
-                    Add link
+                    {translate('series.overview.addLink')}
                     <Icon path={mdiPlus} size={1} />
                   </Link>
                 )}
@@ -171,7 +172,7 @@ const SeriesOverview = () => {
             )}
           </ShokoPanel>
           <ShokoPanel
-            title="Episode On Deck"
+            title={translate('series.overview.episodeOnDeck')}
             className="flex w-full grow overflow-visible"
             transparent
             isFetching={nextUpEpisodeQuery.isFetching}
@@ -180,7 +181,7 @@ const SeriesOverview = () => {
               ? <EpisodeSummary seriesId={series.IDs.ID} episode={nextUpEpisodeQuery.data} nextUp />
               : (
                 <div className="flex grow items-center justify-center font-semibold">
-                  All available episodes have already been watched
+                  {translate('series.overview.allWatched')}
                 </div>
               )}
           </ShokoPanel>
@@ -189,7 +190,7 @@ const SeriesOverview = () => {
 
       {relatedAnime.length > 0 && (
         <ShokoPanel
-          title="Related Anime"
+          title={translate('series.overview.relatedAnime')}
           className="w-full"
           transparent
           contentClassName={cx('flex-row! gap-x-6', relatedAnime.length > 7 && 'pb-4')}
@@ -210,7 +211,7 @@ const SeriesOverview = () => {
 
       {similarAnime.length > 0 && (
         <ShokoPanel
-          title="Similar Anime"
+          title={translate('series.overview.similarAnime')}
           className="w-full"
           transparent
           contentClassName={cx('flex-row! gap-x-6', similarAnime.length > 7 && 'pb-4')}
@@ -229,7 +230,7 @@ const SeriesOverview = () => {
         </ShokoPanel>
       )}
 
-      <ShokoPanel title="Top 20 Actors" className="w-full" transparent>
+      <ShokoPanel title={translate('series.overview.topActors')} className="w-full" transparent>
         <div className="z-10 flex w-full gap-x-6">
           {cast?.filter(credit => credit.RoleName === 'Actor' && credit.Character).slice(0, 20).map((seiyuu, index) => (
             <div

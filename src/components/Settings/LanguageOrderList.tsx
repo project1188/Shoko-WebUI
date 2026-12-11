@@ -1,4 +1,5 @@
 import OrderList from '@/components/Settings/OrderList';
+import { translate } from '@/core/i18n';
 import { addNoLanguageOption } from '@/core/react-query/settings/helpers';
 import { useSupportedLanguagesQuery } from '@/core/react-query/settings/queries';
 
@@ -31,9 +32,9 @@ const LanguageOrderList = ({
       items={order.map(language => ({ key: language, content: languageDescription[language] ?? language }))}
       onOrderChange={onOrderChange}
       onAdd={onAddLanguage}
-      addTooltip="Add Language"
+      addTooltip={translate('settings.languageOrder.addTooltip')}
       isPending={languagesQuery.isPending}
-      errorMessage={languagesQuery.isError ? 'Failed to load supported languages.' : undefined}
+      errorMessage={languagesQuery.isError ? translate('settings.languageOrder.loadFailed') : undefined}
       emptyStateMessage={emptyStateMessage}
     />
   );

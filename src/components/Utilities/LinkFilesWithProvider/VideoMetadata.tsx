@@ -1,4 +1,5 @@
 import { formatFolderPath } from '@/components/Utilities/constants';
+import { translate } from '@/core/i18n';
 import { extractFileNameFromPath } from '@/core/util';
 import useManagedFolderName from '@/hooks/useManagedFolderName';
 
@@ -40,58 +41,60 @@ const VideoMetadata = ({ link }: { link: ManualLinkType }) => {
 
       <div className="grid grid-cols-2 gap-y-1 overflow-auto border-t border-panel-border py-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         <div className="font-semibold">
-          Group:&nbsp;
-          {link.release.Group ? `${link.release.Group.Name} (${link.release.Group.Source})` : 'Unknown'}
+          {translate('common.group')}:&nbsp;
+          {link.release.Group
+            ? `${link.release.Group.Name} (${link.release.Group.Source})`
+            : translate('common.unknown')}
         </div>
 
         <div>
-          Version:&nbsp;
+          {translate('common.version')}:&nbsp;
           {link.release.Version}
         </div>
 
         <div>
-          Chaptered:&nbsp;
-          {link.release.IsChaptered == null && 'N/A'}
-          {link.release.IsChaptered === true && 'Yes'}
-          {link.release.IsChaptered === false && 'No'}
+          {translate('linking.metadata.chaptered')}:&nbsp;
+          {link.release.IsChaptered == null && translate('common.notAvailable')}
+          {link.release.IsChaptered === true && translate('common.yes')}
+          {link.release.IsChaptered === false && translate('common.no')}
         </div>
 
         <div>
-          Creditless:&nbsp;
-          {link.release.IsCreditless == null && 'N/A'}
-          {link.release.IsCreditless === true && 'Yes'}
-          {link.release.IsCreditless === false && 'No'}
+          {translate('linking.metadata.creditless')}:&nbsp;
+          {link.release.IsCreditless == null && translate('common.notAvailable')}
+          {link.release.IsCreditless === true && translate('common.yes')}
+          {link.release.IsCreditless === false && translate('common.no')}
         </div>
 
         <div>
-          Censored:&nbsp;
-          {link.release.IsCensored == null && 'N/A'}
-          {link.release.IsCensored === true && 'Yes'}
-          {link.release.IsCensored === false && 'No'}
+          {translate('linking.metadata.censored')}:&nbsp;
+          {link.release.IsCensored == null && translate('common.notAvailable')}
+          {link.release.IsCensored === true && translate('common.yes')}
+          {link.release.IsCensored === false && translate('common.no')}
         </div>
 
         <div>
-          Corrupted:&nbsp;
-          {link.release.IsCorrupted ? 'Yes' : 'No'}
+          {translate('linking.metadata.corrupted')}:&nbsp;
+          {link.release.IsCorrupted ? translate('common.yes') : translate('common.no')}
         </div>
 
         <div>
-          Deprecated:&nbsp;
-          {link.release.IsDeprecated ? 'Yes' : 'No'}
+          {translate('linking.metadata.deprecated')}:&nbsp;
+          {link.release.IsDeprecated ? translate('common.yes') : translate('common.no')}
         </div>
 
         <div>
-          Source:&nbsp;
+          {translate('common.source')}:&nbsp;
           {parseReleaseSource(link.release.Source)}
         </div>
 
         <div>
-          Released on:&nbsp;
+          {translate('linking.metadata.releasedOn')}:&nbsp;
           {link.release.Released}
         </div>
 
         <div>
-          Comment:&nbsp;
+          {translate('linking.metadata.comment')}:&nbsp;
           {link.release.Comment ?? '-'}
         </div>
       </div>

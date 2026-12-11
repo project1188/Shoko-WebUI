@@ -6,6 +6,7 @@ import { Icon } from '@mdi/react';
 import MultiValueCriteriaModal from '@/components/Collection/Filter/MultiValueCriteriaModal';
 import NotToggle from '@/components/Collection/Filter/NotToggle';
 import TagCriteriaModal from '@/components/Collection/Filter/TagCriteriaModal';
+import { translate } from '@/core/i18n';
 
 import type { FilterExpression, LeafNode } from '@/core/types/api/filter';
 
@@ -23,7 +24,9 @@ type Props = {
 
 const ParameterList = ({ match, value }: { match: 'And' | 'Or', value: string }) => (
   <div className="line-clamp-2">
-    <span className="pr-2 text-panel-text-important">{match === 'Or' ? 'In:' : 'All:'}</span>
+    <span className="pr-2 text-panel-text-important">
+      {match === 'Or' ? translate('filter.criteria.inList') : translate('filter.criteria.allOf')}
+    </span>
     {value}
   </div>
 );
@@ -89,7 +92,7 @@ const Criteria = (
                 path={mdiCircleEditOutline}
                 size={1}
                 data-tooltip-id="tooltip"
-                data-tooltip-content="Edit Criteria"
+                data-tooltip-content={translate('filter.criteria.editCriteria')}
                 data-tooltip-delay-show={500}
               />
             </div>
@@ -99,7 +102,7 @@ const Criteria = (
                 path={mdiMinusCircleOutline}
                 size={1}
                 data-tooltip-id="tooltip"
-                data-tooltip-content="Remove Criteria"
+                data-tooltip-content={translate('filter.criteria.removeCriteria')}
                 data-tooltip-delay-show={500}
               />
             </div>

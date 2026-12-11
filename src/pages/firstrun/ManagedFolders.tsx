@@ -4,6 +4,7 @@ import { Icon } from '@mdi/react';
 import ManagedFolderModal from '@/components/Dialogs/ManagedFolderModal';
 import Button from '@/components/Input/Button';
 import TransitionDiv from '@/components/TransitionDiv';
+import { translate } from '@/core/i18n';
 import { useDeleteManagedFolderMutation } from '@/core/react-query/managed-folder/mutations';
 import { useManagedFoldersQuery } from '@/core/react-query/managed-folder/queries';
 import { setSaved as setFirstRunSaved } from '@/core/slices/firstrun';
@@ -29,17 +30,17 @@ const Folder = (props: ManagedFolderType) => {
 
   const handleDeleteFolder = (folderId: number) => {
     deleteFolder({ folderId }, {
-      onSuccess: () => toast.success('Managed folder deleted!'),
+      onSuccess: () => toast.success(translate('firstRun.managedFolders.deleteSuccess')),
     });
   };
 
   const flags: string[] = [];
+  if (DropFolderType === 'Source') flags.push(translate('firstRun.managedFolders.flagSource'));
+  if (DropFolderType === 'Destination') flags.push(translate('firstRun.managedFolders.flagDestination'));
   if (DropFolderType === 'Both') {
-    flags.push('Source', 'Destination');
-  } else if (DropFolderType !== 'None' && DropFolderType != null) {
-    flags.push(DropFolderType);
+    flags.push(translate('firstRun.managedFolders.flagSource'), translate('firstRun.managedFolders.flagDestination'));
   }
-  if (WatchForNewFiles) flags.push('Watch');
+  if (WatchForNewFiles) flags.push(translate('firstRun.managedFolders.flagWatch'));
 
   return (
     <div className="flex flex-col">
@@ -55,11 +56,11 @@ const Folder = (props: ManagedFolderType) => {
         </div>
       </div>
       <div className="mt-3.5 flex justify-between">
-        Location
+        {translate('common.location')}
         <span>{Path}</span>
       </div>
       <div className="mt-1 flex justify-between">
-        Type
+        {translate('common.type')}
         <span>{flags.join(', ')}</span>
       </div>
     </div>
@@ -76,29 +77,25 @@ const ManagedFolders = () => {
     <>
       <title>First Run &gt; Managed Folders | Shoko</title>
       <TransitionDiv className="flex max-w-152 flex-col justify-center gap-y-6 overflow-y-auto">
-        <div className="text-xl font-semibold">Managed Folders</div>
-        <div className="text-justify">
-          For Shoko to function correctly, at least one managed folder is required. However, you can add as many import
-          folders as you desire. It&apos;s important to note that you can only select one folder to be the designated
-          drop destination.
-        </div>
+        <div className="text-xl font-semibold">{translate('firstRun.step.managedFolders')}</div>
+        <div className="text-justify">{translate('firstRun.managedFolders.description')}</div>
         <div className="flex font-semibold">
           <Button onClick={() => dispatch(setFolderModalStatus(true))} buttonType="primary" className="px-6 py-2">
-            Add Managed Folder
+            {translate('firstRun.managedFolders.add')}
           </Button>
         </div>
         {managedFolders.length > 0
           ? (
             <>
               <div className="font-semibold">
-                Current Managed Folders
+                {translate('firstRun.managedFolders.current')}
               </div>
               <div className="flex max-h-80 flex-col gap-y-6 overflow-y-auto">
                 {managedFolders.map(folder => <Folder key={folder.ID} {...folder} />)}
               </div>
             </>
           )
-          : <div className="font-semibold">No Managed Folders Added</div>}
+          : <div className="font-semibold">{translate('firstRun.managedFolders.empty')}</div>}
         <Footer nextPage="data-collection" saveFunction={() => dispatch(setFirstRunSaved('managed-folders'))} />
       </TransitionDiv>
 

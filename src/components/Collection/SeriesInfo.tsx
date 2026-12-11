@@ -3,6 +3,7 @@ import { useParams } from 'react-router';
 import cx from 'classnames';
 import { toNumber } from 'lodash';
 
+import { translate } from '@/core/i18n';
 import { useSeriesOverviewQuery } from '@/core/react-query/webui/queries';
 import { resetFilter } from '@/core/slices/collection';
 import { useDispatch } from '@/core/store';
@@ -29,7 +30,7 @@ const SeriesInfo = ({ series }: SeriesInfoProps) => {
   const startDate = series.AniDB?.AirDate ?? null;
   const endDate = series.AniDB?.EndDate ?? null;
   const airDate = useMemo(() => {
-    if (!startDate) return 'Unknown';
+    if (!startDate) return translate('common.unknown');
     const start = formatDate(startDate);
     if (!endDate) return `${start} - Ongoing`;
     const end = formatDate(endDate);
@@ -38,12 +39,12 @@ const SeriesInfo = ({ series }: SeriesInfoProps) => {
 
   const status = useMemo(() => {
     if (!startDate) {
-      return 'Unknown';
+      return translate('common.unknown');
     }
     if (!endDate || getPartialDateEnd(endDate).isAfter(dayjs())) {
-      return 'Currently Airing';
+      return translate('collection.seriesInfo.currentlyAiring');
     }
-    return 'Finished';
+    return translate('collection.seriesInfo.finished');
   }, [startDate, endDate]);
 
   const handleSeasonFilter = () => {
@@ -61,28 +62,28 @@ const SeriesInfo = ({ series }: SeriesInfoProps) => {
     <>
       <div className="flex w-full flex-col gap-y-2">
         <div className="flex justify-between capitalize">
-          <div className="font-semibold">Type</div>
+          <div className="font-semibold">{translate('common.type')}</div>
           <div className="truncate">
             &nbsp;
             {series?.AniDB?.Type}
           </div>
         </div>
         <div className="flex justify-between capitalize">
-          <div className="font-semibold">Source</div>
+          <div className="font-semibold">{translate('common.source')}</div>
           <div className="truncate">
             &nbsp;
             {overview.SourceMaterial}
           </div>
         </div>
         <div className="flex justify-between capitalize">
-          <div className="font-semibold">Airdate</div>
+          <div className="font-semibold">{translate('collection.seriesInfo.airdate')}</div>
           <div className="truncate">
             &nbsp;
             {airDate}
           </div>
         </div>
         <div className="flex justify-between capitalize">
-          <div className="font-semibold">Status</div>
+          <div className="font-semibold">{translate('common.status')}</div>
           {/* TODO: Check if there are more status types */}
           <div className="truncate">
             &nbsp;
@@ -92,7 +93,7 @@ const SeriesInfo = ({ series }: SeriesInfoProps) => {
       </div>
       <div className="flex w-full flex-col gap-y-2">
         <div className="flex justify-between capitalize">
-          <div className="font-semibold">Episodes</div>
+          <div className="font-semibold">{translate('common.episodes')}</div>
           <div className="truncate">
             &nbsp;
             {series?.Sizes.Total.Episodes}
@@ -109,7 +110,7 @@ const SeriesInfo = ({ series }: SeriesInfoProps) => {
           </div>
         </div>
         <div className="flex justify-between capitalize">
-          <div className="font-semibold">Length</div>
+          <div className="font-semibold">{translate('collection.seriesInfo.length')}</div>
           <div className="truncate">
             &nbsp;
             {overview.RuntimeLength
@@ -118,7 +119,7 @@ const SeriesInfo = ({ series }: SeriesInfoProps) => {
           </div>
         </div>
         <div className="flex justify-between capitalize">
-          <div className="font-semibold">Season</div>
+          <div className="font-semibold">{translate('collection.seriesInfo.season')}</div>
           <div
             className={cx(
               'truncate',
@@ -131,12 +132,12 @@ const SeriesInfo = ({ series }: SeriesInfoProps) => {
           </div>
         </div>
         <div className="flex justify-between capitalize">
-          <div className="font-semibold">Studio</div>
+          <div className="font-semibold">{translate('collection.seriesInfo.studio')}</div>
           <div className="truncate">
             &nbsp;
             {overview?.Studios?.[0]
               ? overview?.Studios?.[0].Name
-              : 'Studio Not Listed'}
+              : translate('collection.seriesInfo.studioNotListed')}
           </div>
         </div>
       </div>

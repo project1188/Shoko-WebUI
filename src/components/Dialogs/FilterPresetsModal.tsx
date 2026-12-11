@@ -10,6 +10,7 @@ import ConfirmationPromptModal from '@/components/Dialogs/ConfirmationPromptModa
 import Button from '@/components/Input/Button';
 import Input from '@/components/Input/Input';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useDeleteFilterMutation } from '@/core/react-query/filter/mutations';
 import { useFiltersQuery, useSubFiltersQuery } from '@/core/react-query/filter/queries';
 import { resetFilter } from '@/core/slices/collection';
@@ -34,7 +35,7 @@ const TabButton = (
       key={filterId}
       onClick={() => onTabChange(filterId, title)}
     >
-      {title}
+      {filterId === -1 ? translate('common.filters') : title}
     </div>
   );
 };
@@ -65,8 +66,8 @@ const Item = ({ item, onClose }: { item: FilterType, onClose: () => void }) => {
       setTimeout(resolve, 100);
     });
     await deleteFilter(item.IDs.ID.toString())
-      .then(() => toast.success('Preset deleted successfully.'))
-      .catch(() => toast.error('Preset could not be deleted.'));
+      .then(() => toast.success(translate('filter.presets.deleted')))
+      .catch(() => toast.error(translate('filter.presets.deleteFailed')));
   };
 
   return (
@@ -82,7 +83,7 @@ const Item = ({ item, onClose }: { item: FilterType, onClose: () => void }) => {
             onClick={() => setShowConfirmModal(true)}
             disabled={item.IsLocked}
             className="text-panel-text-danger"
-            tooltip={item.IsLocked ? '' : 'Delete preset'}
+            tooltip={item.IsLocked ? '' : translate('filter.presets.deletePreset')}
             tooltipPlace="right"
           >
             <Icon path={mdiMinusCircleOutline} size={1} />
@@ -91,16 +92,16 @@ const Item = ({ item, onClose }: { item: FilterType, onClose: () => void }) => {
       </div>
       <ConfirmationPromptModal
         show={showConfirmModal}
-        title="Confirm Delete Preset"
+        title={translate('filter.presets.confirmDeleteTitle')}
         onConfirm={handleDelete}
         onClose={() => setShowConfirmModal(false)}
-        confirmText="Delete"
+        confirmText={translate('common.delete')}
         confirmButtonType="danger"
       >
         <div>
-          Are you sure you want to delete the preset&nbsp;
+          {translate('filter.presets.confirmDeleteBefore')}&nbsp;
           <span className="font-semibold text-panel-text-important">{item.Name}</span>
-          ?
+          {translate('filter.presets.confirmDeleteAfter')}
         </div>
       </ConfirmationPromptModal>
     </>
@@ -160,7 +161,7 @@ const SidePanel = (
         <>
           <Input
             type="text"
-            placeholder="Search..."
+            placeholder={translate('common.searchEllipsis')}
             startIcon={mdiMagnify}
             id="search"
             value={search}
@@ -170,11 +171,11 @@ const SidePanel = (
           <div className="flex grow overflow-y-auto rounded-lg border border-panel-border bg-panel-input p-4">
             {filteredList.length === 0 && (
               <div className="flex grow items-center justify-center">
-                {debouncedSearch === '' ? 'No filters available under this directory' : (
+                {debouncedSearch === '' ? translate('filter.presets.emptyDirectory') : (
                   <>
-                    Your search for&nbsp;
+                    {translate('filter.presets.searchNoResultsBefore')}&nbsp;
                     <span className="font-semibold text-panel-text-important">{search}</span>
-                    &nbsp;returned zero results.
+                    &nbsp;{translate('filter.presets.searchNoResultsAfter')}
                   </>
                 )}
               </div>
@@ -220,7 +221,7 @@ const FilterPresetsModal = ({ onClose, show }: Props) => {
       show={show}
       size="md"
       onRequestClose={onClose}
-      header="Filter Presets"
+      header={translate('filter.presets.title')}
     >
       <div className="flex">
         <div className="flex min-h-96 min-w-32 flex-col gap-y-4 border-r-2 border-panel-border">

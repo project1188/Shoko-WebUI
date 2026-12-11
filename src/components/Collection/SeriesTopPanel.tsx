@@ -13,6 +13,7 @@ import TagButton from '@/components/Collection/TagButton';
 import CustomTagModal from '@/components/Dialogs/CustomTagModal';
 import Button from '@/components/Input/Button';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
+import { translate } from '@/core/i18n';
 import { useSeriesImagesInfiniteQuery, useSeriesTagsQuery } from '@/core/react-query/series/queries';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import { getMainPoster } from '@/core/util';
@@ -60,13 +61,13 @@ const SeriesTopPanel = ({ series }: { series: SeriesType }) => {
       >
         {(series.AniDB?.Restricted ?? false) && (
           <div className="absolute bottom-0 left-0 flex w-full justify-center bg-panel-background-overlay py-1.5 text-sm font-semibold text-panel-text opacity-100 transition-opacity group-hover:opacity-0">
-            18+ Adults Only
+            {translate('collection.topPanel.adultsOnly')}
           </div>
         )}
       </BackgroundImagePlaceholderDiv>
       <div className="flex w-full max-w-225 flex-col gap-y-6">
         <ShokoPanel
-          title="Series Description"
+          title={translate('collection.topPanel.seriesDescription')}
           className="h-64!"
           contentClassName="contain-strict"
           transparent
@@ -78,7 +79,7 @@ const SeriesTopPanel = ({ series }: { series: SeriesType }) => {
         </ShokoPanel>
 
         <ShokoPanel
-          title="Series Information"
+          title={translate('collection.topPanel.seriesInformation')}
           className="h-60!"
           transparent
         >
@@ -89,14 +90,14 @@ const SeriesTopPanel = ({ series }: { series: SeriesType }) => {
       </div>
       <div className="flex w-full flex-col gap-y-6">
         <ShokoPanel
-          title="Top 10 Tags"
+          title={translate('collection.topPanel.topTags')}
           className="h-64!"
           contentClassName="!flex-row flex-wrap gap-3 content-start contain-strict"
           isFetching={tagsQuery.isFetching}
           transparent
           options={
             <div className="flex gap-x-2">
-              <Button onClick={toggleTagModal} tooltip="Edit Tags">
+              <Button onClick={toggleTagModal} tooltip={translate('collection.topPanel.editTags')}>
                 <Icon className="text-panel-icon-important" path={mdiTagPlusOutline} size={1} />
               </Button>
             </div>
@@ -108,7 +109,7 @@ const SeriesTopPanel = ({ series }: { series: SeriesType }) => {
         </ShokoPanel>
 
         <ShokoPanel
-          title="User Stats"
+          title={translate('collection.topPanel.userStats')}
           className="h-60!"
           contentClassName="flex-wrap gap-3"
           transparent

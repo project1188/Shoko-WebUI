@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { forEach } from 'lodash';
 
 import Criteria from '@/components/Collection/Filter/Criteria';
+import { translate } from '@/core/i18n';
 
 import type { FilterExpression, LeafNode } from '@/core/types/api/filter';
 
@@ -20,8 +21,8 @@ const TagLine = ({ title, values }: TagLineProps) => (
 
 const Parameter = ({ excludedValues, includedValues }: { includedValues: string[], excludedValues: string[] }) => (
   <>
-    {includedValues.length > 0 && <TagLine title="Included:" values={includedValues} />}
-    {excludedValues.length > 0 && <TagLine title="Excluded:" values={excludedValues} />}
+    {includedValues.length > 0 && <TagLine title={translate('filter.tags.includedValues')} values={includedValues} />}
+    {excludedValues.length > 0 && <TagLine title={translate('filter.tags.excludedValues')} values={excludedValues} />}
   </>
 );
 

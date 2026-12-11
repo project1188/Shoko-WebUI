@@ -14,6 +14,7 @@ import cx from 'classnames';
 import { useDebounceValue } from 'usehooks-ts';
 
 import Input from '@/components/Input/Input';
+import { translate } from '@/core/i18n';
 import { useFilteredGroupsInfiniteQuery } from '@/core/react-query/filter/queries';
 import {
   useCreateGroupMutation,
@@ -69,7 +70,7 @@ const EditableNameComponent = (
         icon: mdiPencilCircleOutline,
         className: 'text-panel-text-primary',
         onClick: () => setEditingName(true),
-        tooltip: 'Edit group name',
+        tooltip: translate('series.group.editNameTooltip'),
       },
     ]
     : [
@@ -77,13 +78,13 @@ const EditableNameComponent = (
         icon: mdiCloseCircleOutline,
         className: 'text-red-500',
         onClick: cancelEditing,
-        tooltip: 'Cancel',
+        tooltip: translate('common.cancel'),
       },
       {
         icon: mdiCheckUnderlineCircleOutline,
         className: 'text-panel-text-primary',
         onClick: saveName,
-        tooltip: 'Rename group',
+        tooltip: translate('series.group.renameTooltip'),
       },
     ];
 
@@ -99,8 +100,8 @@ const EditableNameComponent = (
       onChange={updateInput}
       endIcons={endIcons}
       disabled={!editingName}
-      placeholder={loading ? 'Loading...' : undefined}
-      label="Name"
+      placeholder={loading ? translate('common.loading') : undefined}
+      label={translate('common.name')}
       inputClassName="pr-[4.5rem] truncate"
       className="mb-4"
     />
@@ -123,7 +124,7 @@ const ExistingGroup = (
       className="cursor-pointer text-panel-icon-action"
       onClick={() => moveToGroup({ groupId: group.IDs.ID })}
       data-tooltip-id="tooltip"
-      data-tooltip-content="Move to existing group"
+      data-tooltip-content={translate('series.group.moveToExisting')}
       data-tooltip-place="top"
     >
       <Icon path={mdiArrowRightThinCircleOutline} size={1} />
@@ -193,14 +194,14 @@ const GroupTab = ({ seriesId }: Props) => {
         value={search}
         onChange={updateSearch}
         startIcon={mdiMagnify}
-        placeholder="Group Search..."
-        label="Move to group"
+        placeholder={translate('series.group.searchPlaceholder')}
+        label={translate('series.group.moveTo')}
         endIcons={[
           {
             icon: mdiPlusCircleOutline,
             className: 'text-panel-text-primary',
             onClick: moveToNewGroup,
-            tooltip: 'Create and move to new group',
+            tooltip: translate('series.group.createAndMove'),
           },
         ]}
       />
@@ -216,10 +217,12 @@ const GroupTab = ({ seriesId }: Props) => {
           )}
 
           {groupsQuery.isError && (
-            <span className="my-auto self-center text-panel-text-danger">Error, please refresh!</span>
+            <span className="my-auto self-center text-panel-text-danger">{translate('series.group.error')}</span>
           )}
 
-          {groupsQuery.isSuccess && groups.length === 0 && <span className="my-auto self-center">No Results!</span>}
+          {groupsQuery.isSuccess && groups.length === 0 && (
+            <span className="my-auto self-center">{translate('common.noResults')}</span>
+          )}
 
           {groupsQuery.isSuccess && groups.length > 0 && (
             groups.map(group => <ExistingGroup key={group.IDs.ID} group={group} moveToGroup={moveToExistingGroup} />)

@@ -14,6 +14,7 @@ import InsetPanel from '@/components/Panels/InsetPanel';
 import AddUserModal from '@/components/Settings/AddUserModal';
 import AvatarEditorModal from '@/components/Settings/AvatarEditorModal';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import { translate } from '@/core/i18n';
 import { useAniDBTagsQuery } from '@/core/react-query/tag/queries';
 import { useDeleteUserMutation, usePutUserMutation } from '@/core/react-query/user/mutations';
 import { useCurrentUserQuery, useUsersQuery } from '@/core/react-query/user/queries';
@@ -71,8 +72,8 @@ const UserManagementSettings = () => {
       toast.dismiss('unsaved');
     } else {
       toast.info(
-        'Unsaved Changes',
-        'Please save before leaving this page.',
+        translate('common.unsavedChanges'),
+        translate('plugins.users.unsavedMessage'),
         { autoClose: false, position: 'top-right', toastId: 'unsaved' },
         true,
       );
@@ -115,8 +116,8 @@ const UserManagementSettings = () => {
   const deleteSelectedUser = (user: UserType) => {
     if (currentUserQuery.data?.ID === user.ID) {
       toast.error(
-        'Woah there buddy!',
-        'You just tried to delete yourself from the matrix. That\'s not the way to go about doing it.',
+        translate('plugins.users.selfDeleteTitle'),
+        translate('plugins.users.selfDeleteMessage'),
       );
     } else {
       deleteUser(user.ID);
@@ -150,17 +151,16 @@ const UserManagementSettings = () => {
 
   return (
     <>
-      <SettingsHeader title="User Management">
-        Configure Shoko user accounts by changing usernames, passwords, avatars, and specifying which tags a user is
-        restricted from viewing.
+      <SettingsHeader title={translate('plugins.users.title')}>
+        {translate('plugins.users.description')}
       </SettingsHeader>
 
       <div className="border-b border-panel-border" />
 
       <div className="flex flex-col gap-y-6">
         <div className="flex items-center justify-between">
-          <span className="font-semibold">Current Users</span>
-          <Button onClick={handleAddUserButton} tooltip="Add User">
+          <span className="font-semibold">{translate('plugins.users.current')}</span>
+          <Button onClick={handleAddUserButton} tooltip={translate('plugins.users.add')}>
             <Icon
               className="text-panel-icon-action"
               path={mdiAccountPlus}
@@ -189,13 +189,13 @@ const UserManagementSettings = () => {
 
       <div className="flex flex-col gap-y-6">
         <div className="flex items-center justify-between font-semibold">
-          User Options
+          {translate('plugins.users.options')}
           <div className="flex gap-x-2">
             <label
               htmlFor="avatar"
               className="flex cursor-pointer items-center rounded-lg border border-panel-border bg-button-secondary px-4 py-1 text-sm font-semibold hover:bg-button-secondary-hover"
             >
-              Pick Avatar
+              {translate('plugins.users.pickAvatar')}
               <input
                 type="file"
                 id="avatar"
@@ -206,7 +206,7 @@ const UserManagementSettings = () => {
             </label>
             {selectedUser.Avatar && (
               <Button onClick={removeAvatar} buttonType="danger" buttonSize="small">
-                Remove Avatar
+                {translate('plugins.users.removeAvatar')}
               </Button>
             )}
             <Button
@@ -214,13 +214,13 @@ const UserManagementSettings = () => {
               buttonType="primary"
               buttonSize="small"
             >
-              Change Password
+              {translate('plugins.users.changePassword')}
             </Button>
           </div>
         </div>
         <div className="flex flex-col gap-y-1">
           <div className="flex h-8 justify-between">
-            <div className="mx-0 my-auto">Display Name</div>
+            <div className="mx-0 my-auto">{translate('plugins.users.displayName')}</div>
             <InputSmall
               id="Username"
               value={selectedUser.Username}
@@ -231,7 +231,7 @@ const UserManagementSettings = () => {
           </div>
           <Checkbox
             justify
-            label="Administrator"
+            label={translate('plugins.users.administrator')}
             id="IsAdmin"
             isChecked={selectedUser.IsAdmin}
             onChange={handleInputChange}
@@ -239,14 +239,14 @@ const UserManagementSettings = () => {
           />
           <Checkbox
             justify
-            label="AniDB User"
+            label={translate('plugins.users.anidbUser')}
             id="AniDB"
             isChecked={selectedUser.CommunitySites?.AniDB}
             onChange={handleInputChange}
             className="h-8"
           />
           <div className="flex items-center justify-between">
-            Plex Users
+            {translate('plugins.users.plexUsers')}
             <InputSmall
               id="PlexUsernames"
               value={selectedUser.PlexUsernames}
@@ -261,12 +261,12 @@ const UserManagementSettings = () => {
       <div className="border-b border-panel-border" />
 
       <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">Tag Restrictions</div>
+        <div className="flex items-center font-semibold">{translate('plugins.users.tagRestrictions')}</div>
         <div>
-          <div className="mb-2 font-semibold">Available Tags</div>
+          <div className="mb-2 font-semibold">{translate('plugins.users.availableTags')}</div>
           <Input
             type="text"
-            placeholder="Search..."
+            placeholder={translate('common.searchEllipsis')}
             startIcon={mdiMagnify}
             id="search"
             value={tagSearch}
@@ -294,7 +294,7 @@ const UserManagementSettings = () => {
           </InsetPanel>
         </div>
         <div>
-          <div className="mb-2 font-semibold">Selected Tags</div>
+          <div className="mb-2 font-semibold">{translate('plugins.users.selectedTags')}</div>
           <InsetPanel className="flex min-h-32 flex-col p-4">
             {selectedUser.RestrictedTags?.length
               ? selectedUser.RestrictedTags?.map(tag => (
@@ -302,7 +302,7 @@ const UserManagementSettings = () => {
                   {tagsQuery.data?.find(
                     tagData =>
                       tagData.ID === tag,
-                  )?.Name ?? 'Unknown'}
+                  )?.Name ?? translate('common.unknown')}
                   <Button
                     onClick={() =>
                       handleTagChange(tag, false)}
@@ -311,7 +311,11 @@ const UserManagementSettings = () => {
                   </Button>
                 </div>
               ))
-              : <div className="flex grow items-center justify-center font-semibold">No Restricted Tags!</div>}
+              : (
+                <div className="flex grow items-center justify-center font-semibold">
+                  {translate('plugins.users.noRestrictedTags')}
+                </div>
+              )}
           </InsetPanel>
         </div>
       </div>
@@ -319,7 +323,9 @@ const UserManagementSettings = () => {
       <div className="border-b border-panel-border" />
 
       <div className="flex justify-end gap-x-3 font-semibold">
-        <Button onClick={handleCancel} buttonType="secondary" buttonSize="normal">Cancel</Button>
+        <Button onClick={handleCancel} buttonType="secondary" buttonSize="normal">
+          {translate('common.cancel')}
+        </Button>
         <Button
           onClick={() => editUser(selectedUser)}
           buttonType="primary"
@@ -327,7 +333,7 @@ const UserManagementSettings = () => {
           disabled={!unsavedChanges}
           loading={editUserPending}
         >
-          Save
+          {translate('common.save')}
         </Button>
       </div>
 

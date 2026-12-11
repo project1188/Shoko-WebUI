@@ -8,6 +8,7 @@ import { useImmer } from 'use-immer';
 import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useMarkVariationMutation } from '@/core/react-query/file/mutations';
 import { resetQueries } from '@/core/react-query/queryClient';
 import { useReleaseManagementSeriesDetailQuery } from '@/core/react-query/release-management/queries';
@@ -61,7 +62,11 @@ const ManageVariationsModal = ({ onClose, seriesId, seriesTitle, show }: Props) 
         `${variation ? 'Marked' : 'Unmarked'} ${ids.length} ${ids.length !== 1 ? 'files' : 'file'} as variation`,
       );
     } catch {
-      toast.error(`Failed to ${variation ? 'mark' : 'unmark'} files as variations`);
+      toast.error(
+        translate(
+          variation ? 'utilities.manageVariations.markFailed' : 'utilities.manageVariations.unmarkFailed',
+        ),
+      );
     }
     setSelectedIds(new Set());
     setMarkVariationPending(false);
@@ -77,14 +82,14 @@ const ManageVariationsModal = ({ onClose, seriesId, seriesTitle, show }: Props) 
       show={show}
       size="lg"
       onRequestClose={handleClose}
-      header={`Manage Variations${seriesTitle ? `  -  ${seriesTitle}` : ''}`}
+      header={`${translate('utilities.manageVariations.header')}${seriesTitle ? `  -  ${seriesTitle}` : ''}`}
       subHeader={
         <div className="flex items-center justify-between gap-3">
           <Checkbox
             id="variation-select-all"
             isChecked={allSelected}
             onChange={handleSelectAll}
-            label={allSelected ? 'Deselect all' : 'Select all'}
+            label={allSelected ? translate('utilities.manageVariations.deselectAll') : translate('common.selectAll')}
             labelRight
           />
 
@@ -100,7 +105,7 @@ const ManageVariationsModal = ({ onClose, seriesId, seriesTitle, show }: Props) 
       footer={
         <div className="flex items-center justify-end gap-3">
           <Button buttonType="secondary" buttonSize="normal" onClick={handleClose}>
-            Cancel
+            {translate('common.cancel')}
           </Button>
 
           <Button
@@ -114,7 +119,7 @@ const ManageVariationsModal = ({ onClose, seriesId, seriesTitle, show }: Props) 
             }}
           >
             <Icon path={mdiFlagOffOutline} size={0.8333} />
-            Unmark as Variations
+            {translate('utilities.manageVariations.unmark')}
           </Button>
           <Button
             buttonType="primary"
@@ -127,7 +132,7 @@ const ManageVariationsModal = ({ onClose, seriesId, seriesTitle, show }: Props) 
             }}
           >
             <Icon path={mdiFlagOutline} size={0.8333} />
-            Mark as Variations
+            {translate('utilities.manageVariations.mark')}
           </Button>
         </div>
       }

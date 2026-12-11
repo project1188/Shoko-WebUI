@@ -6,6 +6,7 @@ import { Icon } from '@mdi/react';
 import cx from 'classnames';
 import { find, toInteger } from 'lodash';
 
+import { translate } from '@/core/i18n';
 import { getEpisodePrefix } from '@/core/utilities/getEpisodePrefix';
 
 import Input from './Input';
@@ -69,7 +70,7 @@ const SelectButton = (
     )}
   >
     <div className="flex items-center truncate">
-      {!selected?.label ? 'Select episode' : (
+      {!selected?.label ? translate('generic.episodeSelect.selectPlaceholder') : (
         <>
           {selected.number != null && (
             <>
@@ -145,7 +146,7 @@ const SelectEpisodeList = ({ disabled = false, onChange, options, rowIdx, standa
                 onKeyDown={suppressKeydown}
                 inputClassName="py-4 px-3"
                 startIcon={mdiMagnify}
-                placeholder="Filter by Episode Number or Name..."
+                placeholder={translate('generic.episodeSelect.filterPlaceholder')}
               />
 
               {/* 4rem below is to account for height of the input component */}

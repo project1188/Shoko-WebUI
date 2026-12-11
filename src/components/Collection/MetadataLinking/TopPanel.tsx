@@ -7,6 +7,7 @@ import { countBy, filter, flatMap } from 'lodash';
 import Button from '@/components/Input/Button';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
 import ItemCount from '@/components/Utilities/ItemCount';
+import { translate } from '@/core/i18n';
 import useNavigateVoid from '@/hooks/useNavigateVoid';
 
 import type { MatchRatingValues } from '@/core/types/api/episode';
@@ -43,8 +44,10 @@ const TopPanel = (props: Props) => {
 
   return (
     <ShokoPanel
-      title="Metadata Linking"
-      options={<ItemCount count={xrefsCount ?? flatXrefs?.length ?? 0} suffix="Entries" />}
+      title={translate('metadata.linking.title')}
+      options={
+        <ItemCount count={xrefsCount ?? flatXrefs?.length ?? 0} suffix={translate('metadata.linking.entries')} />
+      }
       className="sticky -top-6 z-10"
     >
       <div className="flex items-center gap-x-3">
@@ -54,14 +57,14 @@ const TopPanel = (props: Props) => {
             !flatXrefs && 'pointer-events-none opacity-50',
           )}
         >
-          Match Type
+          {translate('metadata.linking.matchType')}
           <span>|</span>
           <div className="flex items-center gap-x-2">
             <div className="rounded-md bg-panel-text-important px-2 text-button-primary-text">
               {(matchRatingCounts.DateAndTitleMatches ?? 0) + (matchRatingCounts.TitleMatches ?? 0)
                 + (matchRatingCounts.DateAndNumberMatches ?? 0)}
             </div>
-            Perfect
+            {translate('metadata.linking.matchPerfect')}
           </div>
           <div className="flex items-center gap-x-2">
             <div className="rounded-md bg-panel-text-warning px-2 text-button-primary-text">
@@ -69,19 +72,19 @@ const TopPanel = (props: Props) => {
                 + (matchRatingCounts.TitleKindaMatches ?? 0) + (matchRatingCounts.DateKindaMatches ?? 0)
                 + (matchRatingCounts.DateOffsetMatches ?? 0)}
             </div>
-            Approximate
+            {translate('metadata.linking.matchApproximate')}
           </div>
           <div className="flex items-center gap-x-2">
             <div className="rounded-md bg-panel-text-danger px-2 text-button-primary-text">
               {matchRatingCounts.FirstAvailable ?? 0}
             </div>
-            Fallback
+            {translate('metadata.linking.matchFallback')}
           </div>
           <div className="flex items-center gap-x-2">
             <div className="rounded-md bg-panel-text-primary px-2 text-button-primary-text">
               {matchRatingCounts.UserVerified ?? 0}
             </div>
-            Override
+            {translate('metadata.linking.matchOverride')}
           </div>
         </div>
         <Button
@@ -90,7 +93,7 @@ const TopPanel = (props: Props) => {
           className="flex flex-row flex-wrap items-center gap-x-2 py-3"
           onClick={() => navigate(`/webui/collection/series/${seriesId}`)}
         >
-          Cancel
+          {translate('common.cancel')}
         </Button>
         <Button
           buttonType="primary"
@@ -98,11 +101,11 @@ const TopPanel = (props: Props) => {
           className="flex flex-row flex-wrap items-center gap-x-2 py-3"
           onClick={handleCreateLink}
           disabled={disableCreateLink}
-          tooltip={disableCreateLink ? 'No links to save!' : ''}
+          tooltip={disableCreateLink ? translate('metadata.linking.noLinksToSave') : ''}
           loading={createInProgress}
         >
           <Icon path={mdiLinkPlus} size={1} />
-          Save Links
+          {translate('metadata.linking.saveLinks')}
         </Button>
       </div>
     </ShokoPanel>

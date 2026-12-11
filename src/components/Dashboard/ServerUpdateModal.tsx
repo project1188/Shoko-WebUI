@@ -1,4 +1,5 @@
 import UpdateModal from '@/components/Dashboard/UpdateModal';
+import { translate } from '@/core/i18n';
 import { useVersionQuery } from '@/core/react-query/init/queries';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import { useServerUpdateCheckQuery } from '@/core/react-query/webui/queries';
@@ -29,7 +30,7 @@ const ServerUpdateModal = ({ onClose, show }: Props) => {
       updatePending={false}
       updateSuccess={false}
     >
-      {updateCheckData?.Description ?? 'No changelog available!'}
+      {updateCheckData?.Description ?? translate('dashboard.updateModal.noChangelog')}
     </UpdateModal>
   );
 };

@@ -5,6 +5,7 @@ import { produce } from 'immer';
 import Button from '@/components/Input/Button';
 import ModalPanel from '@/components/Panels/ModalPanel';
 import ReleaseManagementSettings from '@/components/Settings/HashingAndReleaseSettings/ReleaseManagementSettings';
+import { translate } from '@/core/i18n';
 import { usePatchSettingsMutation } from '@/core/react-query/settings/mutations';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import useToggleModalKeybinds from '@/hooks/useToggleModalKeybinds';
@@ -40,15 +41,15 @@ const ReleaseManagementSettingsModal = ({ onClose, show }: Props) => {
       show={show}
       onRequestClose={onClose}
       onAfterOpen={() => setPreferences(settings.ReleaseComparisonPreferences)}
-      header="Release Management Settings"
+      header={translate('dialogs.releaseManagement.title')}
       size="md"
       footer={
         <div className="flex justify-end gap-x-3">
           <Button onClick={onClose} buttonType="secondary" buttonSize="normal">
-            Cancel
+            {translate('common.cancel')}
           </Button>
           <Button onClick={handleSave} buttonType="primary" buttonSize="normal" loading={isPending}>
-            Save
+            {translate('common.save')}
           </Button>
         </div>
       }

@@ -20,6 +20,7 @@ import { flatMap, toNumber } from 'lodash';
 import EditSeriesModal from '@/components/Collection/Series/EditSeriesModal';
 import SeriesTopPanel from '@/components/Collection/SeriesTopPanel';
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { useGroupQuery } from '@/core/react-query/group/queries';
 import { useSeriesImagesInfiniteQuery, useSeriesQuery } from '@/core/react-query/series/queries';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
@@ -122,7 +123,7 @@ const Series = () => {
       <div className="my-6 flex flex-col items-center gap-y-3">
         <div className="flex flex-row items-center gap-x-4">
           <Link className="text-xl font-semibold text-panel-text-primary" to="/webui/collection">
-            Collection
+            {translate('shell.nav.collection')}
           </Link>
           <Icon className="flex-none text-panel-icon" path={mdiChevronRight} size={1} />
           {groupQuery.isSuccess && groupQuery.data.Size > 1 && (
@@ -146,12 +147,12 @@ const Series = () => {
       </div>
       <SeriesTopPanel series={series} />
       <div className="flex flex-wrap gap-x-10 gap-y-4 rounded-lg border border-panel-border bg-panel-background-transparent p-6 font-semibold">
-        <SeriesTab to="overview" icon={mdiInformationOutline} text="Overview" />
-        <SeriesTab to="episodes" icon={mdiFilmstrip} text="Episodes" />
-        <SeriesTab to="credits" icon={mdiAccountGroupOutline} text="Credits" />
-        <SeriesTab to="images" icon={mdiImageMultipleOutline} text="Images" />
-        <SeriesTab to="tags" icon={mdiTagTextOutline} text="Tags" />
-        <SeriesTab to="files" icon={mdiFileDocumentMultipleOutline} text="Files" />
+        <SeriesTab to="overview" icon={mdiInformationOutline} text={translate('series.tabs.overview')} />
+        <SeriesTab to="episodes" icon={mdiFilmstrip} text={translate('series.tabs.episodes')} />
+        <SeriesTab to="credits" icon={mdiAccountGroupOutline} text={translate('series.tabs.credits')} />
+        <SeriesTab to="images" icon={mdiImageMultipleOutline} text={translate('series.tabs.images')} />
+        <SeriesTab to="tags" icon={mdiTagTextOutline} text={translate('series.tabs.tags')} />
+        <SeriesTab to="files" icon={mdiFileDocumentMultipleOutline} text={translate('series.tabs.files')} />
         <Button
           buttonType="secondary"
           buttonSize="normal"
@@ -159,7 +160,7 @@ const Series = () => {
           onClick={onClickHandler}
         >
           <Icon path={mdiPencilCircleOutline} size={1} />
-          Edit Series
+          {translate('series.edit.title')}
         </Button>
       </div>
 

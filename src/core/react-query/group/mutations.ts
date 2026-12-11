@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 
 import { axios } from '@/core/axios';
+import { translate } from '@/core/i18n';
 import { imageEntityLabels } from '@/core/react-query/image-management/helpers';
 import { invalidateQueries } from '@/core/react-query/queryClient';
 import toast from '@/core/toast';
@@ -34,7 +35,7 @@ export const usePatchGroupMutation = () =>
     mutationFn: ({ groupId, operations }: PatchGroupRequestType) => axios.patch(`Group/${groupId}`, operations),
     onSuccess: (_, { seriesId }) => {
       defaultInvalidations(seriesId);
-      toast.success('Group updated!');
+      toast.success(translate('messages.group.updated'));
     },
   });
 
@@ -50,7 +51,7 @@ export const useCreateGroupMutation = () =>
       ),
     onSuccess: (_, seriesId) => {
       defaultInvalidations(seriesId);
-      toast.success('Created new group!');
+      toast.success(translate('messages.group.created'));
     },
   });
 
@@ -60,7 +61,7 @@ export const useMoveGroupMutation = () =>
       axios.patch(`Series/${seriesId}/Move/${groupId}`),
     onSuccess: (_, { seriesId }) => {
       defaultInvalidations(seriesId);
-      toast.success('Moved series into new group!');
+      toast.success(translate('messages.group.moved'));
     },
   });
 
@@ -77,7 +78,7 @@ export const useRelocateGroupFilesMutation = (groupId: number) =>
         ),
       );
     },
-    onSuccess: () => toast.success('Group files renamed/moved!'),
+    onSuccess: () => toast.success(translate('messages.group.filesRelocated')),
   });
 
 export const useUploadGroupImageMutation = () =>

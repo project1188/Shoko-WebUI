@@ -10,6 +10,7 @@ import ItemCount from '@/components/Utilities/ItemCount';
 import MenuButton from '@/components/Utilities/Unrecognized/MenuButton';
 import Title from '@/components/Utilities/Unrecognized/Title';
 import UtilitiesTable from '@/components/Utilities/UtilitiesTable';
+import { translate } from '@/core/i18n';
 import { useIgnoreFileMutation } from '@/core/react-query/file/mutations';
 import { useFilesInfiniteQuery } from '@/core/react-query/file/queries';
 import { useManagedFoldersQuery } from '@/core/react-query/managed-folder/queries';
@@ -61,20 +62,20 @@ const Menu = (
             invalidateQueries(['files', { include_only: ['Ignored'] }]);
           }}
           icon={mdiRefresh}
-          name="Refresh"
+          name={translate('common.refresh')}
         />
       </TransitionDiv>
       <TransitionDiv className="absolute flex grow gap-x-4" show={selectedRows.length !== 0}>
         <MenuButton
           onClick={restoreFiles}
           icon={mdiEyeOutline}
-          name="Restore"
+          name={translate('unrecognized.actions.restore')}
           highlightType="danger"
         />
         <MenuButton
           onClick={() => setSelectedRows([])}
           icon={mdiCloseCircleOutline}
-          name="Cancel Selection"
+          name={translate('common.cancelSelection')}
           highlightType="primary"
         />
       </TransitionDiv>
@@ -125,14 +126,14 @@ const IgnoredFilesTab = () => {
 
   return (
     <>
-      <title>Ignored Files | Shoko</title>
+      <title>{translate('unrecognized.ignored.documentTitle')}</title>
       <div className="flex grow flex-col gap-y-6">
         <div>
           <ShokoPanel title={<Title />} options={<ItemCount count={fileCount} selected={selectedRows?.length} />}>
             <div className="flex items-center gap-x-3">
               <Input
                 type="text"
-                placeholder="Search..."
+                placeholder={translate('common.searchEllipsis')}
                 startIcon={mdiMagnify}
                 id="search"
                 value={search}
@@ -155,7 +156,9 @@ const IgnoredFilesTab = () => {
           )}
 
           {!filesQuery.isPending && fileCount === 0 && (
-            <div className="flex grow items-center justify-center font-semibold">No ignored file(s)!</div>
+            <div className="flex grow items-center justify-center font-semibold">
+              {translate('unrecognized.ignored.empty')}
+            </div>
           )}
 
           {filesQuery.isSuccess && fileCount > 0 && (

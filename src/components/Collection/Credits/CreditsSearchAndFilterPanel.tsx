@@ -5,6 +5,7 @@ import Icon from '@mdi/react';
 import Checkbox from '@/components/Input/Checkbox';
 import Input from '@/components/Input/Input';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
+import { translate } from '@/core/i18n';
 
 type Props = {
   inputPlaceholder: string;
@@ -29,7 +30,7 @@ const CreditsSearchAndFilterPanel = (
   }: Props,
 ) => (
   <ShokoPanel
-    title="Search & Filter"
+    title={translate('series.searchAndFilter')}
     className="w-100"
     contentClassName="gap-y-6"
     sticky
@@ -38,7 +39,7 @@ const CreditsSearchAndFilterPanel = (
   >
     <div className="flex flex-col gap-y-2">
       <span className="flex w-full text-base font-semibold">
-        Name
+        {translate('common.name')}
       </span>
       <Input
         id="search"
@@ -51,7 +52,7 @@ const CreditsSearchAndFilterPanel = (
       />
     </div>
     <div className="flex flex-col gap-y-2">
-      <div className="text-base font-semibold">Roles</div>
+      <div className="text-base font-semibold">{translate('series.credits.roles')}</div>
       <div className="flex flex-col gap-y-2 rounded-lg bg-panel-input p-6">
         {uniqueRoles.map(desc => (
           <Checkbox
@@ -66,14 +67,14 @@ const CreditsSearchAndFilterPanel = (
       </div>
     </div>
     <div className="flex flex-col gap-y-2">
-      <div className="text-base font-semibold">Quick Actions</div>
+      <div className="text-base font-semibold">{translate('series.credits.quickActions')}</div>
       <button
         type="button"
         className="flex w-full flex-row justify-between disabled:cursor-not-allowed disabled:opacity-65"
         onClick={refreshAniDbAction}
         disabled={aniDbRefreshing}
       >
-        Force refresh: AniDB
+        {translate('series.credits.forceRefresh')}
         <Icon
           path={mdiPlayCircleOutline}
           className="pointer-events-auto text-panel-icon-action group-disabled:cursor-not-allowed"
@@ -85,7 +86,7 @@ const CreditsSearchAndFilterPanel = (
     <div className="flex flex-row gap-x-3">
       <Icon path={mdiInformationOutline} className="text-panel-icon-warning" size={1} />
       <div className="grow text-base font-semibold">
-        Warning! Possible Spoilers
+        {translate('series.credits.spoilerWarning')}
       </div>
     </div>
   </ShokoPanel>

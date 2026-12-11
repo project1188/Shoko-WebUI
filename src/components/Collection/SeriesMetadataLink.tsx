@@ -4,6 +4,7 @@ import { Icon } from '@mdi/react';
 
 import MetadataSourceIcon from '@/components/Collection/MetadataSourceIcon';
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { isAnidbSource } from '@/core/react-query/metadata/helpers';
 import { useSeriesMetadataDeleteLinkMutation } from '@/core/react-query/metadata/mutations';
 import { invalidateQueries, resetQueries } from '@/core/react-query/queryClient';
@@ -86,10 +87,10 @@ const SeriesMetadataLink = ({
         </div>
         {!isAnidb && !readOnly && type && (
           <div className="flex gap-x-2">
-            <Button onClick={editLink} tooltip="Edit Link">
+            <Button onClick={editLink} tooltip={translate('collection.seriesMetadataLink.editLink')}>
               <Icon className="text-panel-icon-action" path={mdiPencilCircleOutline} size={1} />
             </Button>
-            <Button onClick={removeLink} tooltip="Remove Link">
+            <Button onClick={removeLink} tooltip={translate('collection.seriesMetadataLink.removeLink')}>
               <Icon className="text-panel-icon-danger" path={mdiCloseCircleOutline} size={1} />
             </Button>
           </div>

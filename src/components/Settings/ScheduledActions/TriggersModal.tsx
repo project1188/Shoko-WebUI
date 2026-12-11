@@ -6,6 +6,7 @@ import Button from '@/components/Input/Button';
 import SelectSmall from '@/components/Input/SelectSmall';
 import ModalPanel from '@/components/Panels/ModalPanel';
 import TriggerEditor from '@/components/Settings/ScheduledActions/TriggerEditor';
+import { translate } from '@/core/i18n';
 import {
   createTrigger,
   describeMinutes,
@@ -102,7 +103,9 @@ const TriggersModal = ({ action, onClose, show }: Props) => {
       header={
         <div className="flex items-center gap-x-2 text-xl font-semibold">
           {action.Name}
-          <span className="text-xs opacity-65">{action.HasCustomTriggers ? '(Custom)' : '(Defaults)'}</span>
+          <span className="text-xs opacity-65">
+            {action.HasCustomTriggers ? translate('plugins.triggers.custom') : translate('plugins.triggers.defaults')}
+          </span>
         </div>
       }
       subHeader={summary}
@@ -114,7 +117,7 @@ const TriggersModal = ({ action, onClose, show }: Props) => {
             onClick={onClose}
             disabled={isSavePending}
           >
-            Cancel
+            {translate('common.cancel')}
           </Button>
           <Button
             buttonType="secondary"
@@ -122,7 +125,7 @@ const TriggersModal = ({ action, onClose, show }: Props) => {
             onClick={handleReset}
             loading={isResetPending}
             disabled={!action.HasCustomTriggers || isResetPending || isSavePending}
-            tooltip={action.HasCustomTriggers ? '' : 'The defaults are in effect'}
+            tooltip={action.HasCustomTriggers ? '' : translate('plugins.triggers.defaultsInEffect')}
           >
             Reset to Defaults
           </Button>
@@ -133,21 +136,21 @@ const TriggersModal = ({ action, onClose, show }: Props) => {
             loading={isSavePending}
             disabled={!isEdited || isSavePending || isResetPending}
           >
-            Save Triggers
+            {translate('plugins.triggers.save')}
           </Button>
         </div>
       }
     >
       <div className="flex flex-col gap-y-2">
         <div className="flex items-center justify-between">
-          <div>Triggers</div>
+          <div>{translate('plugins.triggers.title')}</div>
 
           <SelectSmall
             id={`scheduled-action-${action.ID}-add`}
             value=""
             onChange={event => addTrigger(event.target.value)}
           >
-            <option value="" disabled>Add Trigger…</option>
+            <option value="" disabled>{translate('plugins.triggers.add')}</option>
             {map(triggerTypes, (item, type) => <option key={type} value={type}>{item.label}</option>)}
           </SelectSmall>
         </div>
@@ -155,7 +158,7 @@ const TriggersModal = ({ action, onClose, show }: Props) => {
         <div className="flex max-h-96 flex-col gap-y-2 overflow-y-auto pr-2">
           {draft.length === 0 && (
             <div className="text-sm opacity-65">
-              No triggers. It only runs manually.
+              {translate('plugins.triggers.empty')}
             </div>
           )}
 

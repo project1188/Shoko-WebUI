@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import Action from '@/components/Collection/Series/EditSeriesTabs/Action';
 import ConfirmationPromptModal from '@/components/Dialogs/ConfirmationPromptModal';
+import { translate } from '@/core/i18n';
 import { useDeleteSeriesMutation } from '@/core/react-query/series/mutations';
 import toast from '@/core/toast';
 import useNavigateVoid from '@/hooks/useNavigateVoid';
@@ -22,50 +23,50 @@ const DeleteActionsTab = ({ seriesId }: Props) => {
     if (!showConfirmModal || deletePending) return;
     await deleteSeriesAsync({ seriesId, deleteFiles: true, completelyRemove: true })
       .then(() => {
-        toast.success('Series deleted completely!');
+        toast.success(translate('series.delete.deletedCompletely'));
         navigateToCollection();
       })
-      .catch(() => toast.error('Series could not be deleted.'));
+      .catch(() => toast.error(translate('series.delete.failed')));
   };
 
   return (
     <div className="flex grow flex-col gap-y-4 overflow-y-auto">
       <Action
-        name="Delete Series - Keep Files"
-        description="Deletes the series from Shoko but does not delete the files. Cached AniDB data is preserved."
+        name={translate('series.delete.keepFiles.name')}
+        description={translate('series.delete.keepFiles.description')}
         onClick={() =>
           deleteSeries({ seriesId, deleteFiles: false }, {
             onSuccess: () => {
-              toast.success('Series deleted!');
+              toast.success(translate('series.delete.deleted'));
               navigateToCollection();
             },
           })}
       />
       <Action
-        name="Delete Series - Remove Files"
-        description="Deletes the series from Shoko along with the files"
+        name={translate('series.delete.removeFiles.name')}
+        description={translate('series.delete.removeFiles.description')}
         onClick={() =>
           deleteSeries({ seriesId, deleteFiles: true }, {
             onSuccess: () => {
-              toast.success('Series and files deleted!');
+              toast.success(translate('series.delete.deletedWithFiles'));
               navigateToCollection();
             },
           })}
       />
       <Action
-        name="Delete Series - All Series Data and Files"
-        description="Removes ALL DATA AND FILES relating to the series. Use with caution, as you may get temp banned from AniDB if it's abused"
+        name={translate('series.delete.allData.name')}
+        description={translate('series.delete.allData.description')}
         onClick={() => setShowConfirmModal(true)}
       />
       <ConfirmationPromptModal
         show={showConfirmModal}
-        title="Confirm delete ALL SERIES DATA AND FILES"
+        title={translate('series.delete.confirmTitle')}
         onConfirm={handleDelete}
         onClose={() => setShowConfirmModal(false)}
-        confirmText="Delete"
+        confirmText={translate('common.delete')}
         confirmButtonType="danger"
       >
-        Are you sure you want to delete ALL SERIES DATA AND FILES?
+        {translate('series.delete.confirmBody')}
       </ConfirmationPromptModal>
     </div>
   );

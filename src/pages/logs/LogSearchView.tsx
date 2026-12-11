@@ -4,6 +4,7 @@ import { Icon } from '@mdi/react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { toServerSearch } from '@/core/react-query/logging/helpers';
 import { useLogsSearchQuery } from '@/core/react-query/logging/queries';
 import useVirtualizerScrollRectWorkaround from '@/hooks/useVirtualizerScrollRectWorkaround';
@@ -59,18 +60,18 @@ const LogSearchView = ({ activeLevels, onClearFilters, search }: Props) => {
       {searching && (
         <div className="flex h-full flex-col items-center justify-center gap-y-2 text-panel-text">
           <Icon path={mdiLoading} size={2} spin className="text-panel-icon-action" />
-          <div className="font-semibold">Searching server logs...</div>
-          <div className="text-sm opacity-65">This covers the full log history, not just the live tail.</div>
+          <div className="font-semibold">{translate('logs.search.searching')}</div>
+          <div className="text-sm opacity-65">{translate('logs.search.searchingHint')}</div>
         </div>
       )}
 
       {!searching && !isFetching && logEntries.length === 0 && (
         <div className="flex h-full flex-col items-center justify-center gap-y-2 text-panel-text">
           <Icon path={mdiTextSearch} size={2} className="opacity-50" />
-          <div className="font-semibold">No server log entries match your search.</div>
-          <div className="text-sm opacity-65">Try different keywords or clear the filters.</div>
+          <div className="font-semibold">{translate('logs.search.empty')}</div>
+          <div className="text-sm opacity-65">{translate('logs.search.emptyHint')}</div>
           <Button buttonType="primary" buttonSize="small" className="mt-2" onClick={onClearFilters}>
-            Clear filters
+            {translate('common.clearFilters')}
           </Button>
         </div>
       )}

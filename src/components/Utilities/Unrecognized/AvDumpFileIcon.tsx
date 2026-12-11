@@ -13,6 +13,7 @@ import Icon from '@mdi/react';
 import cx from 'classnames';
 
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { useAvdumpFilesMutation } from '@/core/react-query/avdump/mutations';
 import { useSelector } from '@/core/store';
 import toast from '@/core/toast';
@@ -37,7 +38,7 @@ const AVDumpFileIcon = ({ file, truck = false }: { file: FileType, truck?: boole
       return {
         path: mdiLoading,
         color: 'text-panel-text-primary',
-        title: 'Dumping Now!',
+        title: translate('unrecognized.avdump.dumpingNow'),
         state: 'running',
       } as const;
     }
@@ -46,7 +47,7 @@ const AVDumpFileIcon = ({ file, truck = false }: { file: FileType, truck?: boole
       return {
         path: mdiFileDocumentAlertOutline,
         color: 'text-panel-icon-danger',
-        title: 'Dump Failed!',
+        title: translate('unrecognized.avdump.dumpFailed'),
         state: 'failed',
       } as const;
     }
@@ -55,7 +56,7 @@ const AVDumpFileIcon = ({ file, truck = false }: { file: FileType, truck?: boole
       return {
         path: mdiFileDocumentArrowRightOutline,
         color: 'text-panel-icon-important',
-        title: 'Dumped Successfully!',
+        title: translate('unrecognized.avdump.dumpedSuccessfully'),
         state: 'success',
       } as const;
     }
@@ -64,7 +65,7 @@ const AVDumpFileIcon = ({ file, truck = false }: { file: FileType, truck?: boole
       return {
         path: mdiFileDocumentRefreshOutline,
         color: 'text-panel-icon-action',
-        title: 'Dumping Queued!',
+        title: translate('unrecognized.avdump.queued'),
         state: 'queued',
       } as const;
     }
@@ -73,7 +74,7 @@ const AVDumpFileIcon = ({ file, truck = false }: { file: FileType, truck?: boole
       return {
         path: mdiFileDocumentArrowRightOutline,
         color: 'text-panel-icon-important',
-        title: 'Previously Dumped!',
+        title: translate('unrecognized.avdump.previouslyDumped'),
         state: 'success',
       } as const;
     }
@@ -82,7 +83,7 @@ const AVDumpFileIcon = ({ file, truck = false }: { file: FileType, truck?: boole
       return {
         path: mdiDumpTruck,
         color: 'text-panel-icon-action',
-        title: 'Click to Dump!',
+        title: translate('unrecognized.avdump.clickToDump'),
         state: 'idle',
       } as const;
     }
@@ -95,13 +96,13 @@ const AVDumpFileIcon = ({ file, truck = false }: { file: FileType, truck?: boole
         ? {
           path: mdiFileDocumentCheckOutline,
           color: 'text-panel-text-primary',
-          title: 'Computed CRC32 matches filename!',
+          title: translate('unrecognized.avdump.crc32Match'),
           state: 'info',
         } as const
         : {
           path: mdiFileDocumentAlertOutline,
           color: 'text-panel-text-warning',
-          title: 'Computed CRC32 does not match filename!',
+          title: translate('unrecognized.avdump.crc32Mismatch'),
           state: 'info',
         } as const;
     }
@@ -117,13 +118,13 @@ const AVDumpFileIcon = ({ file, truck = false }: { file: FileType, truck?: boole
     event.stopPropagation();
     if (state === 'idle' || state === 'failed') {
       avdumpFiles({ FileIDs: [fileId], Priority: true })
-        .catch((error: AxiosError) => toast.error('AVDump failed!', processError(error)));
+        .catch((error: AxiosError) => toast.error(translate('unrecognized.avdump.failed'), processError(error)));
     }
   };
 
   const handleCopy = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
-    copyToClipboard(ed2kHashLink, 'ED2K hash').catch(console.error);
+    copyToClipboard(ed2kHashLink, translate('unrecognized.ed2kHash')).catch(console.error);
   };
 
   return (

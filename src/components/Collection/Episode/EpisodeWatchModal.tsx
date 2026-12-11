@@ -4,6 +4,7 @@ import { map } from 'lodash';
 
 import Action from '@/components/Collection/Series/EditSeriesTabs/Action';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 
 type FilteredEpisodesTabProps = {
   markFilteredWatched: () => void;
@@ -24,13 +25,13 @@ const tabs = {
 const FilteredEpisodesTab = ({ markFilteredUnwatched, markFilteredWatched }: FilteredEpisodesTabProps) => (
   <>
     <Action
-      name="Mark as watched"
-      description="Mark the filtered episodes as watched."
+      name={translate('series.watchOptions.markWatched.name')}
+      description={translate('series.watchOptions.markWatched.description')}
       onClick={markFilteredWatched}
     />
     <Action
-      name="Mark as unwatched"
-      description="Mark the filtered episodes as unwatched."
+      name={translate('series.watchOptions.markUnwatched.name')}
+      description={translate('series.watchOptions.markUnwatched.description')}
       onClick={markFilteredUnwatched}
     />
   </>
@@ -43,7 +44,7 @@ const renderTab = (
 ) => {
   switch (activeTab) {
     case 'selected_episodes':
-      return <>Not yet implemented!</>;
+      return <>{translate('series.watchOptions.notImplemented')}</>;
     case 'filtered_episodes':
     default:
       return (
@@ -61,7 +62,7 @@ const EpisodeWatchModal = (
     <ModalPanel
       show={show}
       onRequestClose={onRequestClose}
-      header="Watch Options"
+      header={translate('series.watchOptions.title')}
       size="md"
       noPadding
       noGap

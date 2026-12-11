@@ -1,6 +1,7 @@
 import { mdiMagnify, mdiPencil, mdiSelectAll, mdiSelection, mdiSelectionRemove, mdiTrayPlus } from '@mdi/js';
 
 import MenuButton from '@/components/Utilities/Unrecognized/MenuButton';
+import { translate } from '@/core/i18n';
 import { EDITABLE_STATES } from '@/core/utilities/releaseInfoHelpers';
 
 import type { ManualLinkType } from '@/core/types/utilities/link-files-with-providers';
@@ -34,7 +35,7 @@ const Menu = (props: Props) => {
       <MenuButton
         onClick={openSearchDialog}
         icon={mdiMagnify}
-        name="Search for Release Info"
+        name={translate('linking.menu.search')}
         keybinding="S"
         disabled={releaseActionsDisabled}
       />
@@ -42,7 +43,7 @@ const Menu = (props: Props) => {
       <MenuButton
         onClick={onEditReleaseInfo}
         icon={mdiPencil}
-        name="Edit Release Info"
+        name={translate('linking.menu.editRelease')}
         keybinding="E"
         disabled={releaseActionsDisabled}
       />
@@ -50,7 +51,9 @@ const Menu = (props: Props) => {
       <MenuButton
         onClick={toggleAllSelectedLinks}
         icon={selectedLinks.length === linkCount ? mdiSelection : mdiSelectAll}
-        name={selectedLinks.length === linkCount ? 'Unselect All' : 'Select All'}
+        name={selectedLinks.length === linkCount
+          ? translate('linking.menu.unselectAll')
+          : translate('common.selectAll')}
         keybinding="A"
       />
 
@@ -59,7 +62,7 @@ const Menu = (props: Props) => {
         <MenuButton
           onClick={removeLinks}
           icon={mdiSelectionRemove}
-          name="Remove Selected"
+          name={translate('linking.menu.removeSelected')}
           keybinding="D"
         />
       )}
@@ -68,7 +71,7 @@ const Menu = (props: Props) => {
         <MenuButton
           onClick={addLinksToSubmitQueue}
           icon={mdiTrayPlus}
-          name="Submit Selected"
+          name={translate('linking.menu.submitSelected')}
           keybinding="Q"
         />
       )}

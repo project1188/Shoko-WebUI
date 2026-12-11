@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import prettyBytes from 'pretty-bytes';
 
 import ShokoPanel from '@/components/Panels/ShokoPanel';
+import { translate } from '@/core/i18n';
 import { useDashbordStatsQuery } from '@/core/react-query/dashboard/queries';
 import { resetFilter } from '@/core/slices/collection';
 import { useDispatch, useSelector } from '@/core/store';
@@ -56,30 +57,30 @@ const CollectionStats = () => {
   const childrenSecond = [
     <Item
       key="collection-size"
-      title="Collection Size"
+      title={translate('dashboard.collectionStats.collectionSize')}
       value={prettyBytes(statsQuery.data?.FileSize ?? 0, { binary: true })}
     />,
     <Item
       key="files"
-      title="Files"
+      title={translate('common.files')}
       value={statsQuery.data?.FileCount}
       link="/webui/utilities/file-search"
     />,
     <Item
       key="unrecognized-files"
-      title="Unrecognized Files"
+      title={translate('dashboard.unrecognizedFiles.title')}
       value={statsQuery.data?.UnrecognizedFiles}
       link="/webui/utilities/unrecognized"
     />,
     <Item
       key="multiple-files"
-      title="Duplicate Episodes"
+      title={translate('dashboard.collectionStats.duplicateEpisodes')}
       value={statsQuery.data?.EpisodesWithMultipleFiles}
       link="/webui/utilities/release-management"
     />,
     <Item
       key="duplicate-files"
-      title="Duplicate Hashes"
+      title={translate('dashboard.collectionStats.duplicateHashes')}
       value={statsQuery.data?.FilesWithDuplicateLocations}
       link="/webui/utilities/duplicate-files"
     />,
@@ -88,19 +89,19 @@ const CollectionStats = () => {
   const childrenThird = [
     <Item
       key="missing-links"
-      title="Missing TMDB Links"
+      title={translate('dashboard.collectionStats.missingTmdbLinks')}
       value={statsQuery.data?.SeriesWithMissingLinks}
       filter="MissingTmdbLink"
     />,
     <Item
       key="missing-episodes-collecting"
-      title="Missing Episodes (Collecting)"
+      title={translate('dashboard.collectionStats.missingEpisodesCollecting')}
       value={statsQuery.data?.MissingEpisodesCollecting}
       link="/webui/utilities/missing-episodes?onlyCollecting=true"
     />,
     <Item
       key="missing-episodes"
-      title="Missing Episodes (Total)"
+      title={translate('dashboard.collectionStats.missingEpisodesTotal')}
       value={statsQuery.data?.MissingEpisodes}
       link="/webui/utilities/missing-episodes"
     />,
@@ -108,7 +109,7 @@ const CollectionStats = () => {
 
   return (
     <ShokoPanel
-      title="Collection Statistics"
+      title={translate('dashboard.collectionStats.title')}
       isFetching={statsQuery.isPending}
       editMode={layoutEditMode}
       contentClassName="flex gap-y-6"

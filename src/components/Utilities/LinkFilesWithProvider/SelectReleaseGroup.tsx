@@ -3,6 +3,8 @@ import type { ChangeEvent, FocusEvent } from 'react';
 import { Combobox, ComboboxInput, ComboboxOption, ComboboxOptions } from '@headlessui/react';
 import cx from 'classnames';
 
+import { translate } from '@/core/i18n';
+
 import type { ReleaseGroupType } from '@/core/types/api/file';
 
 type Props = {
@@ -49,7 +51,7 @@ const SelectReleaseGroup = ({
       <ComboboxInput
         displayValue={(group: ReleaseGroupType | null) => {
           if (group) return group.Name;
-          return hasDifferent ? 'Multiple groups selected' : '';
+          return hasDifferent ? translate('linking.group.multipleSelected') : '';
         }}
         onChange={(event: ChangeEvent<HTMLInputElement>) => setQuery(event.target.value)}
         onFocus={(event: FocusEvent<HTMLInputElement>) => event.target.select()}
@@ -59,7 +61,7 @@ const SelectReleaseGroup = ({
           }
           setQuery('');
         }}
-        placeholder="Select release group"
+        placeholder={translate('linking.group.placeholder')}
         className={cx(
           'w-full rounded-lg border border-panel-border bg-panel-input px-4 py-2 text-left text-panel-text transition-colors focus:border-panel-text-primary focus:outline-hidden data-open:border-panel-text-primary',
           disabled && 'opacity-65',

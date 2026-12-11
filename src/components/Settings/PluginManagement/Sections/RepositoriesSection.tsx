@@ -7,6 +7,7 @@ import ConfirmationPromptModal from '@/components/Dialogs/ConfirmationPromptModa
 import Button from '@/components/Input/Button';
 import InsetPanel from '@/components/Panels/InsetPanel';
 import RepositoryModal from '@/components/Settings/PluginManagement/Dialogs/RepositoryModal';
+import { translate } from '@/core/i18n';
 import {
   useDeletePluginPackageRepositoryMutation,
   useSyncAllPluginPackageRepositoriesMutation,
@@ -26,15 +27,15 @@ const RepositoryCard = ({ repository }: { repository: PackageRepositoryInfoType 
 
   const handleSync = () => {
     syncRepository(repository.ID, {
-      onSuccess: () => toast.success('Repository synchronized', repository.Name),
-      onError: () => toast.error('Failed to synchronize repository', repository.Name),
+      onSuccess: () => toast.success(translate('plugins.repositories.synced'), repository.Name),
+      onError: () => toast.error(translate('plugins.repositories.syncFailed'), repository.Name),
     });
   };
 
   const handleDelete = async () => {
     await deleteRepository(repository.ID)
-      .then(() => toast.success('Repository removed', repository.Name))
-      .catch(() => toast.error('Failed to remove repository', repository.Name));
+      .then(() => toast.success(translate('plugins.repositories.removed'), repository.Name))
+      .catch(() => toast.error(translate('plugins.repositories.removeFailed'), repository.Name));
   };
 
   return (
@@ -44,10 +45,14 @@ const RepositoryCard = ({ repository }: { repository: PackageRepositoryInfoType 
           <div className="flex justify-between">
             <div className="font-semibold">{repository.Name}</div>
             <div className="flex gap-x-2">
-              <Button onClick={handleSync} disabled={isSyncPending} tooltip="Sync">
+              <Button onClick={handleSync} disabled={isSyncPending} tooltip={translate('plugins.repositories.sync')}>
                 <Icon path={mdiRefresh} size={0.8} spin={isSyncPending} />
               </Button>
-              <Button onClick={() => setConfirmDelete(true)} disabled={isDeletePending} tooltip="Delete">
+              <Button
+                onClick={() => setConfirmDelete(true)}
+                disabled={isDeletePending}
+                tooltip={translate('common.delete')}
+              >
                 <Icon path={mdiTrashCanOutline} size={0.8} className="text-panel-text-danger" />
               </Button>
             </div>
@@ -55,23 +60,23 @@ const RepositoryCard = ({ repository }: { repository: PackageRepositoryInfoType 
           <div className="truncate text-sm opacity-65">{repository.Url}</div>
         </div>
         <div className="text-sm opacity-65">
-          Last sync:&nbsp;
-          {formatDate(repository.LastFetchedAt, 'MMMM Do, YYYY HH:mm') || 'Never'}
+          {translate('plugins.repositories.lastSync')}&nbsp;
+          {formatDate(repository.LastFetchedAt, 'MMMM Do, YYYY HH:mm') || translate('common.never')}
         </div>
       </InsetPanel>
 
       <ConfirmationPromptModal
         show={confirmDelete}
-        title="Remove Plugin Repository"
+        title={translate('plugins.repositories.removeTitle')}
         confirmButtonType="danger"
-        confirmText="Remove"
+        confirmText={translate('common.remove')}
         onClose={() => setConfirmDelete(false)}
         onConfirm={handleDelete}
       >
         <div className="flex flex-wrap">
-          Do you want to remove the repository&nbsp;
+          {translate('plugins.repositories.removeConfirmPrefix')}&nbsp;
           <span className="font-semibold text-panel-text-important">{repository.Name}</span>
-          ?
+          {translate('plugins.repositories.removeConfirmSuffix')}
         </div>
       </ConfirmationPromptModal>
     </>
@@ -98,8 +103,8 @@ const RepositoriesSection = ({ query }: Props) => {
 
   const handleSyncAll = () => {
     syncAll(undefined, {
-      onSuccess: () => toast.success('Repositories synchronized'),
-      onError: () => toast.error('Failed to synchronize repositories'),
+      onSuccess: () => toast.success(translate('plugins.repositories.syncedAll')),
+      onError: () => toast.error(translate('plugins.repositories.syncAllFailed')),
     });
   };
 
@@ -119,7 +124,7 @@ const RepositoriesSection = ({ query }: Props) => {
           buttonSize="normal"
           onClick={toggleRepositoryModal}
         >
-          Add Repository
+          {translate('plugins.repositories.add')}
         </Button>
 
         <Button
@@ -129,15 +134,17 @@ const RepositoriesSection = ({ query }: Props) => {
           loading={isSyncAllPending}
           disabled={repositoriesQuery.isError}
         >
-          Sync All
+          {translate('plugins.repositories.syncAll')}
         </Button>
       </div>
 
       {(repositoriesQuery.isError || repositoriesQuery.data?.length === 0) && (
         <InsetPanel className="flex flex-col gap-y-2 p-6">
-          <div className="text-lg font-semibold">Repositories unavailable</div>
+          <div className="text-lg font-semibold">{translate('plugins.repositories.unavailable')}</div>
           <div className="opacity-65">
-            {repositoriesQuery.isError ? 'Repository data could not be loaded.' : 'No repositories are configured'}
+            {repositoriesQuery.isError
+              ? translate('plugins.repositories.loadFailed')
+              : translate('plugins.repositories.empty')}
           </div>
         </InsetPanel>
       )}

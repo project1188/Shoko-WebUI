@@ -9,6 +9,7 @@ import ConfirmationPromptModal from '@/components/Dialogs/ConfirmationPromptModa
 import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import InsetPanel from '@/components/Panels/InsetPanel';
+import { translate } from '@/core/i18n';
 import { useDeleteAllPluginVersionsMutation, useUpdatePluginMutation } from '@/core/react-query/plugin/mutations';
 import { usePluginsQuery } from '@/core/react-query/plugin/queries';
 import toast from '@/core/toast';
@@ -28,8 +29,8 @@ const Plugin = ({ plugin }: { plugin: PluginInfoType }) => {
 
   const handleUninstall = async () => {
     await uninstallPlugin({ pluginId: plugin.ID, purgeConfiguration })
-      .then(() => toast.success('Plugin uninstalled!', plugin.Name))
-      .catch(() => toast.error('Failed to uninstall plugin', plugin.Name));
+      .then(() => toast.success(translate('plugins.installed.uninstalled'), plugin.Name))
+      .catch(() => toast.error(translate('plugins.installed.uninstallFailed'), plugin.Name));
   };
 
   const thumbnailUrl = plugin.Thumbnail ? `/api/v3/Plugin/${plugin.ID}/Thumbnail` : null;
@@ -56,8 +57,8 @@ const Plugin = ({ plugin }: { plugin: PluginInfoType }) => {
               tooltip={
                 /* oxlint-disable-next-line no-nested-ternary -- nested ternary composes the enable/disable tooltip */
                 plugin.CanEnableOrDisable
-                  ? (plugin.IsEnabled ? 'Disable' : 'Enable')
-                  : 'Cannot be enabled/disabled'
+                  ? (plugin.IsEnabled ? translate('common.disable') : translate('common.enable'))
+                  : translate('plugins.installed.cannotToggle')
               }
             >
               <Icon
@@ -73,8 +74,10 @@ const Plugin = ({ plugin }: { plugin: PluginInfoType }) => {
               tooltip={
                 /* oxlint-disable-next-line no-nested-ternary -- nested ternary composes the uninstall tooltip */
                 plugin.IsInstalled
-                  ? (plugin.CanUninstall ? 'Uninstall' : 'Cannot be uninstalled')
-                  : 'Already uninstalled'
+                  ? (plugin.CanUninstall
+                    ? translate('common.uninstall')
+                    : translate('plugins.installed.cannotUninstall'))
+                  : translate('plugins.installed.alreadyUninstalled')
               }
             >
               <Icon path={mdiTrashCanOutline} size={0.9} className="text-panel-text-danger" />
@@ -89,13 +92,13 @@ const Plugin = ({ plugin }: { plugin: PluginInfoType }) => {
         <div className="flex gap-x-2">
           {plugin.RestartPending && (
             <Badge className="bg-panel-text-warning text-button-primary-text">
-              Restart required
+              {translate('plugins.management.restartRequired')}
             </Badge>
           )}
 
           {!plugin.CanLoad && (
             <Badge className="bg-panel-text-danger text-button-primary-text">
-              Incompatible
+              {translate('plugins.management.incompatible')}
             </Badge>
           )}
         </div>
@@ -110,21 +113,21 @@ const Plugin = ({ plugin }: { plugin: PluginInfoType }) => {
         title={`Uninstall ${plugin.Name}`}
       >
         <div className="flex flex-wrap">
-          Do you want to uninstall the plugin&nbsp;
+          {translate('plugins.installed.uninstallConfirmPrefix')}&nbsp;
           <span className="font-semibold text-panel-text-important">{plugin.Name}</span>
-          ?
+          {translate('plugins.installed.uninstallConfirmSuffix')}
         </div>
 
         <InsetPanel className="px-4 py-3">
           <Checkbox
             id="plugin-uninstall-purge-configuration"
             isChecked={purgeConfiguration}
-            label="Remove plugin configuration"
+            label={translate('plugins.installed.purgeConfiguration')}
             labelRight
             onChange={event => setPurgeConfiguration(event.target.checked)}
           />
           <div className="mt-2 text-sm opacity-65">
-            Leave unchecked to keep configuration if the plugin is reinstalled later.
+            {translate('plugins.installed.purgeConfigurationHint')}
           </div>
         </InsetPanel>
       </ConfirmationPromptModal>
@@ -146,16 +149,16 @@ const InstalledSection = ({ query }: Props) => {
   if (pluginsQuery.isError) {
     return (
       <InsetPanel className="flex flex-col gap-y-2 p-6">
-        <div className="text-lg font-semibold">Installed plugins unavailable</div>
+        <div className="text-lg font-semibold">{translate('plugins.installed.unavailable')}</div>
         <div className="opacity-65">
-          Installed plugin data could not be loaded.
+          {translate('plugins.installed.loadFailed')}
         </div>
       </InsetPanel>
     );
   }
 
   if (pluginsQuery.data?.length === 0) {
-    return <InsetPanel className="p-6">No installed plugins found.</InsetPanel>;
+    return <InsetPanel className="p-6">{translate('plugins.installed.empty')}</InsetPanel>;
   }
 
   return (

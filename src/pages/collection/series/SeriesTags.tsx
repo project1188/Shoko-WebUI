@@ -8,6 +8,7 @@ import { useDebounceValue, useToggle } from 'usehooks-ts';
 import CleanDescription from '@/components/Collection/CleanDescription';
 import TagDetailsModal from '@/components/Collection/Tags/TagDetailsModal';
 import TagsSearchAndFilterPanel from '@/components/Collection/Tags/TagsSearchAndFilterPanel';
+import { translate } from '@/core/i18n';
 import { useSeriesTagsQuery } from '@/core/react-query/series/queries';
 
 import type { SeriesContextType } from '@/components/Collection/constants';
@@ -17,7 +18,7 @@ const cleanString = (input = '') => input.replaceAll(' ', '').toLowerCase();
 
 const SingleTag = ({ onTagExpand, tag }: { tag: TagType, onTagExpand: (tag: TagType) => void }) => {
   const emitTag = () => onTagExpand(tag);
-  const tagDescription = tag.Description?.trim() ? tag.Description : 'Tag Description Not Available.';
+  const tagDescription = tag.Description?.trim() ? tag.Description : translate('series.tags.noDescription');
 
   return (
     <div
@@ -96,7 +97,7 @@ const SeriesTags = () => {
   const header = (
     <div className="flex h-24.5 items-center justify-between rounded-lg border border-panel-border bg-panel-background-transparent px-6 py-5">
       <div className="flex flex-wrap text-xl font-semibold 2xl:flex-nowrap">
-        <span>Tags</span>
+        <span>{translate('series.tabs.tags')}</span>
         <span className="hidden px-2 2xl:inline">|</span>
         <span>
           {(debouncedSearch !== '' || tagSourceFilter.size > 0 || showSpoilers) && (
@@ -104,13 +105,13 @@ const SeriesTags = () => {
               <span className="pr-2 text-panel-text-important">
                 {filteredTags?.length}
               </span>
-              of&nbsp;
+              {translate('series.ofTotal')}&nbsp;
             </>
           )}
           <span className="pr-2 text-panel-text-important">
             {isSuccess ? tagsQueryData.length : '-'}
           </span>
-          Tags Listed
+          {translate('series.tags.listed')}
         </span>
       </div>
     </div>

@@ -7,6 +7,7 @@ import { produce } from 'immer';
 import { cloneDeep } from 'lodash';
 
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { initialSettings } from '@/core/react-query/settings/helpers';
 import { usePatchSettingsMutation } from '@/core/react-query/settings/mutations';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
@@ -42,11 +43,15 @@ const Toast = (
 
   return (
     <div className="flex flex-col gap-y-3">
-      Edit Mode Enabled
+      {translate('dashboard.layout.editMode')}
       <div className="flex items-center justify-end gap-x-3 font-semibold">
-        <Button onClick={resetLayout} buttonType="danger" className="px-3 py-1.5">Reset to Default</Button>
-        <Button onClick={cancelLayoutChange} buttonType="secondary" className="px-3 py-1.5">Cancel</Button>
-        <Button onClick={saveNewLayout} buttonType="primary" className="px-3 py-1.5">Save</Button>
+        <Button onClick={resetLayout} buttonType="danger" className="px-3 py-1.5">
+          {translate('common.resetToDefault')}
+        </Button>
+        <Button onClick={cancelLayoutChange} buttonType="secondary" className="px-3 py-1.5">
+          {translate('common.cancel')}
+        </Button>
+        <Button onClick={saveNewLayout} buttonType="primary" className="px-3 py-1.5">{translate('common.save')}</Button>
       </div>
     </div>
   );
@@ -112,7 +117,7 @@ const DashboardPage = () => {
       onSuccess: () => {
         dispatch(setLayoutEditMode(false));
         toast.dismiss('layoutEditMode');
-        toast.success(reset ? 'Layout reset to default!' : 'Layout Saved!');
+        toast.success(reset ? translate('dashboard.layout.resetSuccess') : translate('dashboard.layout.saveSuccess'));
         // Force the grid to re-measure after the layout is saved/reset.
         window.dispatchEvent(new Event('resize'));
       },
@@ -158,7 +163,7 @@ const DashboardPage = () => {
 
   return (
     <>
-      <title>Dashboard | Shoko</title>
+      <title>{translate('dashboard.documentTitle')}</title>
       <div ref={gridContainerRef}>
         <ResponsiveGridLayout
           width={gridWidth}

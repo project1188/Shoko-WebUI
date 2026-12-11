@@ -5,6 +5,7 @@ import cx from 'classnames';
 import prettyBytes from 'pretty-bytes';
 
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { useRescanManagedFolderMutation } from '@/core/react-query/managed-folder/mutations';
 import { setEdit } from '@/core/slices/modals/managedFolder';
 import { useDispatch } from '@/core/store';
@@ -26,10 +27,22 @@ const ManagedFolder = (props: ManagedFolderProps) => {
 
   let flags = '';
 
-  if (folder.DropFolderType === 'Both') flags = 'Source, Destination';
-  else if (folder.DropFolderType !== 'None') flags = folder.DropFolderType ?? '';
+  if (folder.DropFolderType === 'Both') {
+    flags = [
+      translate('settings.managedFolder.dropTypeSource'),
+      translate('settings.managedFolder.dropTypeDestination'),
+    ].join(', ');
+  } else if (folder.DropFolderType === 'Source') {
+    flags = translate('settings.managedFolder.dropTypeSource');
+  } else if (folder.DropFolderType === 'Destination') {
+    flags = translate('settings.managedFolder.dropTypeDestination');
+  } else if (folder.DropFolderType !== 'None') {
+    flags = folder.DropFolderType ?? '';
+  }
 
-  if (folder.WatchForNewFiles) flags += flags ? ', Watch' : 'Watch';
+  if (folder.WatchForNewFiles) {
+    flags += flags ? `, ${translate('settings.managedFolder.watch')}` : translate('settings.managedFolder.watch');
+  }
 
   const handleRescan = () => {
     rescanManagedFolder(folder.ID, {
@@ -49,7 +62,7 @@ const ManagedFolder = (props: ManagedFolderProps) => {
         <div className="mb-3 flex items-center justify-between">
           <span className="font-semibold">{folder.Name}</span>
           <div className="flex gap-2">
-            <Button onClick={handleRescan} tooltip="Rescan Folder">
+            <Button onClick={handleRescan} tooltip={translate('settings.managedFolder.rescanTooltip')}>
               <Icon
                 className="text-panel-icon-action"
                 path={mdiDatabaseSearchOutline}
@@ -59,7 +72,10 @@ const ManagedFolder = (props: ManagedFolderProps) => {
                 rotate={180}
               />
             </Button>
-            <Button onClick={() => dispatch(setEdit(folder.ID))} tooltip="Edit Folder">
+            <Button
+              onClick={() => dispatch(setEdit(folder.ID))}
+              tooltip={translate('settings.managedFolder.editTooltip')}
+            >
               <Icon
                 className="text-panel-icon-action"
                 path={mdiDatabaseEditOutline}
@@ -72,20 +88,20 @@ const ManagedFolder = (props: ManagedFolderProps) => {
           </div>
         </div>
         <div className="mb-1 flex">
-          <div className="grow">Location</div>
+          <div className="grow">{translate('common.location')}</div>
           <div title={folder.Path} className="line-clamp-1 pl-2">{folder.Path}</div>
         </div>
         <div className="mb-1 flex">
-          <div className="grow">Type</div>
-          <div>{flags !== '' ? flags : 'None'}</div>
+          <div className="grow">{translate('common.type')}</div>
+          <div>{flags !== '' ? flags : translate('common.none')}</div>
         </div>
         <div className="flex">
-          <div className="grow">Size</div>
+          <div className="grow">{translate('common.size')}</div>
           <div>
             {prettyBytes(folder.FileSize ?? 0, { binary: true })}
             &nbsp;(
             {formatThousand(folder.Size ?? 0)}
-            &nbsp;Series)
+            &nbsp;{translate('common.series')})
           </div>
         </div>
       </div>

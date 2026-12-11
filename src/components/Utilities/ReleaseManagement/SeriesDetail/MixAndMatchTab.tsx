@@ -4,6 +4,7 @@ import { Icon } from '@mdi/react';
 import cx from 'classnames';
 
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { typeOrder } from '@/core/utilities/releaseManagementHelpers';
 
 import { MixAndMatchEpisode } from './MixAndMatchEpisode';
@@ -161,7 +162,7 @@ const MixAndMatchTab = ({ selection, series, setSelection, setUnassignedCount }:
   if (allEpisodes.length === 0) {
     return (
       <div className="flex grow items-center justify-center">
-        The series does not have any mix & match options
+        {translate('utilities.mixAndMatch.none')}
       </div>
     );
   }
@@ -170,7 +171,7 @@ const MixAndMatchTab = ({ selection, series, setSelection, setUnassignedCount }:
     <div className="flex grow flex-col gap-y-4 overflow-y-auto">
       {/* Autofill buttons + top Preview */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="shrink-0 text-sm font-semibold">Autofill:</span>
+        <span className="shrink-0 text-sm font-semibold">{translate('utilities.mixAndMatch.autofill')}</span>
         {autofillGroups.map(group => (
           <Button
             key={group.key}
@@ -188,7 +189,7 @@ const MixAndMatchTab = ({ selection, series, setSelection, setUnassignedCount }:
             buttonSize="small"
             onClick={handleClearAll}
           >
-            Clear All
+            {translate('common.clearAll')}
           </Button>
         </div>
       </div>

@@ -4,6 +4,7 @@ import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import ModalPanel from '@/components/Panels/ModalPanel';
 import TextSourceLabel from '@/components/Settings/TextSourceLabel';
+import { translate } from '@/core/i18n';
 import { getTextSourceOrder, isSameKey } from '@/core/react-query/metadata/helpers';
 import useSyncedState from '@/hooks/useSyncedState';
 
@@ -61,14 +62,16 @@ const TextSourcesModal = ({ onClose, onOrderChange, order, sources, type }: Prop
         </div>
       </div>
       <div className="flex justify-end gap-x-3 font-semibold">
-        <Button onClick={onClose} buttonType="secondary" className="px-5 py-2">Discard</Button>
+        <Button onClick={onClose} buttonType="secondary" className="px-5 py-2">
+          {translate('common.discard')}
+        </Button>
         <Button
           onClick={handleSave}
           buttonType="primary"
           className="px-5 py-2"
           disabled={picked.length === 0}
         >
-          Save
+          {translate('common.save')}
         </Button>
       </div>
     </ModalPanel>

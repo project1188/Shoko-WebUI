@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Button from '@/components/Input/Button';
 import Input from '@/components/Input/Input';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useAddPluginPackageRepositoryMutation } from '@/core/react-query/plugin-package/mutations';
 import toast from '@/core/toast';
 
@@ -28,11 +29,17 @@ const RepositoryModal = ({ onClose, show }: Props) => {
       const repositoryUrl = new URL(url.trim());
 
       if (repositoryUrl.protocol !== 'http:' && repositoryUrl.protocol !== 'https:') {
-        toast.warning('Invalid repository URL', 'Repository URLs must use http or https.');
+        toast.warning(
+          translate('plugins.repositories.invalidUrl'),
+          translate('plugins.repositories.invalidProtocol'),
+        );
         return;
       }
     } catch {
-      toast.warning('Invalid repository URL', 'Provide a valid repository manifest URL.');
+      toast.warning(
+        translate('plugins.repositories.invalidUrl'),
+        translate('plugins.repositories.invalidManifest'),
+      );
       return;
     }
 
@@ -42,7 +49,7 @@ const RepositoryModal = ({ onClose, show }: Props) => {
         reset();
         onClose();
       },
-      onError: () => toast.error('Failed to add repository', name.trim()),
+      onError: () => toast.error(translate('plugins.repositories.addFailed'), name.trim()),
     });
   };
 
@@ -52,22 +59,22 @@ const RepositoryModal = ({ onClose, show }: Props) => {
       onRequestClose={onClose}
       onAfterOpen={reset}
       size="sm"
-      header="Add Repository"
+      header={translate('plugins.repositories.add')}
     >
       <div className="flex flex-col gap-y-3">
         <Input
           id="plugin-repository-name"
           type="text"
-          label="Name"
+          label={translate('common.name')}
           value={name}
           onChange={event => setName(event.target.value)}
-          placeholder="Community Plugins"
+          placeholder={translate('plugins.repositories.namePlaceholder')}
         />
 
         <Input
           id="plugin-repository-url"
           type="text"
-          label="Manifest URL"
+          label={translate('plugins.repositories.manifestUrl')}
           value={url}
           onChange={event => setUrl(event.target.value)}
           placeholder="https://example.com/manifest.json"
@@ -76,7 +83,7 @@ const RepositoryModal = ({ onClose, show }: Props) => {
 
       <div className="mt-6 flex justify-end gap-x-3">
         <Button buttonType="secondary" buttonSize="normal" onClick={onClose}>
-          Cancel
+          {translate('common.cancel')}
         </Button>
 
         <Button
@@ -85,9 +92,9 @@ const RepositoryModal = ({ onClose, show }: Props) => {
           onClick={handleSubmit}
           loading={isPending}
           disabled={isSubmitDisabled}
-          tooltip={isSubmitDisabled ? 'Provide both a repository name and URL.' : undefined}
+          tooltip={isSubmitDisabled ? translate('plugins.repositories.missingFields') : undefined}
         >
-          Add Repository
+          {translate('plugins.repositories.add')}
         </Button>
       </div>
     </ModalPanel>

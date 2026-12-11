@@ -1,6 +1,8 @@
 import type { KeyboardEvent, MouseEvent } from 'react';
 import cx from 'classnames';
 
+import { translate } from '@/core/i18n';
+
 import CrossReference from './CrossReference';
 import ProviderName from './ProviderName';
 import VideoMetadata from './VideoMetadata';
@@ -94,7 +96,7 @@ const LinkCard = (props: Props) => {
             )
             : (
               <div className="text-sm font-semibold">
-                Not Yet Linked
+                {translate('linking.notYetLinked')}
               </div>
             )}
         </div>

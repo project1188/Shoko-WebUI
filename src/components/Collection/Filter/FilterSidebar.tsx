@@ -7,6 +7,7 @@ import SavePresetModal from '@/components/Collection/Filter/SavePresetModal';
 import Button from '@/components/Input/Button';
 import IconButton from '@/components/Input/IconButton';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
+import { translate } from '@/core/i18n';
 import { useUpdateFilterMutation } from '@/core/react-query/filter/mutations';
 import { useAllFilterExpressionsQuery, useFilterQuery } from '@/core/react-query/filter/queries';
 import {
@@ -38,7 +39,7 @@ const Options = ({ canSaveChanges, hasContent, isSavingChanges, onSaveChanges, s
         buttonType="secondary"
         buttonSize="normal"
         onClick={onSaveChanges}
-        tooltip="Save Changes"
+        tooltip={translate('common.saveChanges')}
         disabled={!hasContent || isSavingChanges}
       />
     )}
@@ -47,7 +48,7 @@ const Options = ({ canSaveChanges, hasContent, isSavingChanges, onSaveChanges, s
       buttonType="secondary"
       buttonSize="normal"
       onClick={showSavePresetModal}
-      tooltip="Save as new preset"
+      tooltip={translate('filter.sidebar.saveAsNewPreset')}
       disabled={!hasContent}
     />
   </div>
@@ -85,7 +86,7 @@ const FilterSidebar = () => {
       filter: { ...body, ParentID: IDs.ParentFilter ?? undefined, Expression: buildFilterTree(tree) },
     }, {
       onSuccess: () => {
-        toast.success('Preset updated!');
+        toast.success(translate('filter.presets.updated'));
         // Saving commits the edit and returns to the normal preset view. Only the "which
         // preset am I editing" marker is cleared here, not the tree itself - the tree
         // still accurately reflects what was just saved, so the sidebar (if left open)
@@ -97,7 +98,7 @@ const FilterSidebar = () => {
             : `/webui/collection/filter/${editingFilterId}`,
         );
       },
-      onError: () => toast.error('Failed to update preset!'),
+      onError: () => toast.error(translate('filter.presets.updateFailed')),
     });
   };
 
@@ -127,7 +128,7 @@ const FilterSidebar = () => {
         className="px-4 py-3"
         onClick={() => dispatch(resetFilter())}
       >
-        Clear Filter
+        {translate('filter.sidebar.clearFilter')}
       </Button>
       <SavePresetModal
         show={savePresetModal}

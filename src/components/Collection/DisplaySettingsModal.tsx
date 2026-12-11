@@ -4,6 +4,7 @@ import { produce } from 'immer';
 import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { usePatchSettingsMutation } from '@/core/react-query/settings/mutations';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import useSyncedState from '@/hooks/useSyncedState';
@@ -51,32 +52,32 @@ const DisplaySettingsModal = ({ onClose, show }: Props) => {
     <ModalPanel
       show={show}
       onRequestClose={onClose}
-      header="Display Settings"
+      header={translate('collection.displaySettings.title')}
       size="sm"
       noPadding
       noGap
     >
       <div className="flex max-h-96 flex-col gap-y-6 overflow-y-auto p-6">
         <div className="flex flex-col gap-y-4">
-          <div className="font-semibold">Poster View Options</div>
+          <div className="font-semibold">{translate('collection.displaySettings.posterViewOptions')}</div>
           <div className="flex flex-col gap-y-1">
             <Checkbox
               justify
-              label="Total Episodes"
+              label={translate('collection.displaySettings.totalEpisodes')}
               id="poster-showEpisodeCount"
               isChecked={posterSettings.showEpisodeCount}
               onChange={handleSettingChange}
             />
             <Checkbox
               justify
-              label="Group Indicator"
+              label={translate('collection.displaySettings.groupIndicator')}
               id="poster-showGroupIndicator"
               isChecked={posterSettings.showGroupIndicator}
               onChange={handleSettingChange}
             />
             <Checkbox
               justify
-              label="Unwatched Episode Count"
+              label={translate('collection.displaySettings.unwatchedEpisodeCount')}
               id="poster-showUnwatchedCount"
               isChecked={posterSettings.showUnwatchedCount}
               onChange={handleSettingChange}
@@ -87,32 +88,32 @@ const DisplaySettingsModal = ({ onClose, show }: Props) => {
         <div className="border-b border-panel-border" />
 
         <div className="flex flex-col gap-y-4">
-          <div className="font-semibold">List View Options</div>
+          <div className="font-semibold">{translate('collection.displaySettings.listViewOptions')}</div>
           <div className="flex flex-col gap-1">
             <Checkbox
               justify
-              label="Item Type"
+              label={translate('collection.displaySettings.itemType')}
               id="list-showItemType"
               isChecked={listSettings.showItemType}
               onChange={handleSettingChange}
             />
             <Checkbox
               justify
-              label="Group Indicator"
+              label={translate('collection.displaySettings.groupIndicator')}
               id="list-showGroupIndicator"
               isChecked={listSettings.showGroupIndicator}
               onChange={handleSettingChange}
             />
             <Checkbox
               justify
-              label="Top Tags"
+              label={translate('collection.displaySettings.topTags')}
               id="list-showTopTags"
               isChecked={listSettings.showTopTags}
               onChange={handleSettingChange}
             />
             <Checkbox
               justify
-              label="Custom Tags"
+              label={translate('collection.displaySettings.customTags')}
               id="list-showCustomTags"
               isChecked={listSettings.showCustomTags}
               onChange={handleSettingChange}
@@ -123,25 +124,25 @@ const DisplaySettingsModal = ({ onClose, show }: Props) => {
         <div className="border-b border-panel-border" />
 
         <div className="flex flex-col gap-y-4">
-          <div className="font-semibold">Image Options</div>
+          <div className="font-semibold">{translate('collection.displaySettings.imageOptions')}</div>
           <div className="flex flex-col gap-1">
             <Checkbox
               justify
-              label="Random Posters on Load"
+              label={translate('collection.displaySettings.randomPostersOnLoad')}
               id="image-showRandomPoster"
               isChecked={imageSettings.showRandomPoster}
               onChange={handleSettingChange}
             />
             <Checkbox
               justify
-              label="Random Backdrop on Load"
+              label={translate('collection.displaySettings.randomBackdropOnLoad')}
               id="image-showRandomBackdrop"
               isChecked={imageSettings.showRandomBackdrop}
               onChange={handleSettingChange}
             />
             <Checkbox
               justify
-              label="Show Backdrop if Thumbnail is missing"
+              label={translate('collection.displaySettings.backdropFallback')}
               id="image-useThumbnailFallback"
               isChecked={imageSettings.useThumbnailFallback}
               onChange={handleSettingChange}
@@ -152,11 +153,11 @@ const DisplaySettingsModal = ({ onClose, show }: Props) => {
         <div className="border-b border-panel-border" />
 
         <div className="flex flex-col gap-y-4">
-          <div className="font-semibold">AniDB Options</div>
+          <div className="font-semibold">{translate('collection.displaySettings.anidbOptions')}</div>
           <div className="flex flex-col gap-1">
             <Checkbox
               justify
-              label="Filter AniDB descriptions"
+              label={translate('collection.displaySettings.filterAnidbDescriptions')}
               id="anidb-filterDescription"
               isChecked={anidbSettings.filterDescription}
               onChange={handleSettingChange}
@@ -167,13 +168,15 @@ const DisplaySettingsModal = ({ onClose, show }: Props) => {
 
       <div className="rounded-b-lg border-t border-panel-border bg-panel-background-alt p-6">
         <div className="flex justify-end gap-x-3 font-semibold">
-          <Button onClick={handleCancel} buttonType="secondary" className="px-6 py-2">Cancel</Button>
+          <Button onClick={handleCancel} buttonType="secondary" className="px-6 py-2">
+            {translate('common.cancel')}
+          </Button>
           <Button
             onClick={handleSave}
             buttonType="primary"
             className="px-6 py-2"
           >
-            Save
+            {translate('common.save')}
           </Button>
         </div>
       </div>

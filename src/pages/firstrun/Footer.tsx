@@ -1,4 +1,5 @@
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { useRunActionMutation } from '@/core/react-query/action/mutations';
 import useNavigateVoid from '@/hooks/useNavigateVoid';
 
@@ -37,7 +38,7 @@ const Footer = (props: Props) => {
   return (
     <div className="flex justify-between text-lg font-semibold">
       <Button onClick={() => navigate(-1)} buttonType="primary" className="w-1/2 py-2" disabled={prevDisabled}>
-        Back
+        {translate('common.back')}
       </Button>
       {finish
         ? (
@@ -47,7 +48,7 @@ const Footer = (props: Props) => {
             className="w-1/2 px-4 py-2"
             disabled={nextDisabled}
           >
-            Finish
+            {translate('firstRun.finish')}
           </Button>
         )
         : (
@@ -58,7 +59,7 @@ const Footer = (props: Props) => {
             disabled={nextDisabled || isFetching}
             loading={isFetching}
           >
-            Next
+            {translate('common.next')}
           </Button>
         )}
     </div>

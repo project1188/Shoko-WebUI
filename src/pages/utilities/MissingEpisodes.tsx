@@ -13,6 +13,7 @@ import ShokoPanel from '@/components/Panels/ShokoPanel';
 import ItemCount from '@/components/Utilities/ItemCount';
 import MenuButton from '@/components/Utilities/Unrecognized/MenuButton';
 import UtilitySeriesList from '@/components/Utilities/UtilitySeriesList';
+import { translate } from '@/core/i18n';
 import { useHideEpisodeMutation } from '@/core/react-query/episode/mutations';
 import { resetQueries } from '@/core/react-query/queryClient';
 import toast from '@/core/toast';
@@ -55,8 +56,8 @@ const MissingEpisodes = () => {
     const operations = map(selectedEpisodes, episode => hideEpisode({ episodeId: episode.IDs.ID, hidden: true }));
 
     Promise.all(operations)
-      .then(() => toast.success('Successful!'))
-      .catch(() => toast.error('One or more operations failed!'))
+      .then(() => toast.success(translate('utilities.missingEpisodes.hideSuccess')))
+      .catch(() => toast.error(translate('utilities.missingEpisodes.hideFailed')))
       .finally(() => {
         setHidePending(false);
         resetQueries(['missing-episodes']);
@@ -66,15 +67,18 @@ const MissingEpisodes = () => {
 
   return (
     <>
-      <title>Missing Episodes | Shoko</title>
+      <title>{`${translate('shell.utilities.missingEpisodes')} | Shoko`}</title>
       <div className="flex grow flex-col gap-y-6 overflow-y-auto">
-        <ShokoPanel title="Missing Episodes" options={<ItemCount count={seriesCount} suffix="Series" />}>
+        <ShokoPanel
+          title={translate('shell.utilities.missingEpisodes')}
+          options={<ItemCount count={seriesCount} suffix={translate('utilities.common.seriesSuffix')} />}
+        >
           <div className="flex items-center gap-x-3">
             <div className="relative box-border flex grow items-center gap-x-4 rounded-md border border-panel-border bg-panel-background-alt px-4 py-2">
               <MenuButton
                 onClick={handleRefresh}
                 icon={mdiRefresh}
-                name="Refresh"
+                name={translate('common.refresh')}
                 loading={isSeriesQueryFetching}
                 keybinding="R"
               />
@@ -82,14 +86,14 @@ const MissingEpisodes = () => {
                 id="onlyCollecting"
                 isChecked={onlyCollecting}
                 onChange={handleFilterChange}
-                label="Only Collecting"
+                label={translate('utilities.missingEpisodes.onlyCollecting')}
                 labelRight
               />
               <Checkbox
                 id="onlyFinishedSeries"
                 isChecked={onlyFinishedSeries}
                 onChange={handleFilterChange}
-                label="Only Finished Series"
+                label={translate('utilities.common.onlyFinishedSeries')}
                 labelRight
               />
             </div>
@@ -100,7 +104,7 @@ const MissingEpisodes = () => {
               loading={hidePending}
             >
               <Icon path={mdiEyeOffOutline} size={0.8333} />
-              Hide
+              {translate('common.hide')}
             </Button>
           </div>
         </ShokoPanel>

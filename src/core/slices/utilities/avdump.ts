@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { forEach } from 'lodash';
 
+import { translate } from '@/core/i18n';
 import toast from '@/core/toast';
 
 import type { AVDumpEventType, AVDumpRestoreType } from '@/core/signalr/types';
@@ -66,7 +67,7 @@ const avdumpSlice = createSlice({
           break;
 
         case 'InstallException':
-          toast.error('AVDump failed to install!', event.Message);
+          toast.error(translate('messages.avdump.installFailed'), event.Message);
           break;
 
         default:

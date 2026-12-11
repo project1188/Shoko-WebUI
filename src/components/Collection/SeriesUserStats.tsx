@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 
 import SeriesRating from '@/components/Collection/Series/SeriesRating';
+import { translate } from '@/core/i18n';
 import { formatThousand } from '@/core/util';
 
 import type { SeriesType } from '@/core/types/api/series';
@@ -12,7 +13,7 @@ type SeriesInfoProps = {
 const SeriesUserStats = ({ series }: SeriesInfoProps) => (
   <div className="flex flex-col gap-y-2">
     <div className="flex justify-between">
-      <div className="font-semibold">File Count</div>
+      <div className="font-semibold">{translate('collection.userStats.fileCount')}</div>
       <div className="flex flex-row gap-x-1 font-normal">
         <span>{formatThousand(series.Sizes.Local.Episodes)}</span>
         <span>
@@ -31,7 +32,7 @@ const SeriesUserStats = ({ series }: SeriesInfoProps) => (
     </div>
 
     <div className="flex justify-between">
-      <div className="font-semibold">Watched</div>
+      <div className="font-semibold">{translate('collection.userStats.watched')}</div>
       <div className="flex flex-row gap-x-1 font-normal">
         <span>{formatThousand(series.Sizes.Watched.Episodes)}</span>
         <span>
@@ -50,7 +51,7 @@ const SeriesUserStats = ({ series }: SeriesInfoProps) => (
     </div>
 
     <div className="flex justify-between">
-      <div className="font-semibold">Missing</div>
+      <div className="font-semibold">{translate('collection.userStats.missing')}</div>
       {(series.Sizes.Missing.Episodes > 0 || series.Sizes.Missing.Specials > 0)
         ? (
           <div className="flex gap-x-1">
@@ -77,13 +78,13 @@ const SeriesUserStats = ({ series }: SeriesInfoProps) => (
             )}
           </div>
         )
-        : <div>None, Nice Work!</div>}
+        : <div>{translate('collection.userStats.noneNiceWork')}</div>}
     </div>
 
     <div className="flex items-center justify-between">
       <div className="font-semibold">
-        Series Rating&nbsp;
-        {series.UserRating?.Type === 'Temporary' && '(Temp)'}
+        {translate('collection.userStats.seriesRating')}&nbsp;
+        {series.UserRating?.Type === 'Temporary' && translate('collection.userStats.temp')}
       </div>
       <SeriesRating seriesId={series.IDs.ID} ratingValue={series.UserRating?.Value ?? 0} />
     </div>

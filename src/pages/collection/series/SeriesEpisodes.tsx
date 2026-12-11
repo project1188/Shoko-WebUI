@@ -11,6 +11,7 @@ import EpisodeSearchAndFilterPanel from '@/components/Collection/Episode/Episode
 import EpisodeSummary from '@/components/Collection/Episode/EpisodeSummary';
 import EpisodeWatchModal from '@/components/Collection/Episode/EpisodeWatchModal';
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { useWatchSeriesEpisodesMutation } from '@/core/react-query/series/mutations';
 import { useSeriesEpisodesInfiniteQuery } from '@/core/react-query/series/queries';
 import { dayjs, getPartialDateEnd } from '@/core/util';
@@ -165,20 +166,20 @@ const SeriesEpisodes = () => {
         <div className="flex grow flex-col gap-y-4">
           <div className="flex h-24.5 items-center justify-between rounded-lg border border-panel-border bg-panel-background-transparent px-6 py-4">
             <div className="flex flex-wrap text-xl font-semibold 2xl:flex-nowrap">
-              <span>Episodes</span>
+              <span>{translate('series.tabs.episodes')}</span>
               <span className="px-2">|</span>
               <span>
                 <span className="pr-2 text-panel-text-important">
                   {isSuccess ? episodeCount : '-'}
                 </span>
-                Entries Listed
+                {translate('series.episodes.entriesListed')}
                 {selectedEpisodes.size > 0 && (
                   <>
                     &nbsp;|&nbsp;
                     <span className="text-panel-text-important">
                       {selectedEpisodes.size}
                     </span>
-                    &nbsp;Entries Selected
+                    &nbsp;{translate('series.episodes.entriesSelected')}
                   </>
                 )}
               </span>
@@ -187,12 +188,12 @@ const SeriesEpisodes = () => {
               {selectedEpisodes.size > 0 && (
                 <Button buttonType="secondary" buttonSize="normal" className="flex gap-x-2" onClick={resetSelection}>
                   <Icon path={mdiCloseCircleOutline} size={1} />
-                  Cancel Selection
+                  {translate('common.cancelSelection')}
                 </Button>
               )}
               <Button buttonType="secondary" buttonSize="normal" className="flex gap-x-2" onClick={openOptionsModal}>
                 <Icon path={mdiEyeOutline} size={1} />
-                Options
+                {translate('common.options')}
               </Button>
             </div>
           </div>

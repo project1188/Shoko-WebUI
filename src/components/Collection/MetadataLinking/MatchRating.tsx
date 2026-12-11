@@ -1,29 +1,31 @@
 import cx from 'classnames';
 
+import { translate } from '@/core/i18n';
+
 import type { MatchRatingValues } from '@/core/types/api/episode';
 
 const getAbbreviation = (rating?: MatchRatingValues) => {
   switch (rating) {
     case 'DateAndTitleMatches':
-      return ['DT', 'Date & Title'];
+      return ['DT', translate('metadata.linking.matchRating.dateAndTitle')];
     case 'DateAndTitleKindaMatches':
-      return ['~DT', 'Date & Approx. Title'];
+      return ['~DT', translate('metadata.linking.matchRating.dateAndApproxTitle')];
     case 'DateMatches':
-      return ['D', 'Date'];
+      return ['D', translate('common.date')];
     case 'TitleMatches':
-      return ['T', 'Title'];
+      return ['T', translate('common.title')];
     case 'TitleKindaMatches':
-      return ['~T', 'Approx. Title'];
+      return ['~T', translate('metadata.linking.matchRating.approxTitle')];
     case 'DateKindaMatches':
-      return ['~D', 'Approx. Date'];
+      return ['~D', translate('metadata.linking.matchRating.approxDate')];
     case 'DateAndNumberMatches':
-      return ['DN', 'Date & Number'];
+      return ['DN', translate('metadata.linking.matchRating.dateAndNumber')];
     case 'DateOffsetMatches':
-      return ['~DN', 'Number Offset'];
+      return ['~DN', translate('metadata.linking.matchRating.numberOffset')];
     case 'UserVerified':
-      return ['UO', 'User Override'];
+      return ['UO', translate('metadata.linking.matchRating.userOverride')];
     case 'FirstAvailable':
-      return ['BG', 'Best Guess'];
+      return ['BG', translate('metadata.linking.matchRating.bestGuess')];
     default:
       return ['', ''];
   }

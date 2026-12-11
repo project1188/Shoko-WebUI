@@ -9,6 +9,7 @@ import {
 import { throttle } from 'lodash';
 
 import Events from '@/core/events';
+import { translate } from '@/core/i18n';
 import { handleEvent } from '@/core/signalr/eventHandlers';
 import {
   resetQueueStatus,
@@ -112,7 +113,7 @@ const onAvDumpEvent = (dispatch: typeof store.dispatch) => (event: AVDumpEventTy
 const startSignalRConnection = (connection: HubConnection) =>
   connection.start().catch((error: Error) => {
     console.error(error);
-    toast.error('SignalR connection error!', error.toString());
+    toast.error(translate('messages.signalr.connectionError'), error.toString());
   });
 
 const signalRMiddleware: Middleware<object, RootState> = ({
@@ -187,7 +188,7 @@ async (action: UnknownAction) => {
       connectionEvents.onreconnecting(() => {
         // Suppress during a user-initiated restart/shutdown; StatusPage is the canonical UX then
         if (getState().serverLifecycle.action !== 'idle') return;
-        toast.error('SignalR connection lost!', 'Trying to reconnect...', {
+        toast.error(translate('messages.signalr.connectionLost'), translate('messages.signalr.reconnecting'), {
           autoClose: 200000,
           toastId: 'signalr-reconnecting',
         });
@@ -197,7 +198,7 @@ async (action: UnknownAction) => {
         toast.dismiss('signalr-reconnecting');
         // Suppress during a user-initiated restart/shutdown; StatusPage is the canonical UX then
         if (getState().serverLifecycle.action !== 'idle') return;
-        toast.success('SignalR connection restored!', undefined, { toastId: 'signalr-connected' });
+        toast.success(translate('messages.signalr.connectionRestored'), undefined, { toastId: 'signalr-connected' });
       });
 
       connectionEvents.onclose(() => {
@@ -205,8 +206,8 @@ async (action: UnknownAction) => {
         // Suppress during a user-initiated restart/shutdown; StatusPage is the canonical UX then
         if (getState().serverLifecycle.action !== 'idle') return;
         toast.error(
-          'SignalR connection could not be re-established!',
-          'Check if your server is running and refresh the page once it has started',
+          translate('messages.signalr.reconnectFailed'),
+          translate('messages.signalr.reconnectFailedMessage'),
           { autoClose: false, toastId: 'signalr-disconnected' },
         );
       });
@@ -217,7 +218,7 @@ async (action: UnknownAction) => {
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : undefined;
-    toast.error('SignalR connection could not be established!', message);
+    toast.error(translate('messages.signalr.connectionFailed'), message);
   }
 
   return next(action);

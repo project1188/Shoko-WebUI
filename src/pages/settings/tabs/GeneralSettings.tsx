@@ -11,6 +11,7 @@ import Checkbox from '@/components/Input/Checkbox';
 import SelectSmall from '@/components/Input/SelectSmall';
 import LanguageSelector from '@/components/Layout/LanguageSelector';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import { translate } from '@/core/i18n';
 import { useServerRestartMutation, useServerShutdownMutation } from '@/core/react-query/init/mutations';
 import { useServerStatusQuery, useVersionQuery } from '@/core/react-query/init/queries';
 import { useWebuiUploadThemeMutation } from '@/core/react-query/webui/mutations';
@@ -119,7 +120,7 @@ const GeneralSettings = () => {
         return;
       }
       dispatch(clearAction());
-      toast.error('Failed to restart Shoko');
+      toast.error(translate('settings.general.restartFailed'));
     }
   };
 
@@ -136,7 +137,7 @@ const GeneralSettings = () => {
         return;
       }
       dispatch(clearAction());
-      toast.error('Failed to shutdown Shoko');
+      toast.error(translate('settings.general.shutdownFailed'));
     }
   };
 
@@ -147,14 +148,14 @@ const GeneralSettings = () => {
   return (
     <>
       <SettingsHeader
-        title="General"
+        title={translate('settings.general.title')}
         actions={
           <>
             {serverStatusQuery.data?.CanRestart && (
               <>
                 <Button
                   className="text-button-primary"
-                  tooltip="Restart Shoko"
+                  tooltip={translate('settings.general.restartTooltip')}
                   onClick={() => setShowRestartConfirm(true)}
                 >
                   <Icon path={mdiRestart} size={1} spin={isRestarting} />
@@ -164,10 +165,10 @@ const GeneralSettings = () => {
                   onClose={() => setShowRestartConfirm(false)}
                   show={showRestartConfirm}
                   confirmButtonType="primary"
-                  confirmText="Restart"
-                  title="Restart Shoko"
+                  confirmText={translate('common.restart')}
+                  title={translate('settings.general.restartTooltip')}
                 >
-                  Are you sure you want to restart Shoko?
+                  {translate('settings.general.restartConfirm')}
                 </ConfirmationPromptModal>
               </>
             )}
@@ -175,7 +176,7 @@ const GeneralSettings = () => {
               <>
                 <Button
                   className="text-button-danger"
-                  tooltip="Shutdown Shoko"
+                  tooltip={translate('settings.general.shutdownTooltip')}
                   onClick={() => setShowShutdownConfirm(true)}
                 >
                   <Icon path={mdiPower} size={1} spin={isShuttingDown} />
@@ -185,25 +186,24 @@ const GeneralSettings = () => {
                   onClose={() => setShowShutdownConfirm(false)}
                   show={showShutdownConfirm}
                   confirmButtonType="danger"
-                  confirmText="Shutdown"
-                  title="Shutdown Shoko"
+                  confirmText={translate('settings.general.shutdownButton')}
+                  title={translate('settings.general.shutdownTooltip')}
                 >
-                  Are you sure you want to shutdown Shoko?
+                  {translate('settings.general.shutdownConfirm')}
                 </ConfirmationPromptModal>
               </>
             )}
           </>
         }
       >
-        Here you can find settings for version details, theme customization, notification management, and log
-        configurations.
+        {translate('settings.general.description')}
       </SettingsHeader>
 
       <div className="border-b border-panel-border" />
 
       <div className="flex flex-col gap-y-6">
         <div className="flex items-center justify-between">
-          <div className="font-semibold">Version Information</div>
+          <div className="font-semibold">{translate('settings.general.versionInformation')}</div>
           <Button
             buttonType="primary"
             buttonSize="small"
@@ -212,19 +212,19 @@ const GeneralSettings = () => {
               serverUpdateCheckQuery.refetch().catch(console.error);
               webuiUpdateCheckQuery.refetch().catch(console.error);
             }}
-            tooltip="Check for WebUI Update"
+            tooltip={translate('settings.general.checkForWebuiUpdate')}
           >
             <Icon
               path={mdiRefresh}
               size={0.85}
               spin={updateCheckIsFetching}
             />
-            <span>Refresh</span>
+            <span>{translate('common.refresh')}</span>
           </Button>
         </div>
         <div className="flex flex-col gap-y-1">
           <div className="flex h-8 justify-between">
-            <span>Server Version</span>
+            <span>{translate('settings.general.serverVersion')}</span>
             <div className="flex gap-2">
               {versionQuery.data?.Server.Version}
               <a
@@ -241,11 +241,11 @@ const GeneralSettings = () => {
             </div>
           </div>
           <div className="flex h-8 justify-between">
-            <span>Server Channel</span>
+            <span>{translate('settings.general.serverChannel')}</span>
             {versionQuery.data?.Server.ReleaseChannel}
           </div>
           <div className="flex h-8 justify-between">
-            <span>Web UI Version</span>
+            <span>{translate('settings.general.webuiVersion')}</span>
             <div className="flex gap-2">
               {versionQuery.data?.WebUI?.Version}
               <a
@@ -260,14 +260,14 @@ const GeneralSettings = () => {
             </div>
           </div>
           <div className="flex items-center justify-between">
-            <span>Web UI Channel</span>
+            <span>{translate('settings.general.webuiChannel')}</span>
             <SelectSmall
               id="update-channel"
               value={WebUI_Settings.updateChannel}
               onChange={event => updateSetting('WebUI_Settings', 'updateChannel', event.target.value)}
             >
-              <option value="Stable">Stable</option>
-              <option value="Dev">Dev</option>
+              <option value="Stable">{translate('settings.general.channelStable')}</option>
+              <option value="Dev">{translate('settings.general.channelDev')}</option>
             </SelectSmall>
           </div>
         </div>
@@ -277,7 +277,7 @@ const GeneralSettings = () => {
 
       <div className="flex flex-col gap-y-6">
         <div className="flex items-center justify-between">
-          <div className="font-semibold">Theme Options</div>
+          <div className="font-semibold">{translate('settings.general.themeOptions')}</div>
           <input
             ref={fileInputRef}
             className="hidden"
@@ -293,38 +293,40 @@ const GeneralSettings = () => {
             className="flex flex-row flex-wrap items-center gap-x-2"
             onClick={onOpenFileDialog}
             disabled={isUploading}
-            tooltip="Upload or install a new Theme"
+            tooltip={translate('settings.general.uploadThemeTooltip')}
           >
             <Icon
               path={mdiBrushOutline}
               size={0.85}
             />
-            <span>Upload Theme</span>
+            <span>{translate('settings.general.uploadTheme')}</span>
           </Button>
         </div>
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
-            Theme
+            {translate('settings.general.theme')}
             <SelectSmall
               id="theme"
               value={WebUI_Settings.theme}
               onChange={event => updateSetting('WebUI_Settings', 'theme', event.target.value)}
             >
-              <option value="theme-shoko-gray" key="shoko-gray">Shoko Gray (Default)</option>
+              <option value="theme-shoko-gray" key="shoko-gray">{translate('settings.general.shokoGrayTheme')}</option>
               {themesQuery.data?.map(theme => <option value={`theme-${theme.ID}`} key={theme.ID}>{theme.Name}</option>)}
             </SelectSmall>
           </div>
           <div className="flex h-8 items-center justify-between">
-            <span>Description</span>
-            <span className="max-w-xs truncate">{currentTheme?.Description ?? 'The default theme.'}</span>
+            <span>{translate('common.description')}</span>
+            <span className="max-w-xs truncate">
+              {currentTheme?.Description ?? translate('settings.general.defaultThemeDescription')}
+            </span>
           </div>
           <div className="flex h-8 items-center justify-between">
-            <span>Version</span>
+            <span>{translate('common.version')}</span>
             {currentTheme?.Version ?? '1.0.0'}
           </div>
           <div className="flex h-8 items-center justify-between">
-            <span>Author</span>
-            {currentTheme?.Author ?? 'Shoko Staff'}
+            <span>{translate('common.author')}</span>
+            {currentTheme?.Author ?? translate('settings.general.defaultThemeAuthor')}
           </div>
         </div>
       </div>
@@ -333,8 +335,8 @@ const GeneralSettings = () => {
 
       <div className="flex flex-col gap-y-6">
         <div className="flex flex-col gap-y-1">
-          <div className="font-semibold">Interface Language</div>
-          <div className="text-sm opacity-65">Choose the language used across the WebUI.</div>
+          <div className="font-semibold">{translate('settings.general.interfaceLanguage')}</div>
+          <div className="text-sm opacity-65">{translate('settings.general.interfaceLanguageDescription')}</div>
         </div>
         <LanguageSelector />
       </div>
@@ -343,9 +345,9 @@ const GeneralSettings = () => {
 
       <div className="flex flex-col gap-y-6">
         <div className="flex justify-between">
-          <div className="flex items-center font-semibold">Notification Options</div>
+          <div className="flex items-center font-semibold">{translate('settings.general.notificationOptions')}</div>
           <Checkbox
-            label="Enable"
+            label={translate('common.enable')}
             id="enable-notifications"
             isChecked={WebUI_Settings?.notifications ?? true}
             onChange={event => updateSetting('WebUI_Settings', 'notifications', event.target.checked)}
@@ -357,14 +359,14 @@ const GeneralSettings = () => {
             !(WebUI_Settings?.notifications ?? true) && 'pointer-events-none opacity-65',
           )}
         >
-          <span>Notification Position</span>
+          <span>{translate('settings.general.notificationPosition')}</span>
           <SelectSmall
             id="toast-position"
             value={WebUI_Settings.toastPosition}
             onChange={event => updateSetting('WebUI_Settings', 'toastPosition', event.target.value)}
           >
-            <option value="bottom-right">Bottom Right</option>
-            <option value="top-right">Top Right</option>
+            <option value="bottom-right">{translate('settings.general.positionBottomRight')}</option>
+            <option value="top-right">{translate('settings.general.positionTopRight')}</option>
           </SelectSmall>
         </div>
       </div>
@@ -373,10 +375,10 @@ const GeneralSettings = () => {
 
       <div className="flex flex-col gap-y-6">
         <div className="flex justify-between">
-          <div className="flex items-center font-semibold">Log Options</div>
+          <div className="flex items-center font-semibold">{translate('settings.general.logOptions')}</div>
           <Checkbox
             id="enable-logs"
-            label="Enable"
+            label={translate('common.enable')}
             isChecked={Logging.RotationEnabled}
             onChange={event => updateSetting('Logging', 'RotationEnabled', event.target.checked)}
           />
@@ -389,14 +391,14 @@ const GeneralSettings = () => {
         >
           <Checkbox
             justify
-            label="Compress Logs"
+            label={translate('settings.general.compressLogs')}
             id="compress-logs"
             isChecked={Logging.RotationCompress}
             onChange={event => updateSetting('Logging', 'RotationCompress', event.target.checked)}
           />
           <Checkbox
             justify
-            label="Delete Older Logs"
+            label={translate('settings.general.deleteOlderLogs')}
             id="delete-logs"
             isChecked={Logging.RotationDeleteEnabled}
             onChange={event => updateSetting('Logging', 'RotationDeleteEnabled', event.target.checked)}
@@ -407,7 +409,7 @@ const GeneralSettings = () => {
               !Logging.RotationDeleteEnabled && 'pointer-events-none opacity-65',
             )}
           >
-            <span>Delete Frequency</span>
+            <span>{translate('settings.general.deleteFrequency')}</span>
             <SelectSmall
               id="delete-frequency"
               value={Logging.RotationDeleteDays ?? ''}
@@ -418,15 +420,15 @@ const GeneralSettings = () => {
                   event.target.value ? parseInt(event.target.value, 10) : undefined,
                 )}
             >
-              <option value="">Never</option>
-              <option value="7">Weekly</option>
-              <option value="30">Monthly</option>
-              <option value="90">Quarterly</option>
+              <option value="">{translate('common.never')}</option>
+              <option value="7">{translate('settings.general.frequencyWeekly')}</option>
+              <option value="30">{translate('settings.general.frequencyMonthly')}</option>
+              <option value="90">{translate('settings.general.frequencyQuarterly')}</option>
             </SelectSmall>
           </div>
           <Checkbox
             justify
-            label="Trace Logs"
+            label={translate('settings.general.traceLogs')}
             id="trace-logs"
             isChecked={Logging.TraceLog}
             onChange={event => updateSetting('Logging', 'TraceLog', event.target.checked)}

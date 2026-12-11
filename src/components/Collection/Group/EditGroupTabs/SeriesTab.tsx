@@ -4,6 +4,7 @@ import { mdiArrowRightThinCircleOutline, mdiLoading, mdiStarCircleOutline } from
 import Icon from '@mdi/react';
 import cx from 'classnames';
 
+import { translate } from '@/core/i18n';
 import { useCreateGroupMutation, usePatchGroupMutation } from '@/core/react-query/group/mutations';
 import { useGroupQuery, useGroupSeriesQuery } from '@/core/react-query/group/queries';
 import { invalidateQueries } from '@/core/react-query/queryClient';
@@ -76,7 +77,7 @@ const SeriesTab = ({ groupId }: Props) => {
             />
           )}
           {(seriesError || groupError) && (
-            <span className="my-auto self-center text-panel-text-danger">Error, please refresh!</span>
+            <span className="my-auto self-center text-panel-text-danger">{translate('filter.group.errorRefresh')}</span>
           )}
           {(seriesSuccess && groupSuccess) && sortedSeriesData?.map((series) => {
             const isMainSeries = series.IDs.ID === groupData?.IDs.MainSeries;
@@ -88,8 +89,11 @@ const SeriesTab = ({ groupId }: Props) => {
             };
             const mainSeriesTooltip = isMainSeries
               ? {}
-              : { ...baseTooltipAttribs, 'data-tooltip-content': 'Set as main series' };
-            const moveToNewGroupTooltip = { ...baseTooltipAttribs, 'data-tooltip-content': 'Move series to new group' };
+              : { ...baseTooltipAttribs, 'data-tooltip-content': translate('filter.group.setMainSeries') };
+            const moveToNewGroupTooltip = {
+              ...baseTooltipAttribs,
+              'data-tooltip-content': translate('filter.group.moveToNewGroup'),
+            };
 
             return (
               <div

@@ -10,6 +10,7 @@ import DnDList from '@/components/DnDList/DnDList';
 import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useReleaseInfoProvidersQuery } from '@/core/react-query/release-info/queries';
 import { hideProviderInfo, showProviderInfo } from '@/core/slices/modals/providerInfo';
 import { useDispatch, useSelector } from '@/core/store';
@@ -116,13 +117,13 @@ const AutoSearchReleaseModal = (props: Props) => {
       show={show}
       size="sm"
       onRequestClose={onClose}
-      header="Auto Search for Release Info"
+      header={translate('linking.autoSearch.title')}
     >
       <div className="flex flex-col gap-y-2">
         <div className="mt-2 flex justify-between">
           <span className="flex gap-x-1.5">
-            Release Providers
-            <span className="self-center text-xs opacity-65">(Drag to Reorder)</span>
+            {translate('linking.autoSearch.providers')}
+            <span className="self-center text-xs opacity-65">{translate('common.dragToReorder')}</span>
           </span>
         </div>
         <div className="mt-2 flex min-h-10 rounded-lg border border-panel-border bg-panel-input px-4 py-2">
@@ -184,7 +185,7 @@ const AutoSearchReleaseModal = (props: Props) => {
           )}
         </div>
         <div className="mt-1 text-sm text-panel-text opacity-65">
-          Enabled providers in the manual linking process, in priority order.
+          {translate('linking.autoSearch.providersHint')}
         </div>
       </div>
       <div className="flex justify-end gap-x-3 font-semibold">
@@ -194,7 +195,7 @@ const AutoSearchReleaseModal = (props: Props) => {
           className="px-5 py-2"
           keybinding="Esc"
         >
-          Cancel
+          {translate('common.cancel')}
         </Button>
         <Button
           onClick={handleSearch}
@@ -203,7 +204,7 @@ const AutoSearchReleaseModal = (props: Props) => {
           disabled={!providersQuery.isSuccess || !providers.length}
           keybinding="Enter"
         >
-          Search
+          {translate('common.search')}
         </Button>
       </div>
 

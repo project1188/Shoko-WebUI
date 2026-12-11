@@ -6,6 +6,7 @@ import { useImmer } from 'use-immer';
 import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useUpdateHashingProviderMutation } from '@/core/react-query/hashing/mutations';
 import useToggleModalKeybinds from '@/hooks/useToggleModalKeybinds';
 
@@ -64,7 +65,7 @@ const HashTypesModal = ({ onClose, provider, show }: HashTypesModalProps) => {
       size="sm"
     >
       <div className="flex flex-col gap-y-4">
-        Enabled Algorithms
+        {translate('dialogs.hashTypes.enabledAlgorithms')}
 
         <div className="flex min-h-10 flex-col rounded-lg border border-panel-border bg-panel-input p-4">
           {provider.AvailableHashTypes.map(hashType => (
@@ -87,7 +88,7 @@ const HashTypesModal = ({ onClose, provider, show }: HashTypesModalProps) => {
           buttonType="secondary"
           buttonSize="normal"
         >
-          Cancel
+          {translate('common.cancel')}
         </Button>
         <Button
           onClick={handleSave}
@@ -95,7 +96,7 @@ const HashTypesModal = ({ onClose, provider, show }: HashTypesModalProps) => {
           buttonSize="normal"
           loading={isPending}
         >
-          Save
+          {translate('common.save')}
         </Button>
       </div>
     </ModalPanel>

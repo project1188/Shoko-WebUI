@@ -3,6 +3,7 @@ import { mdiMinusCircleOutline } from '@mdi/js';
 import { Icon } from '@mdi/react';
 
 import Select from '@/components/Input/Select';
+import { translate } from '@/core/i18n';
 import { updateLeafValue } from '@/core/slices/collection';
 import { useDispatch } from '@/core/store';
 
@@ -39,8 +40,8 @@ const DefaultCriteria = ({ catalogEntry, node, onRemove }: Props) => {
       onChange={changeValue}
       options={<Options onClick={onRemove} />}
     >
-      <option value="1">True</option>
-      <option value="0">False</option>
+      <option value="1">{translate('filter.criteria.true')}</option>
+      <option value="0">{translate('filter.criteria.false')}</option>
     </Select>
   );
 };

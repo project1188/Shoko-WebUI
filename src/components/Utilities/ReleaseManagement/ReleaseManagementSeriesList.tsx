@@ -9,6 +9,7 @@ import { debounce } from 'lodash';
 
 import { Badge } from '@/components/Badge';
 import ShokoIcon from '@/components/ShokoIcon';
+import { translate } from '@/core/i18n';
 import { useReleaseManagementSeriesQuery } from '@/core/react-query/release-management/queries';
 import { getAnidbAnimeLink, handleShiftSelect } from '@/core/util';
 import useFlattenListResult from '@/hooks/useFlattenListResult';
@@ -64,7 +65,7 @@ const SeriesRow = ({
             target="_blank"
             rel="noreferrer noopener"
             className="flex items-center gap-1 font-semibold text-panel-text-primary"
-            aria-label="Open AniDB series page"
+            aria-label={translate('utilities.common.openAnidbSeriesPage')}
             onClick={event => event.stopPropagation()}
           >
             <div className="metadata-link-icon AniDB" />
@@ -88,7 +89,7 @@ const SeriesRow = ({
 
           {series.IsAiring && (
             <Badge className="ml-auto bg-panel-text-warning text-button-primary-text">
-              Airing
+              {translate('utilities.common.airing')}
             </Badge>
           )}
         </div>
@@ -101,7 +102,8 @@ const SeriesRow = ({
 
           {primary && (
             <div>
-              Primary:&nbsp;
+              {translate('utilities.releaseManagement.primaryLabel')}
+              &nbsp;
               {primary.Name}
             </div>
           )}
@@ -113,7 +115,7 @@ const SeriesRow = ({
                 {series.FilesToAutoDeleteCount === 1 ? 'file' : 'files'} to auto-delete
               </div>
             )
-            : <div>No auto-delete available</div>}
+            : <div>{translate('utilities.releaseManagement.noAutoDelete')}</div>}
         </div>
       </div>
     </>
@@ -193,7 +195,7 @@ const ReleaseManagementSeriesList = ({
   if (seriesCount === 0 && !searchParams.get('search')) {
     return (
       <div className="flex grow items-center justify-center text-lg font-semibold">
-        No series with multiple releases!
+        {translate('utilities.releaseManagement.noSeries')}
       </div>
     );
   }
@@ -201,7 +203,7 @@ const ReleaseManagementSeriesList = ({
   if (seriesCount === 0) {
     return (
       <div className="flex grow items-center justify-center text-lg font-semibold">
-        No series match your search.
+        {translate('utilities.releaseManagement.noSearchResults')}
       </div>
     );
   }

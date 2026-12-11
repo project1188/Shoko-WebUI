@@ -1,6 +1,8 @@
 import { mdiMinusCircleOutline } from '@mdi/js';
 import { Icon } from '@mdi/react';
 
+import { translate } from '@/core/i18n';
+
 import type { UnsupportedNode } from '@/core/types/api/filter';
 
 type Props = {
@@ -22,13 +24,13 @@ const UnsupportedCondition = ({ node, onRemove }: Props) => (
           path={mdiMinusCircleOutline}
           size={1}
           data-tooltip-id="tooltip"
-          data-tooltip-content="Remove Condition"
+          data-tooltip-content={translate('filter.criteria.removeCondition')}
           data-tooltip-delay-show={500}
         />
       </div>
     </div>
     <div className="rounded-lg border border-panel-border bg-panel-input px-4 py-3 text-panel-text-important">
-      This condition uses advanced logic that can&apos;t be edited here. It will be kept as-is when you save.
+      {translate('filter.criteria.unsupportedHint')}
     </div>
   </div>
 );

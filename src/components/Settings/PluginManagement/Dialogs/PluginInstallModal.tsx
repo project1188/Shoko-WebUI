@@ -2,6 +2,7 @@ import Button from '@/components/Input/Button';
 import InsetPanel from '@/components/Panels/InsetPanel';
 import ModalPanel from '@/components/Panels/ModalPanel';
 import ShokoMarkdown from '@/components/ShokoMarkdown';
+import { translate } from '@/core/i18n';
 import { useInstallPluginPackageMutation } from '@/core/react-query/plugin-package/mutations';
 import toast from '@/core/toast';
 
@@ -32,14 +33,14 @@ const PluginInstallModal = (props: Props) => {
     installPlugin({ packageId, releaseVersion: newPackage.Release.Version }, {
       onSuccess: () => {
         toast.success(
-          `Plugin ${oldPackage ? 'upgraded' : 'installed'}`,
+          translate(oldPackage ? 'plugins.install.upgraded' : 'plugins.install.installed'),
           `${newPackage.Manifest.Name} ${newPackage.Release.Version}`,
         );
         onClose();
       },
       onError: () =>
         toast.error(
-          `Failed to ${oldPackage ? 'upgrade' : 'install'} plugin`,
+          translate(oldPackage ? 'plugins.install.upgradeFailed' : 'plugins.install.installFailed'),
           `${newPackage.Manifest.Name} ${newPackage.Release.Version}`,
         ),
     });
@@ -54,7 +55,7 @@ const PluginInstallModal = (props: Props) => {
       footer={
         <div className="flex justify-end gap-x-2">
           <Button buttonType="secondary" buttonSize="normal" onClick={onClose}>
-            Cancel
+            {translate('common.cancel')}
           </Button>
 
           <Button
@@ -63,7 +64,7 @@ const PluginInstallModal = (props: Props) => {
             onClick={handleInstall}
             loading={isInstallPending}
           >
-            {oldPackage ? 'Upgrade' : 'Install'}
+            {oldPackage ? translate('plugins.install.upgrade') : translate('common.install')}
           </Button>
         </div>
       }
@@ -71,14 +72,14 @@ const PluginInstallModal = (props: Props) => {
       <div className="grid w-74 grid-cols-2">
         {oldPackage && (
           <>
-            Current Version:
+            {translate('plugins.install.currentVersion')}
             <div className="font-bold">
               {oldPackage.Release.Version}
               {oldPackage.Release.Channel === 'Dev' && ' (Dev)'}
             </div>
           </>
         )}
-        {oldPackage ? 'Latest Version:' : 'Version:'}
+        {translate(oldPackage ? 'plugins.install.latestVersion' : 'plugins.install.version')}
         <div className="font-bold">
           {newPackage.Release.Version}
           {newPackage.Release.Channel === 'Dev' && ' (Dev)'}
@@ -87,7 +88,7 @@ const PluginInstallModal = (props: Props) => {
 
       <InsetPanel className="flex flex-col gap-y-6 overflow-auto p-4">
         <ShokoMarkdown>
-          {newPackage.Release.ReleaseNotes ?? 'No release notes available'}
+          {newPackage.Release.ReleaseNotes ?? translate('plugins.install.noReleaseNotes')}
         </ShokoMarkdown>
       </InsetPanel>
     </ModalPanel>

@@ -1,5 +1,6 @@
 import UpdateModal from '@/components/Dashboard/UpdateModal';
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import { useUpdateWebuiMutation } from '@/core/react-query/webui/mutations';
 import { useWebuiUpdateCheckQuery } from '@/core/react-query/webui/queries';
@@ -17,7 +18,7 @@ const UpdateCompleteToast = () => {
 
   return (
     <div className="flex flex-col gap-y-3">
-      WebUI Update Successful!
+      {translate('dashboard.webuiUpdate.success')}
       <div className="flex items-center justify-end">
         <Button
           onClick={() => {
@@ -28,7 +29,7 @@ const UpdateCompleteToast = () => {
           buttonType="primary"
           className="w-full py-1.5 font-semibold"
         >
-          Click Here to Reload
+          {translate('dashboard.webuiUpdate.reload')}
         </Button>
       </div>
     </div>
@@ -51,7 +52,10 @@ const WebUIUpdateModal = ({ onClose, show }: Props) => {
   } = useUpdateWebuiMutation();
 
   const handleUpdate = () => {
-    toast.info('', 'Updating WebUI...', { autoClose: false, toastId: 'webui-updating' });
+    toast.info('', translate('dashboard.webuiUpdate.updating'), {
+      autoClose: false,
+      toastId: 'webui-updating',
+    });
 
     updateWebui(updateChannel, {
       onSuccess: () => {
@@ -73,7 +77,7 @@ const WebUIUpdateModal = ({ onClose, show }: Props) => {
       updatePending={isUpdatePending}
       updateSuccess={isUpdateSuccess}
     >
-      {(updateCheckData?.Description ?? 'No changelog available!')
+      {(updateCheckData?.Description ?? translate('dashboard.updateModal.noChangelog'))
         .replace(/<!--.*What's Changed/gs, '')
         .replace(/ by @\w+ in https.*/g, '')}
     </UpdateModal>

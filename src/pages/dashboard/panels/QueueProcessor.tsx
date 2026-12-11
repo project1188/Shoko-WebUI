@@ -5,6 +5,7 @@ import { map, uniqBy } from 'lodash';
 
 import Button from '@/components/Input/Button';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
+import { translate } from '@/core/i18n';
 import {
   useQueueClearMutation,
   useQueuePauseMutation,
@@ -31,16 +32,16 @@ const Options = () => {
     <div className="flex gap-x-2">
       {queue.Running
         ? (
-          <Button onClick={handlePause} tooltip="Pause All">
+          <Button onClick={handlePause} tooltip={translate('dashboard.queueProcessor.pauseAll')}>
             <Icon className="text-panel-icon-action" path={mdiPauseCircleOutline} size={1} />
           </Button>
         )
         : (
-          <Button onClick={handleResume} tooltip="Resume All">
+          <Button onClick={handleResume} tooltip={translate('dashboard.queueProcessor.resumeAll')}>
             <Icon className="text-panel-icon-action" path={mdiPlayCircleOutline} size={1} />
           </Button>
         )}
-      <Button onClick={handleClear} tooltip="Clear All">
+      <Button onClick={handleClear} tooltip={translate('common.clearAll')}>
         <Icon className="text-panel-icon-action" path={mdiCloseCircleOutline} size={1} />
       </Button>
     </div>
@@ -52,23 +53,23 @@ const Title = () => {
 
   return (
     <div className="flex items-center">
-      Queue Processor |&nbsp;
+      {translate('dashboard.queueProcessor.title')} |&nbsp;
       <div>
         <span className="text-panel-text-important">{queue.CurrentlyExecuting.length}</span>
         &nbsp;/&nbsp;
         <span className="text-panel-text-important">{queue.ThreadCount}</span>
-        &nbsp;Workers
+        &nbsp;{translate('dashboard.queueProcessor.workers')}
       </div>
       &nbsp;|&nbsp;
       <div>
         <span className="text-panel-text-important">{queue.TotalCount}</span>
-        &nbsp;Tasks
+        &nbsp;{translate('dashboard.queueProcessor.tasks')}
       </div>
       {!queue.Running && (
         <>
           &nbsp;|&nbsp;
           <div className="text-panel-text-important">
-            Paused
+            {translate('dashboard.queueProcessor.paused')}
           </div>
         </>
       )}
@@ -100,7 +101,11 @@ const QueueItems = () => { // This is a separate component so that the whole Sho
 
   return list.length > 0
     ? list.map(item => <QueueItem item={item} key={item.Key} />)
-    : <div className="flex grow items-center justify-center pb-14 font-semibold">Queue is empty!</div>;
+    : (
+      <div className="flex grow items-center justify-center pb-14 font-semibold">
+        {translate('dashboard.queueProcessor.empty')}
+      </div>
+    );
 };
 
 const QueueProcessor = () => {

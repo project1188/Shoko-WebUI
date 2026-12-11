@@ -5,6 +5,7 @@ import Button from '@/components/Input/Button';
 import Input from '@/components/Input/Input';
 import Select from '@/components/Input/Select';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useCreateFilterMutation } from '@/core/react-query/filter/mutations';
 import { useFiltersQuery } from '@/core/react-query/filter/queries';
 import toast from '@/core/toast';
@@ -38,7 +39,7 @@ const SavePresetModal = ({ filterCondition, onClose, show }: Props) => {
       ParentID: parentFilter === -1 ? undefined : parentFilter,
     }, {
       onSuccess: () => onClose(),
-      onError: () => toast.error('Failed to save preset!'),
+      onError: () => toast.error(translate('filter.presets.saveFailed')),
     });
   };
 
@@ -50,12 +51,12 @@ const SavePresetModal = ({ filterCondition, onClose, show }: Props) => {
         setName('');
         setParentFilter(-1);
       }}
-      header="Save Preset"
+      header={translate('filter.presets.savePreset')}
       size="sm"
     >
       <Input
         id="name"
-        label="Name"
+        label={translate('common.name')}
         type="text"
         value={name}
         onChange={event => setName(event.target.value)}
@@ -63,12 +64,12 @@ const SavePresetModal = ({ filterCondition, onClose, show }: Props) => {
 
       <Select
         id="parentFilter"
-        label="Parent"
+        label={translate('filter.presets.parent')}
         value={parentFilter}
         onChange={event => setParentFilter(toNumber(event.target.value))}
         disabled={directoryFilters.length === 0}
       >
-        <option value={-1}>None</option>
+        <option value={-1}>{translate('common.none')}</option>
         {directoryFilters.map(filter => (
           <option key={filter.IDs.ID} value={filter.IDs.ID}>
             {filter.Name}
@@ -82,17 +83,17 @@ const SavePresetModal = ({ filterCondition, onClose, show }: Props) => {
           buttonType="secondary"
           buttonSize="normal"
         >
-          Cancel
+          {translate('common.cancel')}
         </Button>
         <Button
           onClick={handleSave}
           buttonType="primary"
           buttonSize="normal"
           disabled={!name || filterExists}
-          tooltip={filterExists ? 'A preset with this name already exists' : ''}
+          tooltip={filterExists ? translate('filter.presets.nameExists') : ''}
           loading={isCreatePending}
         >
-          Save
+          {translate('common.save')}
         </Button>
       </div>
     </ModalPanel>

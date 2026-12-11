@@ -1,6 +1,57 @@
 import type { UnrecognizedKey } from '@/core/i18n/locales/en/unrecognized';
 import type { TranslationValue } from '@/core/i18n/types';
 
-const zhUnrecognized: Record<UnrecognizedKey, TranslationValue> = {};
+const zhUnrecognized: Record<UnrecognizedKey, TranslationValue> = {
+  'unrecognized.title': '未识别文件',
+  'unrecognized.documentTitle': '未识别文件 | Shoko',
+  'unrecognized.ignored.documentTitle': '已忽略文件 | Shoko',
+  'unrecognized.manuallyLinked.documentTitle': '手动关联文件 | Shoko',
+  'unrecognized.empty': '没有未识别的文件！',
+  'unrecognized.ignored.empty': '没有已忽略的文件！',
+  'unrecognized.actions.rescan': '重新扫描',
+  'unrecognized.actions.rehash': '重新哈希',
+  'unrecognized.actions.rename': '重命名',
+  'unrecognized.actions.ignore': '忽略',
+  'unrecognized.actions.restore': '恢复',
+  'unrecognized.manuallyLinked.empty': '没有含手动关联文件的系列！',
+  'unrecognized.manuallyLinked.openAnidbEpisode': '打开 AniDB 剧集页面',
+  'unrecognized.manuallyLinked.openAnidbSeries': '打开 AniDB 系列页面',
+  'unrecognized.manuallyLinked.selectSeries': '选择系列以显示内容',
+  'unrecognized.manuallyLinked.unlink': '取消关联',
+  'unrecognized.avdump.finish': '完成 AVDump',
+  'unrecognized.avdump.dumping': '正在 AVDump 文件...',
+  'unrecognized.avdump.dump': 'AVDump 文件',
+  'unrecognized.avdump.failed': 'AVDump 失败！',
+  'unrecognized.avdump.dumpingNow': '正在 AVDump！',
+  'unrecognized.avdump.dumpFailed': 'AVDump 失败！',
+  'unrecognized.avdump.dumpedSuccessfully': 'AVDump 成功！',
+  'unrecognized.avdump.queued': 'AVDump 已排队！',
+  'unrecognized.avdump.previouslyDumped': '之前已 AVDump！',
+  'unrecognized.avdump.clickToDump': '点击进行 AVDump！',
+  'unrecognized.avdump.crc32Match': '计算的 CRC32 与文件名一致！',
+  'unrecognized.avdump.crc32Mismatch': '计算的 CRC32 与文件名不一致！',
+  'unrecognized.avdump.addSeriesTitle': '向 AniDB 添加系列',
+  'unrecognized.avdump.manualCopy': '请手动复制下方框中的 ED2K 哈希，然后继续下一步。',
+  'unrecognized.avdump.clickCopy': '点击下方最右侧的按钮复制 ED2K 哈希，以便在下一步使用。',
+  'unrecognized.avdump.noFiles': '未选择文件。',
+  'unrecognized.avdump.nextStep': '下一步',
+  'unrecognized.avdump.copyHashes': '复制 ED2K 哈希',
+  'unrecognized.avdump.searchHint':
+    '使用上方的搜索查找系列，然后点击结果将复制的哈希添加到 AniDB。所有文件导出完成后，即可点击“重新扫描文件”按钮。',
+  'unrecognized.avdump.massAdd': '批量添加',
+  'unrecognized.avdump.checkSeries': '查看系列',
+  'unrecognized.avdump.previousStep': '上一步',
+  'unrecognized.avdump.rescanFiles': '重新扫描文件',
+  'unrecognized.ed2kHash': 'ED2K 哈希',
+  'unrecognized.anidbRules.title': 'AniDB 规则确认',
+  'unrecognized.anidbRules.noPrivate': '请勿添加私有文件，例如 remux 或自行重新编码的文件。',
+  'unrecognized.anidbRules.banWarning':
+    '提交违反 AniDB 规则的文件可能导致账号被封禁，并给 AniDB 审核人员带来不必要的工作。',
+  'unrecognized.anidbRules.reviewLink': '查看 AniDB 文件规则',
+  'unrecognized.anidbRules.answerPlaceholder': '输入你的答案',
+  'unrecognized.anidbRules.snooze': '30 天内不再显示此警告',
+  'unrecognized.anidbRules.openAddPage': '打开 AniDB 添加页面',
+  'unrecognized.anidbRules.reviewHint': '打开批量添加页面之前，请先阅读这些 AniDB 文件提交规则。',
+};
 
 export default zhUnrecognized;

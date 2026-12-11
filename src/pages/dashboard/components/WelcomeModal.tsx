@@ -1,6 +1,7 @@
 import Modal from 'react-modal';
 
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import useDocsUrl from '@/hooks/useDocsUrl';
 
 type Props = {
@@ -32,38 +33,33 @@ const WelcomeModal = (props: Props) => {
         >
           <div>
             <div className="rounded-t-lg border-b border-panel-border bg-panel-background-alt p-6 text-xl font-semibold">
-              <div className="flex text-xl font-semibold">Hello From The Shoko Team!</div>
+              <div className="flex text-xl font-semibold">{translate('dashboard.welcome.title')}</div>
             </div>
           </div>
           <div className="flex grow flex-col gap-y-6">
             <div className="flex flex-col gap-y-6 p-6">
-              <p>
-                {`Congratulations, Shoko appears to be up and running smoothly, assuming the setup was done correctly. Now is
-                the perfect opportunity to familiarize yourself with the Web UI's various features. Below, we've included some
-                recommended links to explore, along with information on media player integration and support resources.`}
-              </p>
-              <p>
-                {`If you're all set, you can click the button below to close this modal permanently. Remember, you can always
-                find these links under your username in the top-right corner for future reference.`}
-              </p>
+              <p>{translate('dashboard.welcome.description')}</p>
+              <p>{translate('dashboard.welcome.closingNote')}</p>
               <p className="flex flex-col">
                 <a className="font-semibold text-panel-text-primary" href={docsUrl}>
-                  Using Shoko | ShokoDocs
+                  {translate('dashboard.welcome.usingShoko')}
                 </a>
                 <a className="font-semibold text-panel-text-primary" href={`${docsUrl}/faq`}>
-                  Frequently Asked Questions | Shoko Docs
+                  {translate('dashboard.welcome.faq')}
                 </a>
               </p>
               <p className="flex flex-col">
                 <a className="font-semibold text-panel-text-primary" href={docsUrl}>
-                  Media Player Integrations | Shoko Docs
+                  {translate('dashboard.welcome.playerIntegrations')}
                 </a>
                 <a className="font-semibold text-panel-text-primary" href="https://discord.gg/vpeHDsg">
-                  Community & Staff Support | Discord
+                  {translate('dashboard.welcome.communitySupport')}
                 </a>
               </p>
 
-              <Button buttonSize="normal" buttonType="primary" onClick={onClose}>Set Me Free!</Button>
+              <Button buttonSize="normal" buttonType="primary" onClick={onClose}>
+                {translate('dashboard.welcome.dismiss')}
+              </Button>
             </div>
           </div>
         </div>

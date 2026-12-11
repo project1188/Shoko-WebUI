@@ -4,6 +4,7 @@ import cx from 'classnames';
 import prettyBytes from 'pretty-bytes';
 
 import { Badge } from '@/components/Badge';
+import { translate } from '@/core/i18n';
 import { buildEpisodeCoverageString } from '@/core/utilities/releaseManagementHelpers';
 
 import type {
@@ -84,19 +85,33 @@ const CandidateCardFileList = ({ candidate, isAiring, isPrimary, primaryEpisodes
                 </div>
               )}
               <div className="ml-auto shrink-0">
-                {fileState === 'redundant' && <span className="text-panel-text-danger">Would be deleted</span>}
-                {fileState === 'also-delete' && <span className="opacity-65">Could also delete</span>}
-                {fileState === 'kept' && <span className="opacity-65">Kept</span>}
-                {fileState === 'required' && <span className="text-panel-text-warning">Required - no other copy</span>}
-                {fileState === 'variation' && <span className="opacity-65">Variation - shown for reference</span>}
+                {fileState === 'redundant' && (
+                  <span className="text-panel-text-danger">
+                    {translate('utilities.candidateFileState.wouldBeDeleted')}
+                  </span>
+                )}
+                {fileState === 'also-delete' && (
+                  <span className="opacity-65">{translate('utilities.candidateFileState.couldAlsoDelete')}</span>
+                )}
+                {fileState === 'kept' && (
+                  <span className="opacity-65">{translate('utilities.candidateFileState.kept')}</span>
+                )}
+                {fileState === 'required' && (
+                  <span className="text-panel-text-warning">
+                    {translate('utilities.candidateFileState.required')}
+                  </span>
+                )}
+                {fileState === 'variation' && (
+                  <span className="opacity-65">{translate('utilities.candidateFileState.variation')}</span>
+                )}
                 {fileState === 'unknown' && (
                   <span
                     className="flex items-center gap-1 text-panel-text-warning"
                     data-tooltip-id="tooltip"
-                    data-tooltip-content="Coverage cannot be determined  -  file is unrecognized"
+                    data-tooltip-content={translate('utilities.candidateFileState.unknownTooltip')}
                   >
                     <Icon path={mdiAlertOutline} size={0.6667} />
-                    Unknown coverage
+                    {translate('utilities.candidateFileState.unknown')}
                   </span>
                 )}
               </div>
@@ -109,7 +124,9 @@ const CandidateCardFileList = ({ candidate, isAiring, isPrimary, primaryEpisodes
             <div className="flex flex-wrap gap-x-4 opacity-65">
               {fileCoverage && <span>{fileCoverage}</span>}
               <span>{prettyBytes(file.FileSize, { binary: true })}</span>
-              {!file.AbsolutePath && <span className="text-panel-text-warning">Path unavailable</span>}
+              {!file.AbsolutePath && (
+                <span className="text-panel-text-warning">{translate('utilities.common.pathUnavailable')}</span>
+              )}
             </div>
 
             {fileStreamSummary && <div className="opacity-65">{fileStreamSummary}</div>}
@@ -123,7 +140,7 @@ const CandidateCardFileList = ({ candidate, isAiring, isPrimary, primaryEpisodes
             )}
 
             <div className="mt-1 flex flex-wrap gap-x-2 gap-y-1">
-              {file.IsVariation && <Badge className="bg-panel-input">Variation</Badge>}
+              {file.IsVariation && <Badge className="bg-panel-input">{translate('utilities.common.variation')}</Badge>}
 
               {file.IsChaptered != null && (file.IsChaptered || isChapteredAnomaly) && (
                 <Badge
@@ -134,14 +151,16 @@ const CandidateCardFileList = ({ candidate, isAiring, isPrimary, primaryEpisodes
                   )}
                 >
                   {isChapteredAnomaly && <Icon path={mdiAlertOutline} size={0.5833} />}
-                  {file.IsChaptered ? 'Chaptered' : 'Unchaptered'}
+                  {file.IsChaptered
+                    ? translate('utilities.common.chaptered')
+                    : translate('utilities.common.unchaptered')}
                 </Badge>
               )}
 
               {file.IsCensored && (
                 <Badge className="bg-panel-text-warning/10 text-panel-text-warning">
                   {isCensoredAnomaly && <Icon path={mdiAlertOutline} size={0.5833} />}
-                  Censored
+                  {translate('utilities.common.censored')}
                 </Badge>
               )}
 
@@ -153,14 +172,14 @@ const CandidateCardFileList = ({ candidate, isAiring, isPrimary, primaryEpisodes
                       : 'bg-panel-background-alt',
                   )}
                 >
-                  Creditless
+                  {translate('utilities.common.creditless')}
                 </Badge>
               )}
 
               {file.IsCorrupted && (
                 <Badge className="bg-panel-text-danger/10 text-panel-text-danger">
                   <Icon path={mdiAlertOutline} size={0.5833} />
-                  Corrupted
+                  {translate('utilities.common.corrupted')}
                 </Badge>
               )}
             </div>

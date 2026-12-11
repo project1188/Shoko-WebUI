@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import prettyBytes from 'pretty-bytes';
 
+import { translate } from '@/core/i18n';
 import { extractFileNameFromPath, formatDate, getManagedFolderName } from '@/core/util';
 import getFileHash from '@/core/utilities/getFileHash';
 
@@ -27,7 +28,7 @@ export const criteriaMap = {
 
 export const getManagedFolderColumn = (managedFolders: ManagedFolderType[]): UtilityHeaderType<FileType> => ({
   id: 'managedFolder',
-  name: 'Managed Folder',
+  name: translate('utilities.table.managedFolder'),
   className: 'w-46',
   item: (file) => {
     const managedFolder = getManagedFolderName(managedFolders, file?.Locations[0]?.ManagedFolderID);
@@ -52,7 +53,7 @@ export const formatFolderPath = (folderName: string, relativePath: string) => (
 
 export const getFileNameColumn = (managedFolders?: ManagedFolderType[]): UtilityHeaderType<FileType> => ({
   id: 'filename',
-  name: 'Filename',
+  name: translate('utilities.table.filename'),
   className: 'line-clamp-2 grow basis-0 overflow-hidden',
   item: (file) => {
     const path = file.Locations[0]?.RelativePath ?? '';

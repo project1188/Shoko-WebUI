@@ -6,6 +6,7 @@ import Icon from '@mdi/react';
 import Checkbox from '@/components/Input/Checkbox';
 import Input from '@/components/Input/Input';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
+import { translate } from '@/core/i18n';
 import { useRefreshSeriesAniDBInfoMutation } from '@/core/react-query/series/mutations';
 
 import type { TagType } from '@/core/types/api/tags';
@@ -30,17 +31,17 @@ const TagsSearchAndFilterPanel = (
   const searchInput = useMemo(() => (
     <Input
       id="search"
-      label="Tag Search"
+      label={translate('filter.tags.searchLabel')}
       startIcon={mdiMagnify}
       type="text"
-      placeholder="Search..."
+      placeholder={translate('common.searchEllipsis')}
       value={search}
       onChange={handleInputChange}
     />
   ), [handleInputChange, search]);
   const tagSources = useMemo(() => (
     <div className="flex flex-col gap-y-2">
-      <div className="text-base font-bold">Tag Source</div>
+      <div className="text-base font-bold">{translate('filter.tags.sourceHeading')}</div>
       <div className="flex flex-col gap-y-2 rounded-lg bg-panel-input p-6">
         {['AniDB', 'User'].map((tagSource: TagType['Source']) => (
           <Checkbox
@@ -57,10 +58,10 @@ const TagsSearchAndFilterPanel = (
   ), [handleInputChange, tagSourceFilter]);
   const spoilers = useMemo(() => (
     <div className="flex flex-col gap-x-2">
-      <div className="text-base font-bold">Display</div>
+      <div className="text-base font-bold">{translate('filter.tags.displayHeading')}</div>
       <Checkbox
         id="show-spoilers"
-        label="Show Spoiler Tags"
+        label={translate('filter.tags.showSpoilers')}
         isChecked={showSpoilers}
         onChange={handleInputChange}
         justify
@@ -73,8 +74,8 @@ const TagsSearchAndFilterPanel = (
       className="flex w-full flex-row justify-between"
       onClick={toggleSort}
     >
-      Change Sort |&nbsp;
-      {sort ? 'Tag Weight' : 'A-Z'}
+      {translate('filter.tags.changeSort')} |&nbsp;
+      {sort ? translate('filter.tags.sortByWeight') : 'A-Z'}
       <Icon
         path={mdiPlayCircleOutline}
         className="pointer-events-auto text-panel-icon-action"
@@ -89,7 +90,7 @@ const TagsSearchAndFilterPanel = (
       onClick={refreshAnidbCallback}
       disabled={anidbRefreshPending}
     >
-      Force refresh: AniDB
+      {translate('filter.tags.forceRefresh')}
       <Icon
         path={mdiPlayCircleOutline}
         className="pointer-events-auto text-panel-icon-action group-disabled:cursor-not-allowed"
@@ -100,7 +101,7 @@ const TagsSearchAndFilterPanel = (
   return (
     <div className="flex w-100 shrink-0 flex-col gap-y-6">
       <ShokoPanel
-        title="Search & Filter"
+        title={translate('filter.tags.searchAndFilter')}
         className="w-full"
         contentClassName="gap-y-6"
         fullHeight={false}
@@ -111,7 +112,7 @@ const TagsSearchAndFilterPanel = (
         {tagSources}
         {spoilers}
         <div className="flex flex-col gap-2">
-          <div className="text-base font-bold">Quick Actions</div>
+          <div className="text-base font-bold">{translate('filter.tags.quickActions')}</div>
           {sortAction}
           {forceRefreshAnidbData}
         </div>

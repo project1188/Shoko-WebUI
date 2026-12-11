@@ -4,6 +4,7 @@ import { mdiInformationOutline, mdiLoading, mdiOpenInNew } from '@mdi/js';
 import { Icon } from '@mdi/react';
 import cx from 'classnames';
 
+import { translate } from '@/core/i18n';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 
 import type { ImageLinkType } from '@/core/types/api/common';
@@ -56,10 +57,10 @@ const BackgroundImagePlaceholderDiv = (props: Props) => {
       let imageErrorText = '';
       if (imageSource === null) {
         imageErrorText = (inCollection === false)
-          ? 'Image is not available. Series not in collection.'
-          : 'Image is not available. Run the validate image action or wait for the queue to settle.';
+          ? translate('generic.imagePlaceholder.notInCollection')
+          : translate('generic.imagePlaceholder.unavailable');
       } else {
-        imageErrorText = 'No image metadata.';
+        imageErrorText = translate('generic.imagePlaceholder.noMetadata');
       }
       setImageError(imageErrorText);
       return undefined;
@@ -77,7 +78,7 @@ const BackgroundImagePlaceholderDiv = (props: Props) => {
     background.onerror = () => {
       if (complete) return;
       complete = true;
-      setImageError('Please refresh your browser to correct.');
+      setImageError(translate('generic.imagePlaceholder.refreshBrowser'));
     };
     background.src = imageSource;
     return () => {
@@ -102,7 +103,7 @@ const BackgroundImagePlaceholderDiv = (props: Props) => {
             )}
           >
             <Icon path={mdiInformationOutline} size={1.5} className="text-panel-icon-important" />
-            <div className="my-4 font-semibold">Failed to Load</div>
+            <div className="my-4 font-semibold">{translate('generic.imagePlaceholder.failedToLoad')}</div>
             {imageError}
           </div>
         )}
@@ -117,7 +118,7 @@ const BackgroundImagePlaceholderDiv = (props: Props) => {
         <a
           className="absolute right-2 bottom-2 z-10 rounded-lg bg-panel-background-overlay p-2 opacity-0 shadow-md transition-opacity group-hover:opacity-100"
           href={backgroundImage.src}
-          aria-label="Link to image"
+          aria-label={translate('generic.imagePlaceholder.linkToImage')}
           rel="noopener noreferrer"
           target="_blank"
           onClick={event => event.stopPropagation()}

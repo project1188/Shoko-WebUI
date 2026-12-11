@@ -8,6 +8,7 @@ import { debounce } from 'lodash';
 
 import CleanDescription from '@/components/Collection/CleanDescription';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useFilteredSeriesInfiniteQuery } from '@/core/react-query/filter/queries';
 import { getAnidbTagLink } from '@/core/util';
 import useFlattenListResult from '@/hooks/useFlattenListResult';
@@ -97,7 +98,7 @@ const TagDetailsModal = ({ onClose, show, tag }: { show: boolean, tag?: TagType,
   const header = (
     <div className="flex w-full justify-between capitalize">
       <div>
-        Tag |&nbsp;
+        {translate('filter.tags.tag')} |&nbsp;
         {tag?.Name}
       </div>
       {tag?.Source === 'AniDB' && (
@@ -120,17 +121,17 @@ const TagDetailsModal = ({ onClose, show, tag }: { show: boolean, tag?: TagType,
   return (
     <ModalPanel show={show} onRequestClose={onClose} header={header} size="sm">
       <CleanDescription
-        text={tag?.Description?.trim() ? tag.Description : 'Tag Description Not Available.'}
+        text={tag?.Description?.trim() ? tag.Description : translate('filter.tags.descriptionUnavailable')}
         className="max-h-62.5 overflow-y-auto pr-4 opacity-65"
       />
       {isSuccess && seriesCount > 0 && (
         <div className="flex flex-col gap-2">
           <div className="text-base font-bold">
-            Series With Tag |&nbsp;
+            {translate('filter.tags.seriesWithTag')} |&nbsp;
             <span className="text-panel-text-important">
               {seriesCount}
             </span>
-            &nbsp;Series
+            &nbsp;{translate('filter.tags.seriesSuffix')}
           </div>
           <div className="grow rounded-lg bg-panel-input p-6">
             <SeriesVirtualizer data={seriesData} fetchNext={fetchNextDebounced} dataSize={seriesCount} />

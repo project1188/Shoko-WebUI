@@ -9,6 +9,7 @@ import { map, pull, toNumber } from 'lodash';
 import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import SelectSmall from '@/components/Input/SelectSmall';
+import { translate } from '@/core/i18n';
 import {
   useChangePlexLibrariesMutation,
   useChangePlexServerMutation,
@@ -40,7 +41,7 @@ const PlexLinkButton = () => {
   const handleLogin = () => {
     window.open(loginUrlQuery?.data, '_blank');
     setPlexPollingInterval(1000);
-    toast.info('Checking Plex login status!', '', {
+    toast.info(translate('settings.integrations.checkingLogin'), '', {
       autoClose: false,
       draggable: false,
       closeOnClick: false,
@@ -86,7 +87,7 @@ const PlexLinkButton = () => {
         buttonType="danger"
         buttonSize="small"
       >
-        Unlink
+        {translate('settings.integrations.unlink')}
       </Button>
     );
   }
@@ -100,7 +101,7 @@ const PlexLinkButton = () => {
         buttonType="primary"
         buttonSize="small"
       >
-        Login
+        {translate('settings.integrations.login')}
       </Button>
     );
   }
@@ -113,7 +114,7 @@ const PlexLinkButton = () => {
       buttonType="primary"
       buttonSize="small"
     >
-      Authenticate
+      {translate('settings.integrations.authenticate')}
     </Button>
   );
 };
@@ -156,25 +157,25 @@ const PlexSettings = () => {
   return (
     <div className="flex flex-col gap-y-6">
       <div className="flex justify-between">
-        <div className="flex items-center font-semibold">Plex Options</div>
+        <div className="flex items-center font-semibold">{translate('settings.integrations.plexOptions')}</div>
         <PlexLinkButton />
       </div>
       <div className={cx('flex flex-col gap-y-2', !isAuthenticated && 'pointer-events-none opacity-65')}>
         <SelectSmall
-          label="Server"
+          label={translate('settings.integrations.server')}
           id="server"
           value={serverId}
           onChange={handleServerChange}
           isFetching={isAuthenticated && serversQuery.isPending}
         >
-          <option value="" disabled>--Select Server--</option>
+          <option value="" disabled>{translate('settings.integrations.selectServer')}</option>
           {map(
             serversQuery.data,
             server => <option value={server.ClientIdentifier} key={server.ClientIdentifier}>{server.Name}</option>,
           )}
         </SelectSmall>
         <AnimateHeight height={isAuthenticated && serversQuery.isSuccess && !!serverId ? 'auto' : 0}>
-          <div className="mb-2">Available Libraries</div>
+          <div className="mb-2">{translate('settings.integrations.availableLibraries')}</div>
           <div className="relative flex min-h-10 flex-col gap-y-2 rounded-lg bg-panel-input px-4 py-2">
             {(librariesQuery.isPending || changeLibraryPending) && (
               <div className="absolute inset-0 flex items-center justify-center text-panel-text-primary">
@@ -184,7 +185,7 @@ const PlexSettings = () => {
 
             {(librariesQuery.isError || librariesQuery.data?.length === 0) && (
               <div className="flex justify-center">
-                No libraries found!
+                {translate('settings.integrations.noLibraries')}
               </div>
             )}
 

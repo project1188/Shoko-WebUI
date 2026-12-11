@@ -8,6 +8,7 @@ import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import InputSmall from '@/components/Input/InputSmall';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { usePatchSettingsMutation } from '@/core/react-query/settings/mutations';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import { setLayoutEditMode } from '@/core/slices/mainpage';
@@ -19,6 +20,8 @@ type Props = {
   show: boolean;
 };
 
+const hidePanelLabel = (title: string) => `Hide ${title}`;
+
 const Title = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useDispatch();
 
@@ -29,13 +32,13 @@ const Title = ({ onClose }: { onClose: () => void }) => {
 
   return (
     <div className="flex items-center justify-between text-xl font-semibold">
-      Display Settings
+      {translate('dashboard.settings.title')}
       <Button
         onClick={handleEdit}
         buttonType="primary"
         buttonSize="normal"
       >
-        Enable Edit Mode
+        {translate('dashboard.settings.editMode')}
       </Button>
     </div>
   );
@@ -117,7 +120,7 @@ const DashboardSettingsModal = ({ onClose, show }: Props) => {
               key="widgets"
               onClick={() => setActiveTab('widgets')}
             >
-              Available Widgets
+              {translate('dashboard.settings.tabs.widgets')}
             </div>
             <div
               className={cx(
@@ -128,7 +131,7 @@ const DashboardSettingsModal = ({ onClose, show }: Props) => {
               key="options"
               onClick={() => setActiveTab('options')}
             >
-              Display Options
+              {translate('dashboard.settings.tabs.options')}
             </div>
           </div>
         </div>
@@ -139,56 +142,56 @@ const DashboardSettingsModal = ({ onClose, show }: Props) => {
               <div className="flex flex-col gap-y-2">
                 <Checkbox
                   justify
-                  label="Hide Queue Processor"
+                  label={hidePanelLabel(translate('dashboard.queueProcessor.title'))}
                   id="hideQueueProcessor"
                   isChecked={hideQueueProcessor}
                   onChange={handleUpdate}
                 />
                 <Checkbox
                   justify
-                  label="Hide Unrecognized Files"
+                  label={hidePanelLabel(translate('dashboard.unrecognizedFiles.title'))}
                   id="hideUnrecognizedFiles"
                   isChecked={hideUnrecognizedFiles}
                   onChange={handleUpdate}
                 />
                 <Checkbox
                   justify
-                  label="Hide Recently Imported"
+                  label={hidePanelLabel(translate('dashboard.recentlyImported.title'))}
                   id="hideRecentlyImported"
                   isChecked={hideRecentlyImported}
                   onChange={handleUpdate}
                 />
                 <Checkbox
                   justify
-                  label="Hide Collection Statistics"
+                  label={hidePanelLabel(translate('dashboard.collectionStats.title'))}
                   id="hideCollectionStats"
                   isChecked={hideCollectionStats}
                   onChange={handleUpdate}
                 />
                 <Checkbox
                   justify
-                  label="Hide Media Type"
+                  label={hidePanelLabel(translate('dashboard.mediaType.title'))}
                   id="hideMediaType"
                   isChecked={hideMediaType}
                   onChange={handleUpdate}
                 />
                 <Checkbox
                   justify
-                  label="Hide Managed Folders"
+                  label={hidePanelLabel(translate('dashboard.managedFolders.title'))}
                   id="hideManagedFolders"
                   isChecked={hideManagedFolders}
                   onChange={handleUpdate}
                 />
                 <Checkbox
                   justify
-                  label="Hide Shoko News"
+                  label={hidePanelLabel(translate('dashboard.shokoNews.title'))}
                   id="hideShokoNews"
                   isChecked={hideShokoNews}
                   onChange={handleUpdate}
                 />
                 <Checkbox
                   justify
-                  label="Hide Next Up"
+                  label={hidePanelLabel(translate('dashboard.nextUp.title'))}
                   id="hideNextUp"
                   isChecked={hideNextUp}
                   onChange={handleUpdate}
@@ -196,7 +199,7 @@ const DashboardSettingsModal = ({ onClose, show }: Props) => {
                 {!combineContinueWatching && (
                   <Checkbox
                     justify
-                    label="Hide Continue Watching"
+                    label={hidePanelLabel(translate('dashboard.continueWatching.title'))}
                     id="hideContinueWatching"
                     isChecked={hideContinueWatching}
                     onChange={handleUpdate}
@@ -204,14 +207,14 @@ const DashboardSettingsModal = ({ onClose, show }: Props) => {
                 )}
                 <Checkbox
                   justify
-                  label="Hide Upcoming Anime"
+                  label={hidePanelLabel(translate('dashboard.upcomingAnime.title'))}
                   id="hideUpcomingAnime"
                   isChecked={hideUpcomingAnime}
                   onChange={handleUpdate}
                 />
                 <Checkbox
                   justify
-                  label="Hide Recommended Anime"
+                  label={hidePanelLabel(translate('dashboard.recommendedAnime.title'))}
                   id="hideRecommendedAnime"
                   isChecked={hideRecommendedAnime}
                   onChange={handleUpdate}
@@ -224,27 +227,27 @@ const DashboardSettingsModal = ({ onClose, show }: Props) => {
             <div className="flex flex-col gap-y-2">
               <Checkbox
                 justify
-                label="Combine Continue Watching & Next Up"
+                label={translate('dashboard.settings.combineContinueWatching')}
                 id="combineContinueWatching"
                 isChecked={combineContinueWatching}
                 onChange={handleUpdate}
               />
               <Checkbox
                 justify
-                label="Use Thumbnails for Episodes"
+                label={translate('dashboard.settings.useThumbnails')}
                 id="useThumbnailsForEpisodes"
                 isChecked={useThumbnailsForEpisodes}
                 onChange={handleUpdate}
               />
               <Checkbox
                 justify
-                label="Hide R18 Content"
+                label={translate('dashboard.settings.hideR18Content')}
                 id="hideR18Content"
                 isChecked={hideR18Content}
                 onChange={handleUpdate}
               />
               <div className="flex items-center justify-between">
-                Shoko News Posts
+                {translate('dashboard.settings.newsPostsCount')}
                 <InputSmall
                   id="shokoNewsPostsCount"
                   type="number"
@@ -254,7 +257,7 @@ const DashboardSettingsModal = ({ onClose, show }: Props) => {
                 />
               </div>
               <div className="flex items-center justify-between">
-                Recently Imported Episodes
+                {translate('dashboard.settings.recentEpisodesCount')}
                 <InputSmall
                   id="recentlyImportedEpisodesCount"
                   type="number"
@@ -264,7 +267,7 @@ const DashboardSettingsModal = ({ onClose, show }: Props) => {
                 />
               </div>
               <div className="flex items-center justify-between">
-                Recently Imported Series
+                {translate('dashboard.settings.recentSeriesCount')}
                 <InputSmall
                   id="recentlyImportedSeriesCount"
                   type="number"
@@ -278,13 +281,15 @@ const DashboardSettingsModal = ({ onClose, show }: Props) => {
         </div>
       </div>
       <div className="flex justify-end gap-x-3 rounded-b-lg border-t border-panel-border bg-panel-background-alt p-6 font-semibold">
-        <Button onClick={handleCancel} buttonType="secondary" buttonSize="normal">Cancel</Button>
+        <Button onClick={handleCancel} buttonType="secondary" buttonSize="normal">
+          {translate('common.cancel')}
+        </Button>
         <Button
           onClick={handleSave}
           buttonType="primary"
           buttonSize="normal"
         >
-          Save
+          {translate('common.save')}
         </Button>
       </div>
     </ModalPanel>

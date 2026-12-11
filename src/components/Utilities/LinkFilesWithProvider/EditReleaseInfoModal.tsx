@@ -16,6 +16,7 @@ import SelectSmall from '@/components/Input/SelectSmall';
 import ModalPanel from '@/components/Panels/ModalPanel';
 import AnimeSelectPanel from '@/components/Utilities/AnimeSelectPanel';
 import RangeFillModal from '@/components/Utilities/RangeFillModal';
+import { translate } from '@/core/i18n';
 import { useReleaseInfoReleaseGroupsQuery } from '@/core/react-query/release-info/queries';
 import { useGetSeriesAniDBMutation, useRefreshAniDBSeriesMutation } from '@/core/react-query/series/mutations';
 import { useSeriesAniDBEpisodesQuery, useSeriesAniDBQuery } from '@/core/react-query/series/queries';
@@ -85,16 +86,16 @@ const Title = ({ selectedLinks }: { selectedLinks: ManualLinkType[] }) => {
   return (
     <>
       <div className="flex items-center justify-between gap-x-1 font-semibold">
-        Edit Release Info
+        {translate('linking.menu.editRelease')}
         <div className="flex items-center gap-x-1">
           <div>
             <span className="text-panel-text-important">{count}</span>
             &nbsp;
-            {count === 1 ? 'File' : 'Files'}
+            {translate(count === 1 ? 'common.file' : 'common.files')}
           </div>
           <Button
             onClick={handleShowFiles}
-            tooltip={count === 1 ? singleFileName : 'Show files'}
+            tooltip={count === 1 ? singleFileName : translate('linking.edit.showFiles')}
             className="text-panel-icon-action"
           >
             <Icon path={mdiInformationOutline} size={1} />
@@ -155,7 +156,7 @@ const EditReleaseInfoModal = (props: Props) => {
     ...(hasDifferent.episodes
       ? [
         {
-          label: 'Multiple episodes selected',
+          label: translate('linking.edit.multipleEpisodes'),
           value: 0,
           type: 'Episode',
           AirDate: '',
@@ -164,7 +165,7 @@ const EditReleaseInfoModal = (props: Props) => {
       ]
       : []),
     {
-      label: 'Auto-match (from filename)',
+      label: translate('linking.edit.autoMatch'),
       value: AUTO_MATCH_EPISODE_ID,
       type: 'Episode',
       AirDate: '',
@@ -183,8 +184,8 @@ const EditReleaseInfoModal = (props: Props) => {
   const episodeRows = formState.selectedEpisodeIds.length ? formState.selectedEpisodeIds : [0];
 
   const seriesName = hasDifferent.series
-    ? 'Multiple series selected'
-    : seriesSearchQuery.data?.Title ?? 'Selected series';
+    ? translate('linking.edit.multipleSeries')
+    : seriesSearchQuery.data?.Title ?? translate('linking.edit.selectedSeries');
 
   const hasSeriesSelection = !!formState.selectedSeriesId || hasDifferent.series;
 
@@ -212,7 +213,7 @@ const EditReleaseInfoModal = (props: Props) => {
       const seriesData = await getSeriesAniDBData(series.ID);
       applySeries(seriesData.ID);
     } catch (_) {
-      toast.error('Failed to get series data!');
+      toast.error(translate('linking.toast.seriesFetchFailed'));
     }
     setSeriesUpdating(false);
   };
@@ -247,7 +248,7 @@ const EditReleaseInfoModal = (props: Props) => {
   const handleRangeFill = (episodeType: EpisodeTypeValues, rangeStart: number) => {
     const items = filter(episodesQuery.data ?? [], ['Type', episodeType]);
     if (findIndex(items, ['EpisodeNumber', rangeStart]) === -1) {
-      toast.error('Unable to find starting episode.');
+      toast.error(translate('linking.toast.startEpisodeNotFound'));
       return;
     }
 
@@ -360,7 +361,7 @@ const EditReleaseInfoModal = (props: Props) => {
       immediate: true,
     }).catch((error) => {
       console.error(error);
-      toast.error('Failed to refresh series data!');
+      toast.error(translate('linking.toast.seriesRefreshFailed'));
     });
   };
 
@@ -443,7 +444,7 @@ const EditReleaseInfoModal = (props: Props) => {
       footer={
         <div className="flex justify-end gap-x-3">
           <Button onClick={onClose} buttonType="secondary" buttonSize="normal">
-            Cancel
+            {translate('common.cancel')}
           </Button>
           {hasSeriesSelection && (
             <Button
@@ -452,7 +453,7 @@ const EditReleaseInfoModal = (props: Props) => {
               buttonSize="normal"
               disabled={saveDisabled}
             >
-              Save
+              {translate('common.save')}
             </Button>
           )}
         </div>
@@ -474,7 +475,7 @@ const EditReleaseInfoModal = (props: Props) => {
         {hasSeriesSelection && (
           <>
             <div className="flex flex-col gap-y-2">
-              <span className="font-semibold">Series</span>
+              <span className="font-semibold">{translate('common.series')}</span>
               <div className="flex items-center justify-between rounded-lg border border-panel-border bg-panel-input px-4 py-3">
                 <span className="truncate">{seriesName}</span>
                 <Button onClick={handleEditSeries}>
@@ -486,14 +487,14 @@ const EditReleaseInfoModal = (props: Props) => {
               className={cx('flex flex-col gap-y-2', hasDifferent.series && 'opacity-65')}
               data-tooltip-id="tooltip"
               data-tooltip-content={hasDifferent.series
-                ? 'Episode selection is unavailable when multiple series are selected'
+                ? translate('linking.edit.episodeUnavailable')
                 : ''}
             >
               <div className="flex items-center gap-x-2">
-                <span className="font-semibold">Episode</span>
+                <span className="font-semibold">{translate('common.episode')}</span>
                 <Button
                   onClick={handleRefreshSeries}
-                  tooltip={isRefreshingSeries || hasDifferent.series ? '' : 'Force Refresh'}
+                  tooltip={isRefreshingSeries || hasDifferent.series ? '' : translate('linking.edit.forceRefresh')}
                   disabled={isRefreshingSeries || hasDifferent.series}
                 >
                   <Icon path={mdiRefresh} size={1} spin={isRefreshingSeries} className="text-panel-icon-action" />
@@ -525,7 +526,7 @@ const EditReleaseInfoModal = (props: Props) => {
                     {rowIdx === 0 && rowValue > 0 && (
                       <Button
                         onClick={handleAddEpisodeRow}
-                        tooltip="Add episode"
+                        tooltip={translate('linking.edit.addEpisode')}
                         disabled={hasDifferent.series}
                       >
                         <Icon path={mdiPlus} size={1} className="shrink-0 text-panel-icon-action" />
@@ -535,7 +536,7 @@ const EditReleaseInfoModal = (props: Props) => {
                     {rowIdx > 0 && (
                       <Button
                         onClick={() => handleRemoveEpisodeRow(rowIdx)}
-                        tooltip="Remove episode"
+                        tooltip={translate('linking.edit.removeEpisode')}
                         disabled={hasDifferent.series}
                       >
                         <Icon path={mdiMinus} size={1} className="shrink-0 text-panel-icon-action" />
@@ -546,7 +547,7 @@ const EditReleaseInfoModal = (props: Props) => {
               )}
             </div>
             <div className="flex flex-col gap-y-2">
-              <span className="font-semibold">Release Group</span>
+              <span className="font-semibold">{translate('linking.edit.releaseGroup')}</span>
               <SelectReleaseGroup
                 options={releaseGroupOptions}
                 value={formState.group}
@@ -556,14 +557,14 @@ const EditReleaseInfoModal = (props: Props) => {
             </div>
             <div className="grid grid-cols-2 gap-x-8 gap-y-4">
               <div className="flex items-center justify-between">
-                Source
+                {translate('common.source')}
                 <SelectSmall id="release-source" value={formState.source} onChange={handleSourceChange}>
                   {sourceOptions}
                 </SelectSmall>
               </div>
 
               <div className="flex items-center justify-between">
-                Version
+                {translate('common.version')}
                 <InputSmall
                   id="release-version"
                   type="number"
@@ -576,7 +577,7 @@ const EditReleaseInfoModal = (props: Props) => {
 
               <Checkbox
                 id="release-chaptered"
-                label="Chaptered"
+                label={translate('linking.metadata.chaptered')}
                 isChecked={!hasDifferent.chaptered && !!formState.isChaptered}
                 indeterminate={hasDifferent.chaptered}
                 onChange={handleChapteredChange}
@@ -585,7 +586,7 @@ const EditReleaseInfoModal = (props: Props) => {
 
               <Checkbox
                 id="release-creditless"
-                label="Creditless"
+                label={translate('linking.metadata.creditless')}
                 isChecked={!hasDifferent.creditless && !!formState.isCreditless}
                 indeterminate={hasDifferent.creditless}
                 onChange={handleCreditlessChange}
@@ -594,7 +595,7 @@ const EditReleaseInfoModal = (props: Props) => {
 
               <Checkbox
                 id="release-censored"
-                label="Uncensored"
+                label={translate('linking.form.uncensored')}
                 isChecked={!hasDifferent.censored && formState.isCensored === false}
                 indeterminate={hasDifferent.censored}
                 onChange={handleCensoredChange}
@@ -603,7 +604,7 @@ const EditReleaseInfoModal = (props: Props) => {
 
               <Input
                 id="release-comment"
-                label="Comment"
+                label={translate('linking.metadata.comment')}
                 type="text"
                 value={formState.comment ?? ''}
                 onChange={handleCommentChange}

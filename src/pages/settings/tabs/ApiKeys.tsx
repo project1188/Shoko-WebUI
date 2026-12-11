@@ -7,6 +7,7 @@ import { map } from 'lodash';
 import Button from '@/components/Input/Button';
 import Input from '@/components/Input/Input';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import { translate } from '@/core/i18n';
 import { useCreateApiToken, useDeleteApiToken } from '@/core/react-query/auth/mutations';
 import { useApiKeyQuery } from '@/core/react-query/auth/queries';
 import toast from '@/core/toast';
@@ -33,7 +34,7 @@ const UserApiTokens = ({ token }: { token: AuthToken }) => {
         {token.Device}
       </div>
       <Button buttonType="danger" buttonSize="small" onClick={onDeleteClick} loading={isPending}>
-        Delete
+        {translate('common.delete')}
       </Button>
     </div>
   );
@@ -76,14 +77,18 @@ const ApiKeys = () => {
   const handleTokenGeneration = () => {
     createApiToken(deviceName, {
       onSuccess: () => {
-        toast.success('API Key has been generated!', undefined, {
+        toast.success(translate('plugins.apiKeys.generated'), undefined, {
           autoClose: 3000,
           toastId: 'api-generated',
         });
-        toast.warning('Copy Your API Key!', 'You won\'t be able to copy this key anymore once you leave this page!', {
-          autoClose: false,
-          toastId: 'copy-api-key',
-        });
+        toast.warning(
+          translate('plugins.apiKeys.copyWarningTitle'),
+          translate('plugins.apiKeys.copyWarningMessage'),
+          {
+            autoClose: false,
+            toastId: 'copy-api-key',
+          },
+        );
       },
     });
   };
@@ -98,15 +103,14 @@ const ApiKeys = () => {
 
   return (
     <>
-      <SettingsHeader title="API Keys">
-        Below are all the API keys utilized by Shoko and other programs/plugins. You can create new ones or remove
-        existing ones as needed.
+      <SettingsHeader title={translate('plugins.apiKeys.title')}>
+        {translate('plugins.apiKeys.description')}
       </SettingsHeader>
 
       <div className="border-b border-panel-border" />
 
       <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">Generate API Key</div>
+        <div className="flex items-center font-semibold">{translate('plugins.apiKeys.generate')}</div>
         <div className="flex flex-row justify-between gap-x-2">
           <Input
             id="key-input"
@@ -122,7 +126,7 @@ const ApiKeys = () => {
             onChange={onDeviceNameChange}
             type="text"
             value={createdToken ?? deviceName}
-            placeholder="Type a name for your new API key"
+            placeholder={translate('plugins.apiKeys.namePlaceholder')}
           />
           <Button
             buttonType="primary"
@@ -132,7 +136,7 @@ const ApiKeys = () => {
             disabled={!deviceName || isTokenGenerating}
             loading={isTokenGenerating}
           >
-            Generate
+            {translate('plugins.apiKeys.generateButton')}
           </Button>
         </div>
       </div>
@@ -140,7 +144,7 @@ const ApiKeys = () => {
       <div className="border-b border-panel-border" />
 
       <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">Issued API Keys</div>
+        <div className="flex items-center font-semibold">{translate('plugins.apiKeys.issued')}</div>
         <div className="flex flex-col gap-y-1">
           {map(tokens, token => <UserApiTokens key={token.Device} token={token} />)}
         </div>

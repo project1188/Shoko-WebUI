@@ -6,6 +6,7 @@ import Button from '@/components/Input/Button';
 import InputSmall from '@/components/Input/InputSmall';
 import SelectSmall from '@/components/Input/SelectSmall';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import useToggleModalKeybinds from '@/hooks/useToggleModalKeybinds';
 
 import type { EpisodeTypeValues } from '@/core/types/api/episode';
@@ -41,18 +42,23 @@ const RangeFillModal = ({ handleRangeFill, onClose, show }: Props) => {
       show={show}
       size="sm"
       onRequestClose={onClose}
-      header="Range Fill Options"
+      header={translate('linking.rangeFill.title')}
     >
       <div className="flex flex-col gap-y-2">
-        <SelectSmall label="Type" id="Type" value={episodeType} onChange={event => setEpisodeType(event.target.value)}>
-          <option value="Episode">Episode</option>
-          <option value="Special">Special</option>
-          <option value="Other">Other</option>
-          <option value="Credits">Credits</option>
-          <option value="Trailer">Trailer</option>
+        <SelectSmall
+          label={translate('common.type')}
+          id="Type"
+          value={episodeType}
+          onChange={event => setEpisodeType(event.target.value)}
+        >
+          <option value="Episode">{translate('linking.rangeFill.type.episode')}</option>
+          <option value="Special">{translate('linking.rangeFill.type.special')}</option>
+          <option value="Other">{translate('linking.rangeFill.type.other')}</option>
+          <option value="Credits">{translate('linking.rangeFill.type.credits')}</option>
+          <option value="Trailer">{translate('linking.rangeFill.type.trailer')}</option>
         </SelectSmall>
         <div className="flex items-center justify-between">
-          Range Starting Number
+          {translate('linking.rangeFill.startingNumber')}
           <InputSmall
             id="RangeStart"
             type="number"
@@ -67,9 +73,11 @@ const RangeFillModal = ({ handleRangeFill, onClose, show }: Props) => {
         </div>
       </div>
       <div className="flex justify-end gap-x-3 font-semibold">
-        <Button onClick={onClose} buttonType="secondary" className="px-5 py-2">Cancel</Button>
+        <Button onClick={onClose} buttonType="secondary" className="px-5 py-2">
+          {translate('common.cancel')}
+        </Button>
         <Button onClick={handleFill} buttonType="primary" className="px-5 py-2" disabled={toInteger(rangeStart) <= 0}>
-          Fill
+          {translate('linking.rangeFill.fill')}
         </Button>
       </div>
     </ModalPanel>

@@ -8,6 +8,7 @@ import { useToggle } from 'usehooks-ts';
 import ConfirmationPromptModal from '@/components/Dialogs/ConfirmationPromptModal';
 import Button from '@/components/Input/Button';
 import InsetPanel from '@/components/Panels/InsetPanel';
+import { translate } from '@/core/i18n';
 import {
   describeMinutes,
   describeNextRun,
@@ -75,12 +76,16 @@ const ScheduledActionItem = ({ action, onEditTriggers }: Props) => {
         </div>
 
         {busy && action.IsCancellable && (
-          <Button onClick={handleCancel} loading={isCancelPending} tooltip="Cancel the current run">
+          <Button
+            onClick={handleCancel}
+            loading={isCancelPending}
+            tooltip={translate('plugins.scheduledActions.cancelRun')}
+          >
             <Icon className="text-panel-text-danger" path={mdiStopCircleOutline} size={1} />
           </Button>
         )}
 
-        <Button onClick={() => onEditTriggers(action.ID)} tooltip="Edit triggers">
+        <Button onClick={() => onEditTriggers(action.ID)} tooltip={translate('plugins.scheduledActions.editTriggers')}>
           <Icon className="text-panel-text-primary" path={mdiPencilCircleOutline} size={1} />
         </Button>
 
@@ -88,7 +93,9 @@ const ScheduledActionItem = ({ action, onEditTriggers }: Props) => {
           onClick={handleRun}
           loading={isInvokePending}
           disabled={busy}
-          tooltip={busy ? 'A run is already in the queue' : 'Run now'}
+          tooltip={busy
+            ? translate('plugins.scheduledActions.runQueued')
+            : translate('plugins.scheduledActions.runNow')}
         >
           <Icon className="text-panel-icon-action" path={mdiPlayCircleOutline} size={1} />
         </Button>
@@ -96,7 +103,9 @@ const ScheduledActionItem = ({ action, onEditTriggers }: Props) => {
         <Button
           onClick={toggleOpen}
           aria-expanded={open}
-          tooltip={open ? 'Hide details' : 'Show details'}
+          tooltip={open
+            ? translate('plugins.scheduledActions.hideDetails')
+            : translate('plugins.scheduledActions.showDetails')}
         >
           <Icon
             className={cx('transition-transform', open && 'rotate-180')}
@@ -120,23 +129,27 @@ const ScheduledActionItem = ({ action, onEditTriggers }: Props) => {
           {action.Description && <div className="text-sm">{action.Description}</div>}
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
-            <div className="opacity-65">Last Run</div>
-            <div>{action.LastRunAt ? formatRunTime(action.LastRunAt) : 'Never'}</div>
+            <div className="opacity-65">{translate('plugins.scheduledActions.lastRun')}</div>
+            <div>{action.LastRunAt ? formatRunTime(action.LastRunAt) : translate('common.never')}</div>
 
-            <div className="opacity-65">Last Run by a Trigger</div>
-            <div>{action.LastScheduledRunAt ? formatRunTime(action.LastScheduledRunAt) : 'Never'}</div>
+            <div className="opacity-65">{translate('plugins.scheduledActions.lastTriggeredRun')}</div>
+            <div>
+              {action.LastScheduledRunAt ? formatRunTime(action.LastScheduledRunAt) : translate('common.never')}
+            </div>
 
-            <div className="opacity-65">Next Run</div>
+            <div className="opacity-65">{translate('plugins.scheduledActions.nextRun')}</div>
             <div>{nextRunText}</div>
 
-            <div className="opacity-65">Minimum Interval</div>
+            <div className="opacity-65">{translate('plugins.scheduledActions.minimumInterval')}</div>
             <div>{describeMinutes(minimumMinutes)}</div>
           </div>
 
           <div className="text-sm opacity-65">
-            {action.ScheduleCountsManualRuns
-              ? 'A manual run counts toward the schedule, so the triggers count from the last run of any kind.'
-              : 'The triggers count from the last run a trigger started; a manual run is not held back.'}
+            {translate(
+              action.ScheduleCountsManualRuns
+                ? 'plugins.scheduledActions.manualCounts'
+                : 'plugins.scheduledActions.manualNotCounted',
+            )}
           </div>
         </div>
       </AnimateHeight>

@@ -33,6 +33,7 @@ import PresetModal from '@/components/Utilities/Renamer/PresetModal';
 import RenamerScript from '@/components/Utilities/Renamer/RenamerScript';
 import MenuButton from '@/components/Utilities/Unrecognized/MenuButton';
 import UtilitiesTable from '@/components/Utilities/UtilitiesTable';
+import { translate } from '@/core/i18n';
 import { useManagedFoldersQuery } from '@/core/react-query/managed-folder/queries';
 import {
   useDeleteRelocationPresetMutation,
@@ -65,7 +66,7 @@ import type {
 
 const getFileColumn = (managedFolders: ManagedFolderType[]) => ({
   id: 'filename',
-  name: 'Original Filename',
+  name: translate('renamer.column.originalFilename'),
   className: 'line-clamp-2 grow basis-0 overflow-hidden',
   item: (file) => {
     const path = file.Locations[0]?.RelativePath ?? '';
@@ -94,7 +95,7 @@ const getResultColumn = (
   managedFolders: ManagedFolderType[],
 ) => ({
   id: 'result',
-  name: 'Result',
+  name: translate('renamer.column.result'),
   className: 'line-clamp-2 grow basis-0 overflow-hidden',
   item: (file) => {
     const result = renameResults[file.ID];
@@ -149,19 +150,19 @@ const getStatusIcon = (result?: RelocationResultType, noChange = false) => {
   if (result?.ErrorMessage) {
     icon = mdiCloseCircleOutline;
     className = 'text-panel-text-danger';
-    tooltip = 'Rename/preview failed!';
+    tooltip = translate('renamer.status.renameFailed');
   } else if (noChange) {
     icon = mdiCheckCircleOutline;
     className = 'text-panel-text-important';
-    tooltip = 'No change!';
+    tooltip = translate('renamer.status.noChange');
   } else if (result?.IsSuccess && result?.IsPreview) {
     icon = mdiAlertCircleOutline;
     className = 'text-panel-text-warning';
-    tooltip = 'Rename pending!';
+    tooltip = translate('renamer.status.pending');
   } else if (result?.IsSuccess) {
     icon = mdiCheckCircleOutline;
     className = 'text-panel-text-important';
-    tooltip = 'Rename successful!';
+    tooltip = translate('renamer.status.successful');
   }
 
   return (
@@ -180,7 +181,7 @@ const getStatusColumn = (
   renameResults: Record<number, RelocationResultType>,
 ) => ({
   id: 'status',
-  name: 'Status',
+  name: translate('common.status'),
   className: 'w-16',
   item: (file) => {
     const result = renameResults[file.ID];
@@ -218,31 +219,31 @@ const Menu = (props: MenuProps) => {
       <MenuButton
         onClick={() => dispatch(clearResults())}
         icon={mdiRefresh}
-        name="Refresh"
+        name={translate('common.refresh')}
       />
       <MenuButton
         onClick={() => dispatch(removeFiles(selectedRows.map(row => row.ID)))}
         icon={mdiMinusCircleOutline}
-        name="Remove"
+        name={translate('common.remove')}
         disabled={!disable && selectedRows.length === 0}
       />
       <MenuButton
         onClick={() => dispatch(clearFiles())}
         icon={mdiMinusCircleMultipleOutline}
-        name="Remove All"
+        name={translate('renamer.menu.removeAll')}
       />
       <Checkbox
         id="move-files"
         isChecked={moveFiles}
         onChange={toggleMoveFiles}
-        label="Move Files"
+        label={translate('renamer.menu.moveFiles')}
         labelRight
       />
       <Checkbox
         id="rename-files"
         isChecked={renameFiles}
         onChange={toggleRenameFiles}
-        label="Rename Files"
+        label={translate('renamer.menu.renameFiles')}
         labelRight
       />
     </div>
@@ -256,11 +257,11 @@ const PresetOption = ({ preset }: { preset: RelocationPresetType }) => {
 
   let presetName: string;
   if (renamersQuery.isPending) {
-    presetName = 'Loading...';
+    presetName = translate('common.loading');
   } else if (currentRenamer) {
     presetName = `${preset.Name} (${currentRenamer.Name} - ${currentRenamer.Version})`;
   } else {
-    presetName = `${preset.Name} (<Unknown>)`;
+    presetName = `${preset.Name} (${translate('common.unknownName')})`;
   }
 
   return (
@@ -473,18 +474,18 @@ const Renamer = () => {
   };
 
   const [renameDisabled, renameDisabledReason] = useMemo(() => {
-    if (isRelocatePending) return [true, 'Renaming in progress...'];
-    if (configEdited) return [true, 'Config has been edited, please save before renaming files'];
-    if (addedFiles.length === 0) return [true, 'No files added'];
-    if (!moveFiles && !renameFiles) return [true, 'Neither rename nor move is selected. No action to be performed'];
+    if (isRelocatePending) return [true, translate('renamer.disable.renaming')];
+    if (configEdited) return [true, translate('renamer.disable.configEdited')];
+    if (addedFiles.length === 0) return [true, translate('renamer.disable.noFiles')];
+    if (!moveFiles && !renameFiles) return [true, translate('renamer.disable.noAction')];
     return [false, ''];
   }, [addedFiles.length, configEdited, moveFiles, isRelocatePending, renameFiles]);
 
   return (
     <>
-      <title>File Renamer | Shoko</title>
+      <title>{translate('renamer.documentTitle')}</title>
       <div className="flex grow flex-col gap-y-3">
-        <ShokoPanel title="File Rename">
+        <ShokoPanel title={translate('renamer.panel.title')}>
           <div className="flex items-center gap-x-3">
             <Menu
               selectedRows={selectedRows}
@@ -511,7 +512,7 @@ const Renamer = () => {
                 onClick={toggleAddFilesModal}
                 disabled={isRelocatePending}
               >
-                Add Files
+                {translate('renamer.addFiles.title')}
               </Button>
               <Button
                 buttonType="primary"
@@ -523,7 +524,7 @@ const Renamer = () => {
                 tooltip={renameDisabledReason}
               >
                 <Icon path={mdiFileDocumentEditOutline} size={1} />
-                Rename Files
+                {translate('renamer.renameFiles')}
               </Button>
             </div>
             <AddFilesModal show={showAddFilesModal} onClose={toggleAddFilesModal} />
@@ -536,12 +537,12 @@ const Renamer = () => {
               <>
                 <div className="flex w-1/3 flex-col gap-y-6">
                   <ShokoPanel
-                    title="Preset Selection"
+                    title={translate('renamer.panel.presetSelection')}
                     contentClassName="gap-y-5"
                     className="h-128"
                   >
                     <Select
-                      label="Preset"
+                      label={translate('renamer.preset.label')}
                       id="relocation-preset"
                       value={selectedPreset?.ID ?? 'na'}
                       onChange={event => changeSelectedPreset(event.target.value)}
@@ -551,7 +552,9 @@ const Renamer = () => {
                             onClick={handleSetAsDefault}
                             loading={isUpdatePresetPending}
                             disabled={selectedPreset?.IsDefault || isUpdatePresetPending}
-                            tooltip={selectedPreset?.IsDefault ? 'Already set as default!' : 'Set as default'}
+                            tooltip={selectedPreset?.IsDefault
+                              ? translate('renamer.preset.alreadyDefault')
+                              : translate('renamer.preset.setAsDefault')}
                           >
                             <Icon className="text-panel-text-primary" path={mdiStarCircleOutline} size={1} />
                           </Button>
@@ -560,16 +563,18 @@ const Renamer = () => {
                             onClick={handleDeletePreset}
                             loading={isDeletePresetPending}
                             disabled={selectedPreset?.IsDefault || isDeletePresetPending}
-                            tooltip={selectedPreset?.IsDefault ? 'Cannot delete default preset!' : 'Delete Preset'}
+                            tooltip={selectedPreset?.IsDefault
+                              ? translate('renamer.preset.cannotDeleteDefault')
+                              : translate('renamer.preset.delete')}
                           >
                             <Icon className="text-panel-text-danger" path={mdiTrashCanOutline} size={1} />
                           </Button>
 
-                          <Button onClick={() => openPresetModal(true)} tooltip="Rename Preset">
+                          <Button onClick={() => openPresetModal(true)} tooltip={translate('renamer.preset.rename')}>
                             <Icon className="text-panel-text-primary" path={mdiPencilOutline} size={1} />
                           </Button>
 
-                          <Button onClick={() => openPresetModal(false)} tooltip="New Preset">
+                          <Button onClick={() => openPresetModal(false)} tooltip={translate('renamer.preset.new')}>
                             <Icon className="text-panel-text-primary" path={mdiPlusCircleOutline} size={1} />
                           </Button>
                         </div>
@@ -579,7 +584,7 @@ const Renamer = () => {
 
                       {relocationPresetsQuery.data.length === 0 && (
                         <option key="na" value="na">
-                          No renamer found!
+                          {translate('renamer.noRenamer')}
                         </option>
                       )}
                     </Select>
@@ -602,9 +607,9 @@ const Renamer = () => {
                           buttonSize="normal"
                           loading={isSaveConfigPending}
                           disabled={isSaveConfigPending || !renamerHasConfig || !configEdited}
-                          tooltip={!renamerHasConfig ? 'Renamer does not have any settings to save.' : ''}
+                          tooltip={!renamerHasConfig ? translate('renamer.noSettingsToSave') : ''}
                         >
-                          Save
+                          {translate('common.save')}
                         </Button>
                       </>
                     )}
@@ -619,7 +624,7 @@ const Renamer = () => {
                   </ShokoPanel>
                 </div>
 
-                <ShokoPanel title="Script" className="w-2/3" disableOverflow>
+                <ShokoPanel title={translate('renamer.panel.script')} className="w-2/3" disableOverflow>
                   {configInitialized && renamer?.Configuration?.ID && (
                     <RenamerScript
                       newConfig={newConfig}
@@ -633,9 +638,11 @@ const Renamer = () => {
           </div>
         </AnimateHeight>
 
-        <ShokoPanel title="Renamer Preview" className="min-h-120 grow">
+        <ShokoPanel title={translate('renamer.panel.preview')} className="min-h-120 grow">
           {addedFiles.length === 0 && (
-            <div className="flex grow items-center justify-center font-semibold">No files selected!</div>
+            <div className="flex grow items-center justify-center font-semibold">
+              {translate('renamer.noFilesSelected')}
+            </div>
           )}
 
           {addedFiles.length > 0 && (

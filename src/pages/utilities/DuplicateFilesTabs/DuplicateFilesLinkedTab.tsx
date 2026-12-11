@@ -15,6 +15,7 @@ import Title from '@/components/Utilities/DuplicateFiles/Title';
 import ItemCount from '@/components/Utilities/ItemCount';
 import MenuButton from '@/components/Utilities/Unrecognized/MenuButton';
 import UtilitySeriesList from '@/components/Utilities/UtilitySeriesList';
+import { translate } from '@/core/i18n';
 import { resetQueries } from '@/core/react-query/queryClient';
 
 const DuplicateFilesLinkedTab = () => {
@@ -46,15 +47,18 @@ const DuplicateFilesLinkedTab = () => {
 
   return (
     <>
-      <title>Duplicate Files | Shoko</title>
+      <title>{`${translate('shell.utilities.duplicateFiles')} | Shoko`}</title>
       <div className="flex grow flex-col gap-y-6 overflow-y-auto">
-        <ShokoPanel title={<Title />} options={<ItemCount count={seriesCount} suffix="Series" />}>
+        <ShokoPanel
+          title={<Title />}
+          options={<ItemCount count={seriesCount} suffix={translate('utilities.common.seriesSuffix')} />}
+        >
           <div className="flex items-center gap-x-3">
             <div className="relative box-border flex grow items-center gap-x-4 rounded-md border border-panel-border bg-panel-background-alt px-4 py-2">
               <MenuButton
                 onClick={handleRefresh}
                 icon={mdiRefresh}
-                name="Refresh"
+                name={translate('common.refresh')}
                 loading={isSeriesQueryFetching}
                 keybinding="R"
               />
@@ -62,7 +66,7 @@ const DuplicateFilesLinkedTab = () => {
                 id="onlyFinishedSeries"
                 isChecked={onlyFinishedSeries}
                 onChange={handleFilterChange}
-                label="Only Finished Series"
+                label={translate('utilities.common.onlyFinishedSeries')}
                 labelRight
               />
             </div>
@@ -73,7 +77,7 @@ const DuplicateFilesLinkedTab = () => {
               onClick={toggleShowQuickSelectModal}
             >
               <Icon path={mdiSelectMultiple} size={0.8333} />
-              Quick Select
+              {translate('utilities.duplicateFiles.quickSelect')}
             </Button>
           </div>
         </ShokoPanel>

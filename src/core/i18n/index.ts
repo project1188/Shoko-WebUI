@@ -121,17 +121,17 @@ export const changeLanguage = (language: Language) => {
 };
 
 export const translate = (key: TranslationKey, params?: TranslationParams): string => {
-  const translation = i18n.t(String(key), params ?? {});
+  const translation = i18n.t(key, params ?? {});
 
   if (import.meta.env.DEV && translation === key) {
-    console.warn(`[i18n] Missing "${String(key)}" translation for "${getLanguage()}".`);
+    console.warn(`[i18n] Missing "${key}" translation for "${getLanguage()}".`);
   }
 
   return translation;
 };
 
 export const translateFor = (language: Language, key: TranslationKey, params?: TranslationParams): string =>
-  i18n.getFixedT(language)(String(key), params ?? {});
+  i18n.getFixedT(language)(key, params ?? {});
 
 export * from './types';
 export type { TranslationKey } from './locales/en';

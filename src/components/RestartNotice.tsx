@@ -5,6 +5,7 @@ import { isAxiosError } from 'axios';
 
 import Button from '@/components/Input/Button';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useServerRestartMutation } from '@/core/react-query/init/mutations';
 import { useServerStatusQuery } from '@/core/react-query/init/queries';
 import { useCurrentUserQuery } from '@/core/react-query/user/queries';
@@ -18,11 +19,11 @@ import type { RestartReasonType } from '@/core/types/api/init';
 const getReasonLabel = (reason: RestartReasonType) => {
   switch (reason.Source) {
     case 'Configuration':
-      return 'Settings';
+      return translate('generic.restartNotice.settingsReason');
     case 'PluginState':
-      return 'Plugins';
+      return translate('generic.restartNotice.pluginsReason');
     default:
-      return reason.PluginName ?? 'A plugin';
+      return reason.PluginName ?? translate('generic.restartNotice.pluginFallback');
   }
 };
 
@@ -56,7 +57,7 @@ const RestartNotice = () => {
           return;
         }
         dispatch(clearAction());
-        toast.error('Failed to restart Shoko');
+        toast.error(translate('generic.restartNotice.failed'));
       },
       onSuccess: () => navigate('/webui/status'),
     });
@@ -64,17 +65,19 @@ const RestartNotice = () => {
 
   // Unknown (still loading) blocks the button like a known "no".
   let restartBlockedReason = '';
-  if (isAdmin === undefined || canRestart === undefined) restartBlockedReason = 'Checking if Shoko can be restarted…';
-  else if (!isAdmin) restartBlockedReason = 'Only administrators can restart Shoko.';
-  else if (!canRestart) {
-    restartBlockedReason = 'This Shoko instance cannot be restarted from the WebUI. Restart it manually.';
+  if (isAdmin === undefined || canRestart === undefined) {
+    restartBlockedReason = translate('generic.restartNotice.checking');
+  } else if (!isAdmin) {
+    restartBlockedReason = translate('generic.restartNotice.adminOnly');
+  } else if (!canRestart) {
+    restartBlockedReason = translate('generic.restartNotice.cannotRestart');
   }
 
   return (
     <>
       <div className="flex cursor-pointer items-center gap-x-2 font-semibold" onClick={() => setShowModal(true)}>
         <Icon path={mdiAlertCircleOutline} size={1} className="text-panel-text-danger" />
-        <div>Restart required</div>
+        <div>{translate('generic.restartNotice.required')}</div>
       </div>
       <ModalPanel
         onRequestClose={closeModal}
@@ -83,12 +86,14 @@ const RestartNotice = () => {
         header={
           <div className="flex items-center gap-x-2">
             <Icon path={mdiAlertCircleOutline} size={1} className="text-panel-text-danger" />
-            Restart Required!
+            {translate('generic.restartNotice.requiredTitle')}
           </div>
         }
         footer={
           <div className="flex justify-end gap-x-2">
-            <Button buttonType="secondary" buttonSize="normal" onClick={closeModal}>Close</Button>
+            <Button buttonType="secondary" buttonSize="normal" onClick={closeModal}>
+              {translate('common.close')}
+            </Button>
             <Button
               buttonType="danger"
               buttonSize="normal"
@@ -97,12 +102,12 @@ const RestartNotice = () => {
               disabled={restartBlockedReason !== ''}
               tooltip={restartBlockedReason}
             >
-              Restart
+              {translate('common.restart')}
             </Button>
           </div>
         }
       >
-        <div>Restart the server for these changes to take effect.</div>
+        <div>{translate('generic.restartNotice.body')}</div>
         <ul className="flex list-disc flex-col gap-y-1 pl-4">
           {reasons.map(reason => (
             <li key={getReasonKey(reason)}>

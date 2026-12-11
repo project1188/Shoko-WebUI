@@ -10,6 +10,7 @@ import { Badge } from '@/components/Badge';
 import MetadataSourceIcon from '@/components/Collection/MetadataSourceIcon';
 import Button from '@/components/Input/Button';
 import Input from '@/components/Input/Input';
+import { translate } from '@/core/i18n';
 import { useMetadataRefreshMutation } from '@/core/react-query/metadata/mutations';
 import { useMetadataSearchQuery, useSeriesMetadataAutoSearchQuery } from '@/core/react-query/metadata/queries';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
@@ -154,7 +155,7 @@ const LinkSelectPanel = ({ seriesType, source, sourceInfo }: Props) => {
       },
       {
         onSuccess: () => setSearchParams({ source, type: linkType, id: selectedId }),
-        onError: () => toast.error('Failed to refresh data!'),
+        onError: () => toast.error(translate('metadata.linking.refreshFailed')),
       },
     );
   }, [linkType, refreshData, selectedId, setSearchParams, source]);
@@ -167,7 +168,7 @@ const LinkSelectPanel = ({ seriesType, source, sourceInfo }: Props) => {
           <span>{sourceInfo?.Name ?? source}</span>
           |
           <div>
-            Not linked
+            {translate('metadata.linking.notLinked')}
           </div>
         </div>
         <div className="flex gap-x-2">
@@ -180,7 +181,7 @@ const LinkSelectPanel = ({ seriesType, source, sourceInfo }: Props) => {
             onClick={() => setPreferredLinkType('Show')}
           >
             <Icon path={mdiTelevision} size={1} />
-            Series
+            {translate('common.series')}
           </Button>
           |
           <Button
@@ -192,7 +193,7 @@ const LinkSelectPanel = ({ seriesType, source, sourceInfo }: Props) => {
             onClick={() => setPreferredLinkType('Movie')}
           >
             <Icon path={mdiFilmstrip} size={1} />
-            Movie
+            {translate('metadata.linking.movie')}
           </Button>
         </div>
       </div>
@@ -241,7 +242,7 @@ const LinkSelectPanel = ({ seriesType, source, sourceInfo }: Props) => {
 
             {noResults && (
               <div className="flex grow items-center justify-center">
-                No results found!
+                {translate('common.noResults')}
               </div>
             )}
           </div>

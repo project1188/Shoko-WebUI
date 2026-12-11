@@ -1,4 +1,5 @@
 import TabTitle from '@/components/Utilities/TabTitle';
+import { translate } from '@/core/i18n';
 
 const tabs = [
   { id: 'files', name: 'Unrecognized' },
@@ -6,6 +7,6 @@ const tabs = [
   { id: 'ignored-files', name: 'Ignored' },
 ];
 
-const Title = () => <TabTitle basePath="../unrecognized" tabs={tabs} title="Unrecognized Files" />;
+const Title = () => <TabTitle basePath="../unrecognized" tabs={tabs} title={translate('unrecognized.title')} />;
 
 export default Title;

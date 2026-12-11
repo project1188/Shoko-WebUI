@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 import { forEach, map, omit } from 'lodash';
 import prettyBytes from 'pretty-bytes';
 
+import { translate } from '@/core/i18n';
+
 import type { WebuiSeriesFileSummaryGroupRangeByType, WebuiSeriesFileSummaryGroupType } from '@/core/types/api/webui';
 
 type HeaderFragmentProps = {
@@ -23,8 +25,14 @@ type HeaderProps = {
 };
 const Header = ({ ranges }: HeaderProps) => (
   <div className="flex gap-x-2">
-    <HeaderFragment title={ranges?.Episode?.Range.length > 2 ? 'Episodes' : 'Episode'} range={ranges?.Episode?.Range} />
-    <HeaderFragment title={ranges?.Special?.Range.length > 2 ? 'Specials' : 'Special'} range={ranges?.Special?.Range} />
+    <HeaderFragment
+      title={translate(ranges?.Episode?.Range.length > 2 ? 'series.files.episodesRange' : 'series.files.episodeRange')}
+      range={ranges?.Episode?.Range}
+    />
+    <HeaderFragment
+      title={translate(ranges?.Special?.Range.length > 2 ? 'series.files.specialsRange' : 'series.files.specialRange')}
+      range={ranges?.Special?.Range}
+    />
     {map(omit(ranges, ['Episode', 'Special']), (item, key) => <HeaderFragment title={key} range={item?.Range} />)}
   </div>
 );
@@ -128,14 +136,14 @@ const Group = ({ group }: { group: WebuiSeriesFileSummaryGroupType }) => {
       </div>
       <div className="flex gap-x-18">
         <div className="flex flex-col gap-y-2">
-          <Row label="Group" value={groupDetails} />
-          <Row label="Video" value={videoDetails} />
-          <Row label="Location" value={locationDetails} />
+          <Row label={translate('common.group')} value={groupDetails} />
+          <Row label={translate('common.video')} value={videoDetails} />
+          <Row label={translate('common.location')} value={locationDetails} />
         </div>
         <div className="flex flex-col gap-y-2">
-          <Row label="Total" value={sizes} />
-          <Row label="Audio" value={audioDetails} />
-          <Row label="Subtitles" value={subtitleDetails} />
+          <Row label={translate('common.total')} value={sizes} />
+          <Row label={translate('common.audio')} value={audioDetails} />
+          <Row label={translate('common.subtitles')} value={subtitleDetails} />
         </div>
       </div>
     </div>

@@ -12,6 +12,7 @@ import { useToggle } from 'usehooks-ts';
 import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { resetQueries } from '@/core/react-query/queryClient';
 import { useReleaseDeleteMutation } from '@/core/react-query/release-management/mutations';
 import {
@@ -61,7 +62,7 @@ const SeriesPreviewRow = (
             onRemoveSeries();
           }}
           data-tooltip-id="tooltip"
-          data-tooltip-content="Remove from Deletion"
+          data-tooltip-content={translate('utilities.preview.removeFromDeletion')}
         >
           <Icon path={mdiMinusCircleOutline} size={1} className="cursor-pointer text-panel-icon-danger" />
         </div>
@@ -113,7 +114,7 @@ const SeriesPreviewRow = (
                       data-tooltip-id="tooltip"
                       data-tooltip-content={dirPath ?? ''}
                     >
-                      {dirPath ?? 'Path unavailable'}
+                      {dirPath ?? translate('utilities.common.pathUnavailable')}
                     </div>
                     <div className="truncate font-semibold" data-tooltip-id="tooltip" data-tooltip-content={fileName}>
                       {fileName}
@@ -243,7 +244,7 @@ const ReleaseManagementPreviewModal = ({
         setRemovedSeriesIDs(new Set());
         setUncheckedPlaceIDs(new Set());
       }}
-      header="Preview Deletion"
+      header={translate('utilities.preview.header')}
       footer={
         <div className="flex items-center justify-between">
           <div className="text-sm opacity-65">
@@ -256,11 +257,11 @@ const ReleaseManagementPreviewModal = ({
                   {' to free'}
                 </>
               )
-              : 'No files selected'}
+              : translate('utilities.preview.noFilesSelected')}
           </div>
           <div className="flex gap-3">
             <Button buttonType="secondary" className="px-6 py-2" onClick={onClose}>
-              Cancel
+              {translate('common.cancel')}
             </Button>
             <Button
               buttonType="danger"
@@ -270,7 +271,7 @@ const ReleaseManagementPreviewModal = ({
               disabled={totalFiles === 0}
             >
               <Icon path={mdiTrashCanOutline} size={0.8333} />
-              Delete
+              {translate('common.delete')}
             </Button>
           </div>
         </div>
@@ -286,7 +287,7 @@ const ReleaseManagementPreviewModal = ({
 
         {querySuccess && visiblePreviews.length === 0 && (
           <div className="flex h-full items-center justify-center text-lg font-semibold">
-            No files to delete.
+            {translate('utilities.preview.noFilesToDelete')}
           </div>
         )}
 

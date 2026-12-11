@@ -4,6 +4,7 @@ import { useHotkeys } from 'react-hotkeys-hook';
 import Button from '@/components/Input/Button';
 import Input from '@/components/Input/Input';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useOverrideEpisodeTitleMutation } from '@/core/react-query/episode/mutations';
 import toast from '@/core/toast';
 import useToggleModalKeybinds from '@/hooks/useToggleModalKeybinds';
@@ -28,10 +29,10 @@ const EditEpisodeTitleModal = ({ episode, nextUp, onRequestClose, seriesId, show
     if (isPending) return;
     overrideTitle(title, {
       onSuccess: () => {
-        toast.success('Episode title updated successfully!');
+        toast.success(translate('series.episodeTitle.updated'));
         onRequestClose();
       },
-      onError: () => toast.error('Episode title could not be updated!'),
+      onError: () => toast.error(translate('series.episodeTitle.updateFailed')),
     });
   };
 
@@ -39,10 +40,10 @@ const EditEpisodeTitleModal = ({ episode, nextUp, onRequestClose, seriesId, show
     if (isPending) return;
     overrideTitle('', {
       onSuccess: () => {
-        toast.success('Episode title reset to default!');
+        toast.success(translate('series.episodeTitle.reset'));
         onRequestClose();
       },
-      onError: () => toast.error('Episode title could not be reset!'),
+      onError: () => toast.error(translate('series.episodeTitle.resetFailed')),
     });
   };
 
@@ -57,7 +58,7 @@ const EditEpisodeTitleModal = ({ episode, nextUp, onRequestClose, seriesId, show
       onRequestClose={isPending ? undefined : onRequestClose}
       onAfterOpen={() => setTitle(episode.Name)}
       size="sm"
-      header="Edit Episode Title"
+      header={translate('series.episodeTitle.title')}
       footer={
         <div className="flex justify-between gap-x-3">
           <Button
@@ -66,11 +67,11 @@ const EditEpisodeTitleModal = ({ episode, nextUp, onRequestClose, seriesId, show
             onClick={handleReset}
             disabled={isPending || !episode.HasCustomName}
           >
-            Reset to Default
+            {translate('common.resetToDefault')}
           </Button>
           <div className="flex gap-x-3">
             <Button buttonType="secondary" buttonSize="normal" onClick={onRequestClose} disabled={isPending}>
-              Cancel
+              {translate('common.cancel')}
             </Button>
             <Button
               buttonType="primary"
@@ -79,7 +80,7 @@ const EditEpisodeTitleModal = ({ episode, nextUp, onRequestClose, seriesId, show
               disabled={isPending || !title}
               loading={isPending}
             >
-              Save
+              {translate('common.save')}
             </Button>
           </div>
         </div>
@@ -89,7 +90,7 @@ const EditEpisodeTitleModal = ({ episode, nextUp, onRequestClose, seriesId, show
         <Input
           id="episode-title"
           type="text"
-          label="Title"
+          label={translate('common.title')}
           value={title}
           onChange={event => setTitle(event.target.value)}
           autoFocus

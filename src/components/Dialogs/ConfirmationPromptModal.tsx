@@ -4,6 +4,7 @@ import { useHotkeys } from 'react-hotkeys-hook';
 
 import Button from '@/components/Input/Button';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import useToggleModalKeybinds from '@/hooks/useToggleModalKeybinds';
 
 import type { ButtonType } from '@/components/Input/Button.utils';
@@ -20,10 +21,10 @@ type Props = {
 };
 
 const ConfirmationPromptModal = ({
-  cancelText = 'Cancel',
+  cancelText = translate('common.cancel'),
   children,
   confirmButtonType = 'primary',
-  confirmText = 'Confirm',
+  confirmText = translate('common.confirm'),
   onClose,
   onConfirm,
   show,

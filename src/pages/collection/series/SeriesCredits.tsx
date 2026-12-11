@@ -5,6 +5,7 @@ import { useOutletContext } from 'react-router';
 import CreditsSearchAndFilterPanel from '@/components/Collection/Credits/CreditsSearchAndFilterPanel';
 import StaffPanelVirtualizer from '@/components/Collection/Credits/CreditsStaffVirtualizer';
 import MultiStateButton from '@/components/Input/MultiStateButton';
+import { translate } from '@/core/i18n';
 import { useRefreshSeriesAniDBInfoMutation } from '@/core/react-query/series/mutations';
 import { useSeriesCastQuery } from '@/core/react-query/series/queries';
 
@@ -89,7 +90,9 @@ const SeriesCredits = () => {
       <div className="flex w-full gap-x-6">
         <div className="flex flex-col gap-y-6">
           <CreditsSearchAndFilterPanel
-            inputPlaceholder={mode === 'Character' ? 'Character or Actor\'s Name...' : 'Staff Name...'}
+            inputPlaceholder={translate(
+              mode === 'Character' ? 'series.credits.searchCharacter' : 'series.credits.searchStaff',
+            )}
             search={search}
             roleFilter={roleFilter}
             uniqueRoles={uniqueRoles[mode]}
@@ -103,21 +106,20 @@ const SeriesCredits = () => {
         <div className="flex w-full grow flex-col gap-x-6 gap-y-4">
           <div className="flex h-24.5 items-center justify-between rounded-lg border border-panel-border bg-panel-background-transparent px-6 py-4">
             <div className="text-xl font-semibold">
-              Credits |&nbsp;
+              {translate('series.tabs.credits')} |&nbsp;
               {(search !== '' || roleFilter.size > 0) && (
                 <>
                   <span className="text-panel-text-important">
                     {filteredCast.length}
                   </span>
-                  &nbsp;of&nbsp;
+                  &nbsp;{translate('series.ofTotal')}&nbsp;
                 </>
               )}
               <span className="text-panel-text-important">
                 {castByType[mode].length ?? 0}
               </span>
               &nbsp;
-              {mode === 'Character' ? 'Characters' : mode}
-              &nbsp;Listed
+              {translate(mode === 'Character' ? 'series.credits.charactersListed' : 'series.credits.staffListed')}
             </div>
             <MultiStateButton activeState={mode} states={modeStates} onStateChange={handleModeChange} />
           </div>

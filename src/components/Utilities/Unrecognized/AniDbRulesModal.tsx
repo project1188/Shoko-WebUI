@@ -7,6 +7,7 @@ import Checkbox from '@/components/Input/Checkbox';
 import Input from '@/components/Input/Input';
 import ModalPanel from '@/components/Panels/ModalPanel';
 import { ANIDB_RULES_SNOOZE_KEY } from '@/components/Utilities/Unrecognized/AniDbRulesModal.constants';
+import { translate } from '@/core/i18n';
 import { dayjs } from '@/core/util';
 import useToggleModalKeybinds from '@/hooks/useToggleModalKeybinds';
 
@@ -83,7 +84,7 @@ const AniDbRulesModal = ({
         setDontShowAgain(false);
         setSecondsRemaining(ANIDB_RULES_DELAY_SECONDS);
       }}
-      header="AniDB Rules Confirmation"
+      header={translate('unrecognized.anidbRules.title')}
       size="sm"
       overlayClassName="!z-[90]"
     >
@@ -91,11 +92,10 @@ const AniDbRulesModal = ({
         {stepDescription}
         <div className="rounded-lg border border-panel-border bg-panel-background-alt p-4">
           <div className="font-semibold text-panel-text-important">
-            Do not add private files such as remuxes or your own re-encodes.
+            {translate('unrecognized.anidbRules.noPrivate')}
           </div>
           <div className="mt-2 text-sm opacity-80">
-            Submitting files that break AniDB&apos;s rules can get your account banned and creates unnecessary work for
-            AniDB moderators.
+            {translate('unrecognized.anidbRules.banWarning')}
           </div>
           <a
             href="https://wiki.anidb.net/Content:Files"
@@ -103,7 +103,7 @@ const AniDbRulesModal = ({
             rel="noopener noreferrer"
             className="mt-3 inline-flex text-sm font-semibold text-panel-text-primary transition-colors hover:opacity-80"
           >
-            Review AniDB file rules
+            {translate('unrecognized.anidbRules.reviewLink')}
           </a>
         </div>
         <div className="flex flex-col gap-y-2">
@@ -112,7 +112,7 @@ const AniDbRulesModal = ({
             id="anidb-rules-answer"
             value={answer}
             type="text"
-            placeholder="Enter your answer"
+            placeholder={translate('unrecognized.anidbRules.answerPlaceholder')}
             onChange={event => setAnswer(event.target.value)}
             className="w-full"
           />
@@ -128,7 +128,7 @@ const AniDbRulesModal = ({
           id="anidb-rules-snooze"
           isChecked={dontShowAgain}
           onChange={event => setDontShowAgain(event.target.checked)}
-          label="Don&apos;t show this warning again for 30 days"
+          label={translate('unrecognized.anidbRules.snooze')}
           labelRight
         />
         <div className="flex justify-end gap-x-2.5">
@@ -137,7 +137,7 @@ const AniDbRulesModal = ({
             className="flex items-center justify-center px-4 py-2"
             onClick={onClose}
           >
-            Cancel
+            {translate('common.cancel')}
           </Button>
           <Button
             buttonType="primary"
@@ -145,7 +145,7 @@ const AniDbRulesModal = ({
             disabled={!canProceed}
             onClick={handleProceed}
           >
-            Open AniDB Add Page
+            {translate('unrecognized.anidbRules.openAddPage')}
           </Button>
         </div>
       </div>

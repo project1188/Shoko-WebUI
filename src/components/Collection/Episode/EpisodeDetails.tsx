@@ -10,6 +10,7 @@ import { Icon } from '@mdi/react';
 import { toNumber } from 'lodash';
 
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { convertTimeSpanToMs, copyToClipboard, dayjs, formatDate, getAnidbEpisodeLink } from '@/core/util';
 
 import type { EpisodeType } from '@/core/types/api/episode';
@@ -21,14 +22,14 @@ const getDuration = (duration: string) => {
 };
 
 const handleCopyToClipboard = (id: string) => {
-  copyToClipboard(id, 'Shoko Episode ID').catch(console.error);
+  copyToClipboard(id, translate('series.episodeDetails.shokoId')).catch(console.error);
 };
 
 const EpisodeDetails = ({ episode, onEditTitle }: { episode: EpisodeType, onEditTitle?: () => void }) => (
   <div className="flex max-h-52 grow flex-col gap-y-4 overflow-hidden">
     <div className="flex justify-between font-semibold">
       <div className="opacity-65">
-        {episode.AniDB?.Type ?? 'Episode'}
+        {episode.AniDB?.Type ?? translate('common.episode')}
         &nbsp;
         {episode.AniDB?.EpisodeNumber}
       </div>
@@ -36,7 +37,7 @@ const EpisodeDetails = ({ episode, onEditTitle }: { episode: EpisodeType, onEdit
         <div>
           <span className="text-panel-text-important">{episode.Size}</span>
           &nbsp;
-          {episode.Size === 1 ? 'File' : 'Files'}
+          {translate('common.files')}
         </div>
       )}
     </div>
@@ -44,7 +45,7 @@ const EpisodeDetails = ({ episode, onEditTitle }: { episode: EpisodeType, onEdit
     <div className="-mt-4 flex items-center gap-x-2 text-xl font-semibold">
       {episode.Name}
       {onEditTitle && (
-        <Button onClick={onEditTitle} tooltip="Edit Title">
+        <Button onClick={onEditTitle} tooltip={translate('series.episodeDetails.editTitle')}>
           <Icon className="text-panel-icon-action" path={mdiPencilCircleOutline} size={0.8} />
         </Button>
       )}
@@ -53,7 +54,7 @@ const EpisodeDetails = ({ episode, onEditTitle }: { episode: EpisodeType, onEdit
     <div className="flex flex-wrap items-center gap-x-3 text-sm font-semibold">
       <div className="flex items-center gap-x-2">
         <Icon className="text-panel-icon" path={mdiCalendarMonthOutline} size={1} />
-        {formatDate(episode.AniDB?.AirDate, 'MMMM Do, YYYY') || 'Unknown'}
+        {formatDate(episode.AniDB?.AirDate, 'MMMM Do, YYYY') || translate('common.unknown')}
       </div>
       <div className="flex items-center gap-x-2">
         <Icon className="text-panel-icon" path={mdiClockOutline} size={1} />
@@ -64,7 +65,7 @@ const EpisodeDetails = ({ episode, onEditTitle }: { episode: EpisodeType, onEdit
         {toNumber(episode.AniDB?.Rating.Value).toFixed(2)}
         &nbsp;(
         {episode.AniDB?.Rating.Votes}
-        &nbsp;Votes)
+        &nbsp;{translate('series.episodeDetails.votes')})
       </div>
       <div
         className="flex cursor-pointer items-center gap-x-2"
@@ -75,7 +76,7 @@ const EpisodeDetails = ({ episode, onEditTitle }: { episode: EpisodeType, onEdit
           path={mdiClipboardOutline}
           size={1}
         />
-        Copy ShokoID
+        {translate('series.copyShokoId')}
       </div>
       {episode.AniDB?.ID && (
         <a href={getAnidbEpisodeLink(episode.AniDB.ID)} target="_blank" rel="noopener noreferrer">
@@ -89,7 +90,7 @@ const EpisodeDetails = ({ episode, onEditTitle }: { episode: EpisodeType, onEdit
     </div>
 
     <div className="line-clamp-3">
-      {episode.Description || 'Episode description not available.'}
+      {episode.Description || translate('series.episodeDetails.noDescription')}
     </div>
   </div>
 );

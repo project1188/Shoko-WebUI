@@ -6,6 +6,7 @@ import { find } from 'lodash';
 
 import AniDBEpisode from '@/components/Collection/MetadataLinking/AniDBEpisode';
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { useMetadataLookupQuery, useSeriesMetadataMoviesQuery } from '@/core/react-query/metadata/queries';
 
 import type { EpisodeType } from '@/core/types/api/episode';
@@ -101,20 +102,20 @@ const MovieRow = (props: Props) => {
           <div
             className="flex grow items-center justify-between"
             data-tooltip-id="tooltip"
-            data-tooltip-content={lockMovie ? 'This episode is already linked to a different movie!' : ''}
+            data-tooltip-content={lockMovie ? translate('metadata.linking.episodeLinkedToOtherMovie') : ''}
           >
             <div className={cx('flex items-center gap-x-6', lockMovie && 'pointer-events-none opacity-65')}>
-              Movie
+              {translate('metadata.linking.movie')}
               <div
                 className="flex grow flex-col text-left"
                 data-tooltip-id="tooltip"
                 data-tooltip-content={movie?.Title ?? ''}
               >
                 <div className="line-clamp-1 text-xs font-semibold opacity-65">
-                  {movie ? movie.ReleaseDate ?? 'Airdate Unknown' : ''}
+                  {movie ? movie.ReleaseDate ?? translate('metadata.linking.airdateUnknown') : ''}
                 </div>
                 <div className="line-clamp-1">
-                  {movie ? movie.Title ?? movie.ID : 'Entry Not Linked'}
+                  {movie ? movie.Title ?? movie.ID : translate('metadata.linking.entryNotLinked')}
                 </div>
               </div>
             </div>
@@ -122,7 +123,7 @@ const MovieRow = (props: Props) => {
               && (
                 <Button
                   onClick={handleOverrideLink}
-                  tooltip={movie ? 'Remove Link' : 'Add Link'}
+                  tooltip={translate(movie ? 'metadata.linking.removeLink' : 'metadata.linking.addLink')}
                 >
                   <Icon
                     path={movie ? mdiLinkOff : mdiLinkPlus}

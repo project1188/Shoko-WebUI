@@ -8,6 +8,7 @@ import Checkbox from '@/components/Input/Checkbox';
 import InputSmall from '@/components/Input/InputSmall';
 import SelectSmall from '@/components/Input/SelectSmall';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useExportMetadataCrossReferencesMutation } from '@/core/react-query/metadata/mutations';
 import useToggleModalKeybinds from '@/hooks/useToggleModalKeybinds';
 
@@ -128,7 +129,7 @@ const MetadataExportModal = ({ onClose, show, source, sourceName }: Props) => {
       footer={
         <div className="flex justify-end gap-x-3">
           <Button buttonType="secondary" buttonSize="normal" onClick={onClose} disabled={isPending}>
-            Cancel
+            {translate('common.cancel')}
           </Button>
           <Button
             buttonType="primary"
@@ -137,18 +138,19 @@ const MetadataExportModal = ({ onClose, show, source, sourceName }: Props) => {
             disabled={!canExport}
             loading={isPending}
           >
-            Export
+            {translate('common.export')}
           </Button>
         </div>
       }
     >
       <div>
-        Download your AniDB to {sourceName}{' '}
-        links as a CSV file. The file can be imported again later, or into another Shoko Server.
+        {translate('dialogs.metadataExport.descriptionPrefix')}
+        {sourceName}
+        {translate('dialogs.metadataExport.descriptionSuffix')}
       </div>
 
       <div className="flex flex-col gap-y-2">
-        <div className="font-semibold">Sections</div>
+        <div className="font-semibold">{translate('dialogs.metadataExport.sections')}</div>
         <div className="flex flex-col rounded-lg border border-panel-border bg-panel-input px-4 py-2">
           {sections.map(({ label, value }) => (
             <Checkbox
@@ -162,53 +164,53 @@ const MetadataExportModal = ({ onClose, show, source, sourceName }: Props) => {
           ))}
         </div>
         {options.Sections.length === 0 && (
-          <div className="text-xs text-panel-text-danger">Select at least one section to export.</div>
+          <div className="text-xs text-panel-text-danger">{translate('dialogs.metadataExport.sectionsRequired')}</div>
         )}
       </div>
 
       <div className="flex flex-col gap-y-2">
-        <div className="font-semibold">Options</div>
+        <div className="font-semibold">{translate('common.options')}</div>
         <div className="flex flex-col gap-y-1">
           <SelectSmall
             id="metadata-export-automatic"
-            label="Automatic Links"
+            label={translate('dialogs.metadataExport.automaticLinks')}
             value={options.Automatic}
             onChange={event =>
               setOptions((draft) => {
                 draft.Automatic = event.target.value as IncludeOnlyFilterType;
               })}
           >
-            <option value="true">Include All</option>
-            <option value="false">User Verified Only</option>
-            <option value="only">Automatic Only</option>
+            <option value="true">{translate('dialogs.metadataExport.includeAll')}</option>
+            <option value="false">{translate('dialogs.metadataExport.verifiedOnly')}</option>
+            <option value="only">{translate('dialogs.metadataExport.automaticOnly')}</option>
           </SelectSmall>
           <div className="text-xs opacity-65">
-            Automatic links are links made by Shoko that have not been verified by a user.
+            {translate('dialogs.metadataExport.automaticHint')}
           </div>
         </div>
         <div className="flex flex-col gap-y-1">
           <SelectSmall
             id="metadata-export-with-episodes"
-            label="Episode Mapping"
+            label={translate('dialogs.metadataExport.episodeMapping')}
             value={options.WithEpisodes}
             onChange={event =>
               setOptions((draft) => {
                 draft.WithEpisodes = event.target.value as IncludeOnlyFilterType;
               })}
           >
-            <option value="true">Include All</option>
-            <option value="false">Unmapped Only</option>
-            <option value="only">Mapped Only</option>
+            <option value="true">{translate('dialogs.metadataExport.includeAll')}</option>
+            <option value="false">{translate('dialogs.metadataExport.unmappedOnly')}</option>
+            <option value="only">{translate('dialogs.metadataExport.mappedOnly')}</option>
           </SelectSmall>
           <div className="text-xs opacity-65">
-            Filters series and episode links by whether they are mapped to an episode. Movie links are not affected.
+            {translate('dialogs.metadataExport.episodeMappingHint')}
           </div>
         </div>
         <div className="flex flex-col gap-y-1">
           <Checkbox
             justify
             id="metadata-export-include-comments"
-            label="Include Comments"
+            label={translate('dialogs.metadataExport.includeComments')}
             isChecked={options.IncludeComments}
             onChange={event =>
               setOptions((draft) => {
@@ -216,18 +218,18 @@ const MetadataExportModal = ({ onClose, show, source, sourceName }: Props) => {
               })}
           />
           <div className="text-xs opacity-65">
-            Adds the titles above each link to make the file easier to read. Comments are ignored when importing.
+            {translate('dialogs.metadataExport.includeCommentsHint')}
           </div>
         </div>
       </div>
 
       <div className="flex flex-col gap-y-2">
         <div className="flex items-center gap-x-2">
-          <span className="font-semibold">Filters</span>
-          <span className="text-xs opacity-65">(Optional)</span>
+          <span className="font-semibold">{translate('common.filters')}</span>
+          <span className="text-xs opacity-65">({translate('common.optional')})</span>
         </div>
         <div className="text-xs opacity-65">
-          Only export links matching all of the given IDs. Each ID only filters the sections that contain it.
+          {translate('dialogs.metadataExport.filtersHint')}
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-2">
           {anidbFilters.map(({ label, value }) => (

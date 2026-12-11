@@ -2,6 +2,7 @@ import { useHotkeys } from 'react-hotkeys-hook';
 
 import ModalPanel from '@/components/Panels/ModalPanel';
 import { formatFolderPath } from '@/components/Utilities/constants';
+import { translate } from '@/core/i18n';
 import { useManagedFoldersQuery } from '@/core/react-query/managed-folder/queries';
 import { extractFileNameFromPath, getManagedFolderName } from '@/core/util';
 import useToggleModalKeybinds from '@/hooks/useToggleModalKeybinds';
@@ -24,7 +25,7 @@ const SelectedFilesModal = ({ files, onClose, show }: Props) => {
     <ModalPanel
       show={show}
       onRequestClose={onClose}
-      header="Selected Files"
+      header={translate('linking.selectedFiles')}
       size="md"
       overlayClassName="!z-[90]"
       className="h-120"

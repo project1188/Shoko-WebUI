@@ -18,6 +18,7 @@ import DeleteFilesModal from '@/components/Dialogs/DeleteFilesModal';
 import FileInfo from '@/components/FileInfo';
 import Button from '@/components/Input/Button';
 import DropdownMenuItem from '@/components/Input/DropdownMenuItem';
+import { translate } from '@/core/i18n';
 import {
   useAddFileToMyListMutation,
   useDeleteFileMutation,
@@ -55,7 +56,7 @@ const EpisodeFiles = ({ anidbSeriesId, episodeFiles, episodeId, seriesId }: Prop
     if (!selectedFileToDelete) return;
     deleteFile({ fileId: selectedFileToDelete.ID, removeFolder: true }, {
       onSuccess: () => {
-        toast.success('Deleted file!');
+        toast.success(translate('series.files.deleted'));
         invalidateQueries(['episode', 'files', episodeId]);
       },
       onError: error => toast.error(`Failed to delete file! ${error.message}`),
@@ -65,7 +66,7 @@ const EpisodeFiles = ({ anidbSeriesId, episodeFiles, episodeId, seriesId }: Prop
   const handleDeleteReleaseInfo = (fileId: number) => {
     deleteReleaseInfo(fileId, {
       onSuccess: () => {
-        toast.success('Removed release info!');
+        toast.success(translate('series.files.releaseInfoRemoved'));
         invalidateQueries(['episode', 'files', episodeId]);
       },
       onError: error => toast.error(`Failed to remove release info! ${error.message}`),
@@ -91,17 +92,22 @@ const EpisodeFiles = ({ anidbSeriesId, episodeFiles, episodeId, seriesId }: Prop
 
   const handleMarkVariation = (fileId: number, variation: boolean) =>
     markFileAsVariation({ fileId, variation }, {
-      onSuccess: () => toast.success(`${variation ? 'Marked' : 'Unmarked'} file as variation!`),
+      onSuccess: () =>
+        toast.success(translate(variation ? 'series.files.markedVariation' : 'series.files.unmarkedVariation')),
       onError: error =>
         toast.error(`${variation ? 'Marking' : 'Unmarking'} file as variation failed! ${error.message}`),
     });
 
   const handleCopyToClipboard = (id: string) => {
-    copyToClipboard(id, 'Shoko File ID').catch(console.error);
+    copyToClipboard(id, translate('series.files.shokoId')).catch(console.error);
   };
 
   if (!episodeFiles.length || episodeFiles.length < 1) {
-    return <div className="flex grow items-center justify-center p-6 pt-4 font-semibold">No files found!</div>;
+    return (
+      <div className="flex grow items-center justify-center p-6 pt-4 font-semibold">
+        {translate('series.files.none')}
+      </div>
+    );
   }
 
   return (
@@ -123,8 +129,7 @@ const EpisodeFiles = ({ anidbSeriesId, episodeFiles, episodeId, seriesId }: Prop
                       path={mdiFileDocumentMultipleOutline}
                       size={1}
                     />
-                    {file.IsVariation ? 'Unmark' : 'Mark'}
-                    &nbsp;as Variation
+                    {translate(file.IsVariation ? 'series.files.unmarkVariation' : 'series.files.markVariation')}
                   </div>
                 )}
                 <div
@@ -136,7 +141,7 @@ const EpisodeFiles = ({ anidbSeriesId, episodeFiles, episodeId, seriesId }: Prop
                     path={mdiClipboardOutline}
                     size={1}
                   />
-                  Copy ShokoID
+                  {translate('series.copyShokoId')}
                 </div>
                 {isAnidbFileUri(file.Release?.ReleaseURI) && (
                   <a href={file.Release.ReleaseURI} target="_blank" rel="noopener noreferrer">
@@ -162,7 +167,11 @@ const EpisodeFiles = ({ anidbSeriesId, episodeFiles, episodeId, seriesId }: Prop
                   </a>
                 )}
 
-                {file.IsVariation && <span className="ml-auto font-semibold text-panel-text-important">Variation</span>}
+                {file.IsVariation && (
+                  <span className="ml-auto font-semibold text-panel-text-important">
+                    {translate('series.files.variation')}
+                  </span>
+                )}
               </div>
               <div className="flex text-center">
                 <Menu>
@@ -184,26 +193,26 @@ const EpisodeFiles = ({ anidbSeriesId, episodeFiles, episodeId, seriesId }: Prop
                   >
                     <DropdownMenuItem
                       icon={mdiDatabaseSearchOutline}
-                      text="Force Update Info"
+                      text={translate('series.files.forceUpdateInfo')}
                       onClick={() => handleRescan(file.ID)}
                     />
 
                     <DropdownMenuItem
                       icon={mdiPlusCircleOutline}
                       loading={isAddMyListPending}
-                      text="Add to MyList"
+                      text={translate('series.files.addToMyList')}
                       onClick={() => handleAddToMyList(file.ID)}
                     />
 
                     <DropdownMenuItem
                       icon={mdiTagRemoveOutline}
                       onClick={() => handleDeleteReleaseInfo(file.ID)}
-                      text="Remove Release Info"
+                      text={translate('series.files.removeReleaseInfo')}
                     />
 
                     <DropdownMenuItem
                       icon={mdiTrashCanOutline}
-                      text="Delete File"
+                      text={translate('series.files.deleteFile')}
                       onClick={() => {
                         setShowDeleteModal(true);
                         setSelectedFileToDelete(file);

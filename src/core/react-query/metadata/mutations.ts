@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 
 import { axios } from '@/core/axios';
+import { translate } from '@/core/i18n';
 import { toRouteKind } from '@/core/react-query/metadata/helpers';
 import { invalidateQueries } from '@/core/react-query/queryClient';
 import toast from '@/core/toast';
@@ -67,7 +68,10 @@ export const useExportMetadataCrossReferencesMutation = (source: string, sourceN
     },
     onSuccess: ({ blob, isEmpty }) => {
       if (isEmpty) {
-        toast.info('Nothing to export', 'No cross-references matched the selected options.');
+        toast.info(
+          translate('messages.metadata.nothingToExportTitle'),
+          translate('messages.metadata.nothingToExportMessage'),
+        );
         return;
       }
       toast.success(`${sourceName} cross-references exported!`);

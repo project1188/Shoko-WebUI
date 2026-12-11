@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { mdiChevronDown, mdiChevronRight } from '@mdi/js';
 import { Icon } from '@mdi/react';
 
+import { translate } from '@/core/i18n';
 import { formatDate } from '@/core/util';
 import LogLevelChip from '@/pages/logs/LogLevelChip';
 
@@ -44,7 +45,9 @@ const LogRow = ({ dataIndex, event, measureRef }: Props) => {
               className="mt-0.5 shrink-0 text-panel-text opacity-65 transition-colors hover:opacity-100"
               onClick={() => setExceptionExpanded(prev => !prev)}
               data-tooltip-id="tooltip"
-              data-tooltip-content={`${exceptionExpanded ? 'Hide' : 'Show'} exception`}
+              data-tooltip-content={translate(
+                exceptionExpanded ? 'logs.row.hideException' : 'logs.row.showException',
+              )}
               data-tooltip-place="top"
             >
               <Icon path={exceptionExpanded ? mdiChevronDown : mdiChevronRight} size={0.75} />

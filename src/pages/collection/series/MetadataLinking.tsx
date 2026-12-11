@@ -17,6 +17,7 @@ import TopPanel from '@/components/Collection/MetadataLinking/TopPanel';
 import MetadataSourceIcon from '@/components/Collection/MetadataSourceIcon';
 import MetadataSeriesSettingsModal from '@/components/Dialogs/MetadataSeriesSettingsModal';
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import {
   episodePickerParams,
   isLinkableSource,
@@ -301,7 +302,7 @@ const MetadataLinkingContent = ({ source }: { source: string }) => {
           : 'Episode links have been updated!',
       );
     } catch (_) {
-      toast.error('Failed to save links!');
+      toast.error(translate('metadata.linking.saveLinksFailed'));
     }
     setCreateInProgress(false);
   };
@@ -312,7 +313,7 @@ const MetadataLinkingContent = ({ source }: { source: string }) => {
       await addLink({ ID: linkId });
       finishAndReturn(`Series has been linked and ${sourceName} related tasks have been added to the queue!`);
     } catch (_) {
-      toast.error('Failed to save links!');
+      toast.error(translate('metadata.linking.saveLinksFailed'));
     }
     setCreateInProgress(false);
   };
@@ -341,10 +342,10 @@ const MetadataLinkingContent = ({ source }: { source: string }) => {
       await Promise.all(newLinkMutations);
 
       setMovieOverrides({});
-      finishAndReturn('Links saved!');
+      finishAndReturn(translate('metadata.linking.linksSaved'));
     } catch (error) {
       console.error(error);
-      toast.error('Failed to save links!');
+      toast.error(translate('metadata.linking.saveLinksFailed'));
     }
     setCreateInProgress(false);
   };
@@ -404,7 +405,7 @@ const MetadataLinkingContent = ({ source }: { source: string }) => {
               sources={linkableSources ?? []}
             />
             <div className="flex items-center justify-center rounded-lg border border-panel-border p-4 opacity-65">
-              Pick a source to search it for a series or movie to link.
+              {translate('metadata.linking.sourceHint')}
             </div>
           </div>
         )}
@@ -506,7 +507,7 @@ const MetadataLinkingContent = ({ source }: { source: string }) => {
                               <Button
                                 className="text-panel-icon-action"
                                 onClick={toggleSettingsModal}
-                                tooltip="Open Settings"
+                                tooltip={translate('metadata.linking.openSettings')}
                               >
                                 <Icon path={mdiCogOutline} size={1} />
                               </Button>
@@ -518,7 +519,7 @@ const MetadataLinkingContent = ({ source }: { source: string }) => {
                         <Button
                           className="ml-1 text-panel-text-primary"
                           onClick={handleNewLinkEdit}
-                          tooltip="Edit Link"
+                          tooltip={translate('metadata.linking.editLink')}
                         >
                           <Icon path={mdiPencilCircleOutline} size={1} />
                         </Button>

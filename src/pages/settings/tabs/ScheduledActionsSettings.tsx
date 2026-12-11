@@ -7,6 +7,7 @@ import { useToggle } from 'usehooks-ts';
 import ScheduledActionItem from '@/components/Settings/ScheduledActions/ScheduledActionItem';
 import TriggersModal from '@/components/Settings/ScheduledActions/TriggersModal';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import { translate } from '@/core/i18n';
 import { useScheduledActionsQuery } from '@/core/react-query/scheduled-action/queries';
 
 const ScheduledActionsSettings = () => {
@@ -25,11 +26,10 @@ const ScheduledActionsSettings = () => {
 
   return (
     <>
-      <SettingsHeader title="Scheduled Actions">
-        Work Shoko runs on its own on the triggers you set, in the server&apos;s time zone. Run one now, cancel its run,
-        or open it to read its details and edit its triggers.
+      <SettingsHeader title={translate('plugins.scheduledActions.title')}>
+        {translate('plugins.scheduledActions.description')}
         <div className="mt-2 text-sm opacity-65">
-          Running an action manually usually counts toward its schedule, so it also affects when that action runs next.
+          {translate('plugins.scheduledActions.manualRunNote')}
         </div>
       </SettingsHeader>
 
@@ -39,10 +39,12 @@ const ScheduledActionsSettings = () => {
         </div>
       )}
 
-      {actionsQuery.isError && <div className="text-panel-text-danger">Failed to load the scheduled actions.</div>}
+      {actionsQuery.isError && (
+        <div className="text-panel-text-danger">{translate('plugins.scheduledActions.loadFailed')}</div>
+      )}
 
       {actionsQuery.isSuccess && actionsQuery.data.length === 0 && (
-        <div className="opacity-65">No scheduled action is registered.</div>
+        <div className="opacity-65">{translate('plugins.scheduledActions.empty')}</div>
       )}
 
       {map(categories, (actions, categoryName) => (

@@ -29,6 +29,7 @@ import AvDumpSeriesSelectModal from '@/components/Utilities/Unrecognized/AvDumpS
 import MenuButton from '@/components/Utilities/Unrecognized/MenuButton';
 import Title from '@/components/Utilities/Unrecognized/Title';
 import UtilitiesTable from '@/components/Utilities/UtilitiesTable';
+import { translate } from '@/core/i18n';
 import { useAvdumpFilesMutation } from '@/core/react-query/avdump/mutations';
 import {
   useDeleteFilesMutation,
@@ -166,24 +167,32 @@ const Menu = (
                 invalidateQueries(['files', { include_only: ['Unrecognized'] }]);
               }}
               icon={mdiRefresh}
-              name="Refresh"
+              name={translate('common.refresh')}
             />
           )}
       </div>
-      <MenuButton onClick={rescanFiles} icon={mdiDatabaseSearchOutline} name="Rescan" />
-      <MenuButton onClick={rehashFiles} icon={mdiDatabaseSyncOutline} name="Rehash" />
-      <MenuButton onClick={handleRename} icon={mdiFileDocumentEditOutline} name="Rename" />
-      <MenuButton onClick={ignoreFiles} icon={mdiEyeOffOutline} name="Ignore" />
+      <MenuButton
+        onClick={rescanFiles}
+        icon={mdiDatabaseSearchOutline}
+        name={translate('unrecognized.actions.rescan')}
+      />
+      <MenuButton onClick={rehashFiles} icon={mdiDatabaseSyncOutline} name={translate('unrecognized.actions.rehash')} />
+      <MenuButton
+        onClick={handleRename}
+        icon={mdiFileDocumentEditOutline}
+        name={translate('unrecognized.actions.rename')}
+      />
+      <MenuButton onClick={ignoreFiles} icon={mdiEyeOffOutline} name={translate('unrecognized.actions.ignore')} />
       <MenuButton
         onClick={() => setShowConfirmModal(true)}
         icon={mdiMinusCircleOutline}
-        name="Delete"
+        name={translate('common.delete')}
         highlightType="danger"
       />
       <MenuButton
         onClick={() => setSelectedRows([])}
         icon={mdiCloseCircleOutline}
-        name="Cancel Selection"
+        name={translate('common.cancelSelection')}
         highlightType="primary"
       />
     </>
@@ -203,7 +212,7 @@ const Menu = (
             invalidateQueries(['files', { include_only: ['Unrecognized'] }]);
           }}
           icon={mdiRefresh}
-          name="Refresh"
+          name={translate('common.refresh')}
         />
         <TransitionDiv
           className="hidden grow gap-x-2 lg:flex 2xl:gap-x-4"
@@ -214,7 +223,7 @@ const Menu = (
       </div>
 
       <div className={cx(selectedRows.length !== 0 ? 'flex' : 'hidden', '3xl:hidden')}>
-        <DropdownButton buttonType="secondary" content={<span>Options</span>}>
+        <DropdownButton buttonType="secondary" content={<span>{translate('common.options')}</span>}>
           {renderSelectedRowActions}
         </DropdownButton>
       </div>
@@ -270,7 +279,7 @@ const UnrecognizedTab = () => {
     ...staticColumns,
     {
       id: 'status',
-      name: 'Status',
+      name: translate('common.status'),
       className: 'w-16',
       item: file => <AVDumpFileIcon file={file} />,
     },
@@ -311,7 +320,7 @@ const UnrecognizedTab = () => {
           })
           .map(file => file.ID),
       })
-        .catch((error: AxiosError) => toast.error('AVDump failed!', processError(error)));
+        .catch((error: AxiosError) => toast.error(translate('unrecognized.avdump.failed'), processError(error)));
     }
   };
 
@@ -320,14 +329,14 @@ const UnrecognizedTab = () => {
 
   return (
     <>
-      <title>Unrecognized Files | Shoko</title>
+      <title>{translate('unrecognized.documentTitle')}</title>
       <div className="flex grow flex-col gap-y-6">
         <div>
           <ShokoPanel title={<Title />} options={<ItemCount count={fileCount} selected={selectedRows?.length} />}>
             <div className="flex items-center gap-x-3">
               <Input
                 type="text"
-                placeholder="Search..."
+                placeholder={translate('common.searchEllipsis')}
                 startIcon={mdiMagnify}
                 id="search"
                 value={search}
@@ -343,7 +352,7 @@ const UnrecognizedTab = () => {
                 <Button
                   buttonType="primary"
                   buttonSize="normal"
-                  tooltip="Link With Providers"
+                  tooltip={translate('linking.title')}
                   className="group flex flex-row flex-wrap items-center gap-x-2"
                   onClick={() => navigate('/webui/utilities/link-with-providers', { state: { selectedRows } })}
                 >
@@ -358,9 +367,9 @@ const UnrecognizedTab = () => {
                 >
                   <Icon path={mdiDumpTruck} size={1} />
                   <span>
-                    {isAvdumpFinished && !dumpInProgress && 'Finish AVDump'}
-                    {!isAvdumpFinished && dumpInProgress && 'Dumping Files...'}
-                    {!isAvdumpFinished && !dumpInProgress && 'AVDump Files'}
+                    {isAvdumpFinished && !dumpInProgress && translate('unrecognized.avdump.finish')}
+                    {!isAvdumpFinished && dumpInProgress && translate('unrecognized.avdump.dumping')}
+                    {!isAvdumpFinished && !dumpInProgress && translate('unrecognized.avdump.dump')}
                   </span>
                 </Button>
               </div>
@@ -376,7 +385,9 @@ const UnrecognizedTab = () => {
           )}
 
           {!filesQuery.isPending && fileCount === 0 && (
-            <div className="flex grow items-center justify-center font-semibold">No unrecognized file(s)!</div>
+            <div className="flex grow items-center justify-center font-semibold">
+              {translate('unrecognized.empty')}
+            </div>
           )}
 
           {filesQuery.isSuccess && fileCount > 0 && (

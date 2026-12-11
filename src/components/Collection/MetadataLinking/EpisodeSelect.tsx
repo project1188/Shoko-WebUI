@@ -8,6 +8,7 @@ import { debounce } from 'lodash';
 import { useDebounceValue } from 'usehooks-ts';
 
 import Input from '@/components/Input/Input';
+import { translate } from '@/core/i18n';
 import { episodePickerParams } from '@/core/react-query/metadata/helpers';
 import { useMetadataSeriesEpisodesQuery } from '@/core/react-query/metadata/queries';
 import { padNumber } from '@/core/util';
@@ -102,7 +103,7 @@ const EpisodeSelect = (props: Props) => {
           isDisabled && 'opacity-65',
         )}
         data-tooltip-id="tooltip"
-        data-tooltip-content={isDisabled ? 'Episode is linked to another show.' : ''}
+        data-tooltip-content={isDisabled ? translate('metadata.linking.episodeLinkedElsewhere') : ''}
       >
         {({ open }) => (
           <>
@@ -122,10 +123,10 @@ const EpisodeSelect = (props: Props) => {
               data-tooltip-content={selectedTitle}
             >
               <div className="line-clamp-1 text-xs font-semibold opacity-65">
-                {selectedEpisode ? selectedEpisode.AirDate ?? 'Airdate Unknown' : ''}
+                {selectedEpisode ? selectedEpisode.AirDate ?? translate('metadata.linking.airdateUnknown') : ''}
               </div>
               <div className="line-clamp-1">
-                {selectedTitle || 'Entry Not Linked'}
+                {selectedTitle || translate('metadata.linking.entryNotLinked')}
               </div>
             </div>
 
@@ -156,7 +157,7 @@ const EpisodeSelect = (props: Props) => {
             value={searchText}
             onChange={event => setSearchText(event.target.value)}
             onKeyDown={event => event.stopPropagation()}
-            placeholder="Enter Episode Title or Season/Episode Number..."
+            placeholder={translate('metadata.linking.episodeSearchPlaceholder')}
             inputClassName="!p-4"
             startIcon={mdiMagnify}
           />
@@ -227,7 +228,7 @@ const EpisodeSelect = (props: Props) => {
                           data-tooltip-id="tooltip"
                           data-tooltip-content={title}
                         >
-                          {title || 'Do Not Link Entry'}
+                          {title || translate('metadata.linking.doNotLinkEntry')}
                         </div>
 
                         <div className="pr-4">

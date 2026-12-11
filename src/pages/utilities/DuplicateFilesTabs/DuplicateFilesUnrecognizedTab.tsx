@@ -12,6 +12,7 @@ import Title from '@/components/Utilities/DuplicateFiles/Title';
 import ItemCount from '@/components/Utilities/ItemCount';
 import MenuButton from '@/components/Utilities/Unrecognized/MenuButton';
 import UtilitiesTable from '@/components/Utilities/UtilitiesTable';
+import { translate } from '@/core/i18n';
 import { useFilesInfiniteQuery } from '@/core/react-query/file/queries';
 import { useManagedFoldersQuery } from '@/core/react-query/managed-folder/queries';
 import { resetQueries } from '@/core/react-query/queryClient';
@@ -55,7 +56,7 @@ const DuplicateFilesUnrecognizedTab = () => {
     getFileNameColumn(),
     {
       id: 'duplicate-count',
-      name: 'Duplicate Count',
+      name: translate('utilities.table.duplicateCount'),
       className: 'w-40',
       item: (file) => {
         const count = file.Locations.filter(loc => !!loc.AbsolutePath).length - 1;
@@ -103,13 +104,16 @@ const DuplicateFilesUnrecognizedTab = () => {
 
   return (
     <>
-      <title>Duplicate Files | Shoko</title>
+      <title>{`${translate('shell.utilities.duplicateFiles')} | Shoko`}</title>
       <div className="flex grow flex-col gap-y-6">
-        <ShokoPanel title={<Title />} options={<ItemCount count={fileCount} suffix="Files" />}>
+        <ShokoPanel
+          title={<Title />}
+          options={<ItemCount count={fileCount} suffix={translate('utilities.common.filesSuffix')} />}
+        >
           <div className="flex items-center gap-x-3">
             <Input
               type="text"
-              placeholder="Search..."
+              placeholder={translate('common.searchEllipsis')}
               startIcon={mdiMagnify}
               id="search"
               value={search}
@@ -120,7 +124,7 @@ const DuplicateFilesUnrecognizedTab = () => {
               <MenuButton
                 onClick={handleRefresh}
                 icon={mdiRefresh}
-                name="Refresh"
+                name={translate('common.refresh')}
                 loading={filesQuery.isFetching}
                 keybinding="R"
               />
@@ -137,7 +141,7 @@ const DuplicateFilesUnrecognizedTab = () => {
 
           {!filesQuery.isPending && fileCount === 0 && (
             <div className="flex grow items-center justify-center font-semibold">
-              No unrecognized duplicate file(s)!
+              {translate('utilities.duplicateFiles.noUnrecognized')}
             </div>
           )}
 

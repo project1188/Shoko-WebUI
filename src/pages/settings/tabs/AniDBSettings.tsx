@@ -2,6 +2,7 @@ import Button from '@/components/Input/Button';
 import InputSmall from '@/components/Input/InputSmall';
 import AniDBSettingsControls from '@/components/Settings/AniDBSettings';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import { translate } from '@/core/i18n';
 import { useAniDBTestLoginMutation } from '@/core/react-query/settings/mutations';
 import toast from '@/core/toast';
 import useSettingsContext from '@/hooks/useSettingsContext';
@@ -19,35 +20,34 @@ const AniDBSettings = () => {
 
   const testLogin = () => {
     testAniDbLogin({ Username, Password }, {
-      onSuccess: () => toast.success('AniDB Login Successful!'),
-      onError: () => toast.error('Incorrect Username/Password!'),
+      onSuccess: () => toast.success(translate('settings.anidb.loginSuccess')),
+      onError: () => toast.error(translate('settings.anidb.loginFailed')),
     });
   };
 
   return (
     <>
-      <SettingsHeader title="AniDB">
-        Configure the information Shoko retrieves from AniDB for the series in your collection, and set your preferences
-        for MyList options and the general updating of AniDB data.
+      <SettingsHeader title={translate('settings.anidb.title')}>
+        {translate('settings.anidb.description')}
       </SettingsHeader>
 
       <div className="border-b border-panel-border" />
 
       <div className="mt-0.5 flex flex-col gap-y-6">
         <div className="flex justify-between">
-          <div className="items-center font-semibold">Login Options</div>
+          <div className="items-center font-semibold">{translate('settings.anidb.loginOptions')}</div>
           <Button
             onClick={() => testLogin()}
             loading={isAnidbLoginPending}
             buttonType="primary"
             buttonSize="small"
           >
-            Test
+            {translate('settings.anidb.testLogin')}
           </Button>
         </div>
         <div className="flex flex-col gap-y-1">
           <div className="flex justify-between">
-            Username
+            {translate('settings.anidb.username')}
             <InputSmall
               id="Username"
               value={Username}
@@ -57,7 +57,7 @@ const AniDBSettings = () => {
             />
           </div>
           <div className="flex justify-between">
-            Password
+            {translate('settings.anidb.password')}
             <InputSmall
               id="Password"
               value={Password}
@@ -67,7 +67,7 @@ const AniDBSettings = () => {
             />
           </div>
           <div className="flex justify-between">
-            AVDump Key
+            {translate('settings.anidb.avdumpKey')}
             <InputSmall
               id="AVDumpKey"
               value={AVDumpKey ?? ''}
@@ -77,7 +77,7 @@ const AniDBSettings = () => {
             />
           </div>
           <div className="flex justify-between">
-            HTTP Server URL
+            {translate('settings.anidb.httpServerUrl')}
             <InputSmall
               id="HTTPServerUrl"
               value={HTTPServerUrl}

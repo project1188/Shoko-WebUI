@@ -6,6 +6,7 @@ import { useImmer } from 'use-immer';
 import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useDeleteFileLocationsMutation } from '@/core/react-query/file/mutations';
 import { useManagedFoldersQuery } from '@/core/react-query/managed-folder/queries';
 import { resetQueries } from '@/core/react-query/queryClient';
@@ -76,7 +77,7 @@ const DuplicateFilesQuickSelectModal = ({ onClose, seriesId, show }: Props) => {
           );
           onClose();
         },
-        onError: () => toast.error('Duplicate files could not be deleted!'),
+        onError: () => toast.error(translate('utilities.duplicateFiles.quickSelectDeleteFailed')),
       },
     );
   };
@@ -86,7 +87,7 @@ const DuplicateFilesQuickSelectModal = ({ onClose, seriesId, show }: Props) => {
       show={show}
       onRequestClose={onClose}
       onAfterOpen={() => setGroupsToDelete(new Set())}
-      header="Quick Select"
+      header={translate('utilities.duplicateFiles.quickSelect')}
       size="sm"
     >
       {fileSummaryQuery.isSuccess && (
@@ -100,16 +101,19 @@ const DuplicateFilesQuickSelectModal = ({ onClose, seriesId, show }: Props) => {
               <div key={`group-${index}`} className="flex items-center justify-between gap-x-3">
                 <div className="flex flex-col gap-y-1">
                   <div className="font-semibold">
-                    Managed Folder:&nbsp;
+                    {translate('utilities.common.managedFolderLabel')}
+                    &nbsp;
                     {`${folderName} (ID: ${group.ManagedFolder})`}
                   </div>
                   <div className="flex flex-wrap text-sm break-all opacity-65">
-                    Location:&nbsp;
+                    {translate('utilities.common.locationLabel')}
+                    &nbsp;
                     {managedFolder ? group.FileLocation?.replace(managedFolder.Path, '') : group.FileLocation}
                   </div>
                   <div className="flex flex-wrap text-sm opacity-65">
                     {group.Episodes?.length}
-                    &nbsp;Episodes
+                    &nbsp;
+                    {translate('utilities.common.episodesSuffix')}
                     {group.RangeByType.Episode && (
                       <>
                         &nbsp;(
@@ -123,7 +127,7 @@ const DuplicateFilesQuickSelectModal = ({ onClose, seriesId, show }: Props) => {
                   id={`checkbox-${index}`}
                   isChecked={groupsToDelete.has(index)}
                   onChange={handleCheckboxChange}
-                  label="Delete"
+                  label={translate('common.delete')}
                 />
               </div>
             );
@@ -132,14 +136,16 @@ const DuplicateFilesQuickSelectModal = ({ onClose, seriesId, show }: Props) => {
       )}
 
       <div className="mt-4 flex justify-end gap-x-3 font-semibold">
-        <Button onClick={onClose} buttonType="secondary" className="px-6 py-2">Cancel</Button>
+        <Button onClick={onClose} buttonType="secondary" className="px-6 py-2">
+          {translate('common.cancel')}
+        </Button>
         <Button
           onClick={handleConfirm}
           buttonType="primary"
           className="px-6 py-2"
           loading={isDeletingLocations}
         >
-          Confirm
+          {translate('common.confirm')}
         </Button>
       </div>
     </ModalPanel>

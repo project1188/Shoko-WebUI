@@ -6,6 +6,7 @@ import { useQueryClient } from '@tanstack/react-query';
 
 import ShokoMascot from '@/../images/shoko_mascot.png';
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { useServerRestartMutation } from '@/core/react-query/init/mutations';
 import { useServerStatusQuery } from '@/core/react-query/init/queries';
 import { clearAction, setAction } from '@/core/slices/serverLifecycle';
@@ -286,7 +287,7 @@ const StatusPage = () => {
                 <div className="flex flex-col gap-y-4">
                   {canRestart && <div className="text-lg">{detail.body}</div>}
                   <div>
-                    Still stuck? Hop on our&nbsp;
+                    {translate('status.failed.helpPrefix')}&nbsp;
                     <a
                       href="https://discord.gg/vpeHDsg"
                       target="_blank"
@@ -295,7 +296,7 @@ const StatusPage = () => {
                     >
                       Discord
                     </a>
-                    &nbsp;and share the message above.
+                    &nbsp;{translate('status.failed.helpSuffix')}
                   </div>
                 </div>
               )
@@ -338,7 +339,7 @@ const StatusPage = () => {
 
         <img
           src={ShokoMascot}
-          alt="mascot"
+          alt={translate('status.mascotAlt')}
           className="absolute -right-36 -bottom-40 z-10 opacity-30"
         />
       </div>

@@ -6,6 +6,7 @@ import { toNumber } from 'lodash';
 
 import Button from '@/components/Input/Button';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import toast from '@/core/toast';
 
 type Props = {
@@ -22,7 +23,7 @@ const AvatarEditorModal = (props: Props) => {
   const [scale, setScale] = useState(1);
 
   const onLoadFailure = () => {
-    toast.error('Image load failed!');
+    toast.error(translate('plugins.avatar.loadFailed'));
     onClose();
   };
 
@@ -42,7 +43,7 @@ const AvatarEditorModal = (props: Props) => {
       onRequestClose={onClose}
       onAfterOpen={() => setScale(1)}
       size="sm"
-      header="Avatar"
+      header={translate('plugins.avatar.title')}
     >
       <div className="flex justify-center">
         <AvatarEditor
@@ -73,8 +74,12 @@ const AvatarEditorModal = (props: Props) => {
         <Icon path={mdiImagePlusOutline} size={1.2} />
       </div>
       <div className="flex justify-end gap-x-3 font-semibold">
-        <Button onClick={onClose} buttonType="secondary" className="px-6 py-2">Cancel</Button>
-        <Button onClick={handleSave} buttonType="primary" className="px-6 py-2">Apply</Button>
+        <Button onClick={onClose} buttonType="secondary" className="px-6 py-2">
+          {translate('common.cancel')}
+        </Button>
+        <Button onClick={handleSave} buttonType="primary" className="px-6 py-2">
+          {translate('common.apply')}
+        </Button>
       </div>
     </ModalPanel>
   );

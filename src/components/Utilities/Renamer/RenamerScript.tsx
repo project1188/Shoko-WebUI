@@ -3,6 +3,7 @@ import { mdiLoading } from '@mdi/js';
 import { Icon } from '@mdi/react';
 import { findKey } from 'lodash';
 
+import { translate } from '@/core/i18n';
 import { useConfigurationSchemaQuery } from '@/core/react-query/configuration/queries';
 
 import type { Updater } from 'use-immer';
@@ -31,7 +32,7 @@ const RenamerScript = ({ configurationId, newConfig, setNewConfig }: Props) => {
   if (!schemaQuery.data) {
     return (
       <div className="flex grow items-center justify-center text-panel-text-important">
-        Failed to load configuration schema.
+        {translate('renamer.script.schemaLoadFailed')}
       </div>
     );
   }
@@ -53,7 +54,7 @@ const RenamerScript = ({ configurationId, newConfig, setNewConfig }: Props) => {
   if (!propertyName) {
     return (
       <div className="flex size-full grow flex-col items-center justify-center gap-y-2 text-center">
-        This renamer does not have any script to edit!
+        {translate('renamer.script.noScript')}
       </div>
     );
   }

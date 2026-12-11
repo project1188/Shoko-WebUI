@@ -6,6 +6,7 @@ import prettyBytes from 'pretty-bytes';
 import { useToggle } from 'usehooks-ts';
 
 import { Badge } from '@/components/Badge';
+import { translate } from '@/core/i18n';
 import { formatDate } from '@/core/util';
 
 export type FileOption = {
@@ -39,7 +40,7 @@ export type EpisodeRow = {
 
 const getOptionSummary = (option: FileOption): string => {
   const parts: string[] = [];
-  if (option.isChaptered) parts.push('ch');
+  if (option.isChaptered) parts.push(translate('utilities.mixAndMatch.chapteredShort'));
   if (option.subtitleStreamCount > 0) {
     parts.push(`${option.subtitleStreamCount} ${option.subtitleStreamCount === 1 ? 'sub' : 'subs'}`);
   }
@@ -96,7 +97,9 @@ export const MixAndMatchEpisode = ({
             <>
               <span className="font-semibold">{selectedOption.groupLabel}</span>
               &nbsp;
-              {selectedOption.isVariation && <Badge className="bg-panel-input">Variation</Badge>}
+              {selectedOption.isVariation && (
+                <Badge className="bg-panel-input">{translate('utilities.common.variation')}</Badge>
+              )}
               &nbsp;
               <span className="opacity-65">
                 - {getOptionSummary(selectedOption)}, {prettyBytes(selectedOption.fileSize, { binary: true })}
@@ -153,7 +156,9 @@ export const MixAndMatchEpisode = ({
                   <div className="min-w-0 grow">
                     <div className="flex items-center gap-x-2">
                       <div className="font-semibold">{groupLabel}</div>
-                      {isVariation && <Badge className="bg-panel-input">Variation</Badge>}
+                      {isVariation && (
+                        <Badge className="bg-panel-input">{translate('utilities.common.variation')}</Badge>
+                      )}
                     </div>
                     <div className="text-xs opacity-65">{summary}</div>
                     {(audioLanguages.length > 0 || subtitleLanguages.length > 0) && (
@@ -172,7 +177,11 @@ export const MixAndMatchEpisode = ({
                     )}
                     {absolutePath != null
                       ? <div className="truncate text-xs opacity-50">{fileName}</div>
-                      : <div className="text-xs text-panel-text-warning">Path unavailable</div>}
+                      : (
+                        <div className="text-xs text-panel-text-warning">
+                          {translate('utilities.common.pathUnavailable')}
+                        </div>
+                      )}
                     {originalFilename && originalFilename !== fileName && (
                       <div
                         className="truncate text-xs opacity-50"

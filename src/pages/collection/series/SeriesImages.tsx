@@ -14,6 +14,7 @@ import ConfirmationPromptModal from '@/components/Dialogs/ConfirmationPromptModa
 import Button from '@/components/Input/Button';
 import MultiStateButton from '@/components/Input/MultiStateButton';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
+import { translate } from '@/core/i18n';
 import { useDeleteImageMutation } from '@/core/react-query/image-management/mutations';
 import {
   useSetSeriesPreferredImageMutation,
@@ -25,6 +26,7 @@ import useFlattenListResult from '@/hooks/useFlattenListResult';
 import useNavigateVoid from '@/hooks/useNavigateVoid';
 
 import type { SeriesContextType } from '@/components/Collection/constants';
+import type { TranslationKey } from '@/core/i18n';
 import type { ImageEntityValues, ImageType } from '@/core/types/api/common';
 import type { ImageTabType } from '@/core/types/api/image';
 
@@ -32,6 +34,12 @@ const tabToImageTypeMap: Record<ImageTabType, ImageEntityValues> = {
   Posters: 'Primary',
   Backdrops: 'Backdrop',
   Logos: 'Logo',
+};
+
+const tabToListedKeyMap: Record<ImageTabType, TranslationKey> = {
+  Posters: 'series.images.postersListed',
+  Backdrops: 'series.images.backdropsListed',
+  Logos: 'series.images.logosListed',
 };
 
 const tabStates = [
@@ -138,18 +146,18 @@ const SeriesImages = () => {
       <div className="flex w-full gap-x-6">
         <div className="flex w-100 min-w-64 flex-col">
           <ShokoPanel
-            title="Selected Image Info"
+            title={translate('series.images.selectedInfo')}
             contentClassName="gap-y-6"
             fullHeight={false}
             transparent
             sticky
           >
             <InfoLine
-              title="Source"
+              title={translate('common.source')}
               value={selectedImage?.Source ?? '-'}
             />
             <InfoLine
-              title="Size"
+              title={translate('common.size')}
               value={selectedImage?.Width && selectedImage?.Height
                 ? `${selectedImage.Width} x ${selectedImage.Height}`
                 : '-'}
@@ -180,11 +188,10 @@ const SeriesImages = () => {
         <div className="flex grow flex-col gap-y-6">
           <div className="flex h-24.5 shrink-0 items-center justify-between rounded-lg border border-panel-border bg-panel-background-transparent p-6">
             <div className="text-xl font-semibold">
-              Images |&nbsp;
+              {translate('series.tabs.images')} |&nbsp;
               <span className="text-panel-text-important">{imagesTotal || '-'}</span>
               &nbsp;
-              {tabType}
-              &nbsp;Listed
+              {translate(tabToListedKeyMap[tabType])}
             </div>
             <div className="flex gap-x-6">
               <MultiStateButton activeState={tabType} onStateChange={handleTabChange} states={tabStates} />
@@ -264,7 +271,7 @@ const SeriesImages = () => {
                             <div
                               className="absolute top-0 right-0 z-10 rounded-bl-lg bg-panel-background-overlay p-2 text-panel-text-important transition-opacity"
                               data-tooltip-id="tooltip"
-                              data-tooltip-content="Preferred"
+                              data-tooltip-content={translate('common.preferred')}
                             >
                               <Icon path={mdiStarCircleOutline} size={1} />
                             </div>
@@ -291,7 +298,7 @@ const SeriesImages = () => {
         title={`Delete ${imageLabel}`}
         onConfirm={handleDeleteImage}
         onClose={() => setShowDeleteConfirm(false)}
-        confirmText="Delete"
+        confirmText={translate('common.delete')}
         confirmButtonType="danger"
       >
         {`Are you sure you want to delete this ${imageLabel.toLowerCase()}?`}

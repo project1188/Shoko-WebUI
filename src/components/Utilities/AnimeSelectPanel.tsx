@@ -5,6 +5,7 @@ import { Icon } from '@mdi/react';
 import { useDebounceValue } from 'usehooks-ts';
 
 import Input from '@/components/Input/Input';
+import { translate } from '@/core/i18n';
 import { useSeriesAniDBSearchQuery } from '@/core/react-query/series/queries';
 import { formatThousand, getAnidbAnimeLink } from '@/core/util';
 
@@ -66,7 +67,7 @@ const AnimeSelectPanel = (
         type="text"
         value={searchText}
         onChange={event => setSearchText(event.target.value)}
-        placeholder="Enter Series Name or AniDB ID..."
+        placeholder={translate('utilities.animeSelect.searchPlaceholder')}
         inputClassName="!p-4"
         startIcon={mdiMagnify}
       />

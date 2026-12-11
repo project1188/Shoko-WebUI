@@ -6,12 +6,33 @@ import Checkbox from '@/components/Input/Checkbox';
 import InputSmall from '@/components/Input/InputSmall';
 import SelectSmall from '@/components/Input/SelectSmall';
 import InsetPanel from '@/components/Panels/InsetPanel';
+import { translate } from '@/core/i18n';
 import { signalLabels } from '@/core/utilities/releaseManagementHelpers';
 
+import type { TranslationKey } from '@/core/i18n';
 import type { ReleaseComparisonPreferencesType, ReleaseSignalTypeValues } from '@/core/types/api/settings';
 import type { DropResult } from '@hello-pangea/dnd';
 
-const ALL_SIGNALS = Object.keys(signalLabels) as ReleaseSignalTypeValues[];
+const signalLabelKeys: Record<ReleaseSignalTypeValues, TranslationKey> = {
+  AudioCodec: 'settings.release.signals.audioCodec',
+  AudioLanguage: 'settings.release.signals.audioLanguage',
+  AudioStreams: 'settings.release.signals.audioStreams',
+  BitDepth: 'settings.release.signals.bitDepth',
+  Censored: 'settings.release.signals.censored',
+  Chaptered: 'settings.release.signals.chaptered',
+  Corrupted: 'settings.release.signals.corrupted',
+  Creditless: 'settings.release.signals.creditless',
+  GroupHomogeneity: 'settings.release.signals.groupHomogeneity',
+  Resolution: 'settings.release.signals.resolution',
+  Source: 'settings.release.signals.source',
+  SubGroup: 'settings.release.signals.subGroup',
+  SubtitleLanguage: 'settings.release.signals.subtitleLanguage',
+  SubtitleStreams: 'settings.release.signals.subtitleStreams',
+  Version: 'settings.release.signals.version',
+  VideoCodec: 'settings.release.signals.videoCodec',
+};
+
+const ALL_SIGNALS = Object.keys(signalLabelKeys) as ReleaseSignalTypeValues[];
 
 type Props = {
   preferences: ReleaseComparisonPreferencesType;
@@ -39,7 +60,7 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
   return (
     <div className="flex flex-col gap-y-6">
       <div className="flex flex-col gap-y-2">
-        <div className="font-semibold">Deletion</div>
+        <div className="font-semibold">{translate('settings.release.deletion')}</div>
 
         <div className="flex flex-col">
           <Checkbox
@@ -47,10 +68,10 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
             isChecked={preferences.AutoDeleteOnImport}
             onChange={event => updateSetting('AutoDeleteOnImport', event.target.checked)}
             justify
-            label="Auto Delete on Import"
+            label={translate('settings.release.autoDeleteOnImport')}
           />
           <div className="text-xs opacity-65">
-            Automatically delete redundant files when a higher-ranked release is imported.
+            {translate('settings.release.autoDeleteOnImportDescription')}
           </div>
         </div>
 
@@ -60,11 +81,10 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
             isChecked={preferences.PerFileDeletionForAiringSeries}
             onChange={event => updateSetting('PerFileDeletionForAiringSeries', event.target.checked)}
             justify
-            label="Per-file Deletion for Airing Series"
+            label={translate('settings.release.perFileDeletion')}
           />
           <div className="text-xs opacity-65">
-            For airing series, delete individual redundant files rather than whole candidates. Files covering episodes
-            not yet in the primary candidate are kept.
+            {translate('settings.release.perFileDeletionDescription')}
           </div>
         </div>
       </div>
@@ -72,24 +92,23 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
       <div className="border-t border-panel-border" />
 
       <div className="flex flex-col gap-y-2">
-        <div className="font-semibold">Quality Preferences</div>
+        <div className="font-semibold">{translate('settings.release.qualityPreferences')}</div>
 
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
-            <span>Episode Type Scope</span>
+            <span>{translate('settings.release.episodeTypeScope')}</span>
             <SelectSmall
               id="rm-episode-type-scope"
               value={preferences.EpisodeTypeScope}
               onChange={event =>
                 updateSetting('EpisodeTypeScope', event.target.value as 'KeepTogether' | 'BestPerType')}
             >
-              <option value="KeepTogether">All Together</option>
-              <option value="BestPerType">Per Episode Type</option>
+              <option value="KeepTogether">{translate('settings.release.episodeTypeAllTogether')}</option>
+              <option value="BestPerType">{translate('settings.release.episodeTypePerType')}</option>
             </SelectSmall>
           </div>
           <div className="text-xs opacity-65">
-            Controls how releases covering different episode types (regular vs. specials) are ranked. &apos;All
-            Together&apos; treats them as one unit; &apos;Per Episode Type&apos; ranks them independently.
+            {translate('settings.release.episodeTypeScopeDescription')}
           </div>
         </div>
       </div>
@@ -99,12 +118,11 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
       <div className="flex flex-col gap-y-2">
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center font-semibold">
-            Signal Priority
-            <span className="ml-2 text-xs font-normal opacity-65">(Drag to Reorder)</span>
+            {translate('settings.release.signalPriority')}
+            <span className="ml-2 text-xs font-normal opacity-65">{translate('common.dragToReorder')}</span>
           </div>
           <div className="text-xs opacity-65">
-            Drag to reorder the quality signals used to rank candidates. Comparison stops at the first signal where
-            candidates differ.
+            {translate('settings.release.signalPriorityDescription')}
           </div>
         </div>
 
@@ -127,7 +145,7 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
 
       <div className="flex flex-col gap-y-4">
         <div className="text-xs opacity-65">
-          Enter values comma-separated, most preferred first. Leave empty to use server defaults.
+          {translate('settings.release.commaSeparatedHint')}
         </div>
 
         <div className="flex flex-col">
@@ -136,16 +154,16 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
             isChecked={preferences.PreferHigherBitDepth}
             onChange={event => updateSetting('PreferHigherBitDepth', event.target.checked)}
             justify
-            label="Prefer Higher Bit Depth"
+            label={translate('settings.release.preferHigherBitDepth')}
           />
           <div className="text-xs opacity-65">
-            Prefer 10-bit video over 8-bit when ranking candidates. Disable to prefer 8-bit.
+            {translate('settings.release.preferHigherBitDepthDescription')}
           </div>
         </div>
 
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
-            <span>Source Order</span>
+            <span>{translate('settings.release.sourceOrder')}</span>
             <InputSmall
               id="rm-source-order"
               type="text"
@@ -156,13 +174,13 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
             />
           </div>
           <div className="text-xs opacity-65">
-            Preferred source order (e.g. Blu-ray,WEB,DVD). First entry is most preferred.
+            {translate('settings.release.sourceOrderDescription')}
           </div>
         </div>
 
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
-            <span>Resolution Order</span>
+            <span>{translate('settings.release.resolutionOrder')}</span>
             <InputSmall
               id="rm-resolution-order"
               type="text"
@@ -174,13 +192,13 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
             />
           </div>
           <div className="text-xs opacity-65">
-            Preferred resolution order (e.g. 1080p,720p,480p). First entry is most preferred.
+            {translate('settings.release.resolutionOrderDescription')}
           </div>
         </div>
 
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
-            <span>Video Codec Order</span>
+            <span>{translate('settings.release.videoCodecOrder')}</span>
             <InputSmall
               id="rm-video-codec-order"
               type="text"
@@ -192,13 +210,13 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
             />
           </div>
           <div className="text-xs opacity-65">
-            Preferred video codec order (e.g. HEVC,AVC,MPEG-2). First entry is most preferred.
+            {translate('settings.release.videoCodecOrderDescription')}
           </div>
         </div>
 
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
-            <span>Audio Codec Order</span>
+            <span>{translate('settings.release.audioCodecOrder')}</span>
             <InputSmall
               id="rm-audio-codec-order"
               type="text"
@@ -210,13 +228,13 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
             />
           </div>
           <div className="text-xs opacity-65">
-            Preferred audio codec order (e.g. FLAC,AAC,MP3). First entry is most preferred.
+            {translate('settings.release.audioCodecOrderDescription')}
           </div>
         </div>
 
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
-            <span>Audio Language Order</span>
+            <span>{translate('settings.release.audioLanguageOrder')}</span>
             <InputSmall
               id="rm-audio-language-order"
               type="text"
@@ -228,14 +246,13 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
             />
           </div>
           <div className="text-xs opacity-65">
-            Preferred audio language order (e.g. en,ja). First entry is most preferred. Leave empty for no language
-            preference.
+            {translate('settings.release.audioLanguageOrderDescription')}
           </div>
         </div>
 
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
-            <span>Subtitle Language Order</span>
+            <span>{translate('settings.release.subtitleLanguageOrder')}</span>
             <InputSmall
               id="rm-subtitle-language-order"
               type="text"
@@ -247,14 +264,13 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
             />
           </div>
           <div className="text-xs opacity-65">
-            Preferred subtitle language order (e.g. en,ja). First entry is most preferred. Leave empty for no language
-            preference.
+            {translate('settings.release.subtitleLanguageOrderDescription')}
           </div>
         </div>
 
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
-            <span>Sub Group Order</span>
+            <span>{translate('settings.release.subGroupOrder')}</span>
             <InputSmall
               id="rm-sub-group-order"
               type="text"
@@ -266,7 +282,7 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
             />
           </div>
           <div className="text-xs opacity-65">
-            Preferred release group order. First entry is most preferred. Leave empty for no group preference.
+            {translate('settings.release.subGroupOrderDescription')}
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { map } from 'lodash';
 import MultiStateButton from '@/components/Input/MultiStateButton';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
 import TransitionDiv from '@/components/TransitionDiv';
+import { translate } from '@/core/i18n';
 import { useDashboardCalendarQuery } from '@/core/react-query/dashboard/queries';
 import { usePatchSettingsMutation } from '@/core/react-query/settings/mutations';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
@@ -39,7 +40,7 @@ const UpcomingAnime = () => {
 
   return (
     <ShokoPanel
-      title="Upcoming Anime"
+      title={translate('dashboard.upcomingAnime.title')}
       editMode={layoutEditMode}
       isFetching={currentTab === 'all' ? calendarAllQuery.isPending : calendarQuery.isPending}
       options={
@@ -53,8 +54,8 @@ const UpcomingAnime = () => {
       >
         {(!calendarQuery.data || calendarQuery.data.length === 0) && (
           <div className="flex size-full flex-col justify-center gap-y-2 pb-10 text-center">
-            <div>No Upcoming Anime.</div>
-            <div>Start A Currently Airing Series To Populate This Section.</div>
+            <div>{translate('dashboard.upcomingAnime.empty')}</div>
+            <div>{translate('dashboard.upcomingAnime.emptyHint')}</div>
           </div>
         )}
 
@@ -70,8 +71,8 @@ const UpcomingAnime = () => {
       >
         {(!calendarAllQuery.data || calendarAllQuery.data.length === 0) && (
           <div className="flex size-full flex-col justify-center gap-y-2 pb-10 text-center">
-            <div>No Upcoming Anime.</div>
-            <div>Enable Calendar To Populate This Section</div>
+            <div>{translate('dashboard.upcomingAnime.empty')}</div>
+            <div>{translate('dashboard.upcomingAnime.emptyAllHint')}</div>
           </div>
         )}
 

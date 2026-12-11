@@ -13,6 +13,7 @@ import InsetPanel from '@/components/Panels/InsetPanel';
 import ReleaseManagementSettings from '@/components/Settings/HashingAndReleaseSettings/ReleaseManagementSettings';
 import ReleaseSettings from '@/components/Settings/HashingAndReleaseSettings/ReleaseSettings';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import { translate } from '@/core/i18n';
 import { useUpdateHashingSettingsMutation } from '@/core/react-query/hashing/mutations';
 import { useHashingProvidersQuery, useHashingSummaryQuery } from '@/core/react-query/hashing/queries';
 import { useUpdateReleaseInfoProvidersMutation } from '@/core/react-query/release-info/mutations';
@@ -121,8 +122,8 @@ const HashingAndReleaseSettings = () => {
     }
 
     toastId.current = toast.info(
-      'Unsaved Changes',
-      'Please save before leaving the settings.',
+      translate('common.unsavedChanges'),
+      translate('settings.page.unsavedChangesMessage'),
       { autoClose: false, position: 'top-right' },
       true,
     );
@@ -162,43 +163,34 @@ const HashingAndReleaseSettings = () => {
 
   return (
     <>
-      <SettingsHeader title="Hashing & Release">
-        Configure how Shoko hashes files and handles releases.
+      <SettingsHeader title={translate('settings.hashing.title')}>
+        {translate('settings.hashing.description')}
       </SettingsHeader>
 
       <div className="border-b border-panel-border" />
 
       <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">Hashing Options</div>
+        <div className="flex items-center font-semibold">{translate('settings.hashing.options')}</div>
 
         <div className="flex flex-col">
           <Checkbox
             id="hashing-provider-parallel-mode"
             isChecked={hashingSettings.ParallelMode}
             onChange={event => setHashingSettings({ ParallelMode: event.target.checked })}
-            label="Parallel Mode"
+            label={translate('settings.hashing.parallelMode')}
             justify
           />
 
           <div className="w-[95%] text-xs opacity-65">
             {hashingSettings.ParallelMode
-              ? (
-                <>
-                  Run all enabled providers in parallel, and wait until all providers have computed their hashes, then
-                  merge their lists.
-                </>
-              )
-              : (
-                <>
-                  Run each enabled provider in sequential order, until all providers have computed their hashes.
-                </>
-              )}
+              ? translate('settings.hashing.parallelModeOn')
+              : translate('settings.hashing.parallelModeOff')}
           </div>
         </div>
 
         <div className="flex flex-col gap-y-2">
           <div className="flex items-center">
-            Hashing Providers
+            {translate('settings.hashing.providers')}
           </div>
 
           <InsetPanel className="flex min-h-10 flex-col p-4">
@@ -237,7 +229,7 @@ const HashingAndReleaseSettings = () => {
       <div className="border-b border-panel-border" />
 
       <div className="flex flex-col gap-y-2">
-        <div className="flex items-center font-semibold">Release Management</div>
+        <div className="flex items-center font-semibold">{translate('settings.hashing.releaseManagement')}</div>
         <ReleaseManagementSettings
           preferences={releaseComparisonPreferences}
           onChange={setReleaseComparisonPreferences}
@@ -253,7 +245,7 @@ const HashingAndReleaseSettings = () => {
           buttonSize="normal"
           disabled={!unsavedChanges}
         >
-          Cancel
+          {translate('common.cancel')}
         </Button>
         <Button
           onClick={handleSave}
@@ -261,7 +253,7 @@ const HashingAndReleaseSettings = () => {
           buttonSize="normal"
           disabled={!unsavedChanges}
         >
-          Save
+          {translate('common.save')}
         </Button>
       </div>
 

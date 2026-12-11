@@ -3,6 +3,7 @@ import cx from 'classnames';
 import { forEach } from 'lodash';
 
 import ShokoPanel from '@/components/Panels/ShokoPanel';
+import { translate } from '@/core/i18n';
 import { useDashboardSeriesSummaryQuery } from '@/core/react-query/dashboard/queries';
 import { useSelector } from '@/core/store';
 
@@ -70,7 +71,11 @@ const MediaType = () => {
   });
 
   return (
-    <ShokoPanel title="Media Type" isFetching={seriesSummaryQuery.isPending} editMode={layoutEditMode}>
+    <ShokoPanel
+      title={translate('dashboard.mediaType.title')}
+      isFetching={seriesSummaryQuery.isPending}
+      editMode={layoutEditMode}
+    >
       <div className="flex grow flex-col justify-between">{items}</div>
     </ShokoPanel>
   );

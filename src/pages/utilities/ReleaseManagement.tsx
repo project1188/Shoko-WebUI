@@ -23,6 +23,7 @@ import ItemCount from '@/components/Utilities/ItemCount';
 import ReleaseManagementPreviewModal from '@/components/Utilities/ReleaseManagement/ReleaseManagementPreviewModal';
 import ReleaseManagementSeriesList from '@/components/Utilities/ReleaseManagement/ReleaseManagementSeriesList';
 import MenuButton from '@/components/Utilities/Unrecognized/MenuButton';
+import { translate } from '@/core/i18n';
 import { resetQueries } from '@/core/react-query/queryClient';
 
 const ReleaseManagement = () => {
@@ -69,16 +70,22 @@ const ReleaseManagement = () => {
 
   return (
     <>
-      <title>Multiple Releases | Shoko</title>
+      <title>{`${translate('utilities.releaseManagement.pageTitle')} | Shoko`}</title>
       <div className="flex grow flex-col gap-y-6 overflow-y-auto">
         <ShokoPanel
-          title="Release Management"
-          options={<ItemCount count={seriesCount} suffix="Series" selected={autoDeleteMode ? selectedCount : 0} />}
+          title={translate('shell.utilities.releaseManagement')}
+          options={
+            <ItemCount
+              count={seriesCount}
+              suffix={translate('utilities.common.seriesSuffix')}
+              selected={autoDeleteMode ? selectedCount : 0}
+            />
+          }
         >
           <div className="flex items-center gap-x-3">
             <Input
               type="text"
-              placeholder="Search..."
+              placeholder={translate('common.searchEllipsis')}
               startIcon={mdiMagnify}
               id="search"
               onChange={event => setSearch(event.target.value)}
@@ -90,7 +97,7 @@ const ReleaseManagement = () => {
               <MenuButton
                 onClick={handleRefresh}
                 icon={mdiRefresh}
-                name="Refresh"
+                name={translate('common.refresh')}
                 loading={isSeriesQueryFetching}
                 keybinding="R"
               />
@@ -99,7 +106,7 @@ const ReleaseManagement = () => {
                 id="includeVariations"
                 isChecked={includeVariations}
                 onChange={handleFilterChange}
-                label="Include Variations"
+                label={translate('utilities.common.includeVariations')}
                 labelRight
               />
 
@@ -107,7 +114,7 @@ const ReleaseManagement = () => {
                 id="onlyFinishedSeries"
                 isChecked={onlyFinishedSeries}
                 onChange={handleFilterChange}
-                label="Only Finished Series"
+                label={translate('utilities.common.onlyFinishedSeries')}
                 labelRight
               />
 
@@ -115,7 +122,7 @@ const ReleaseManagement = () => {
                 <MenuButton
                   onClick={toggleAllSelected}
                   icon={allSelected ? mdiCloseCircleOutline : mdiCheckboxMarkedCircleOutline}
-                  name={allSelected ? 'Unselect All' : 'Select All'}
+                  name={allSelected ? translate('utilities.common.unselectAll') : translate('common.selectAll')}
                   highlightType="primary"
                 />
               )}
@@ -127,10 +134,10 @@ const ReleaseManagement = () => {
               disabled={!autoDeleteMode && seriesCount === 0}
               onClick={toggleAutoDeleteMode}
             >
-              {autoDeleteMode ? 'Cancel' : (
+              {autoDeleteMode ? translate('common.cancel') : (
                 <>
                   <Icon path={mdiTrashCanOutline} size={0.8333} />
-                  Auto Delete
+                  {translate('utilities.releaseManagement.autoDelete')}
                 </>
               )}
             </Button>
@@ -139,7 +146,7 @@ const ReleaseManagement = () => {
               buttonType="secondary"
               className="p-3"
               onClick={toggleSettingsModal}
-              tooltip="Settings"
+              tooltip={translate('shell.nav.settings')}
             >
               <Icon path={mdiCog} size={0.8333} />
             </Button>
@@ -152,7 +159,7 @@ const ReleaseManagement = () => {
                 onClick={togglePreviewModal}
               >
                 <Icon path={mdiTrashCanOutline} size={0.8333} />
-                Delete
+                {translate('common.delete')}
               </Button>
             )}
           </div>

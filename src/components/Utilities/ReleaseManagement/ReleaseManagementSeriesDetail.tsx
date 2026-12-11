@@ -14,6 +14,7 @@ import Checkbox from '@/components/Input/Checkbox';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
 import ShokoIcon from '@/components/ShokoIcon';
 import ReleaseManagementPreviewModal from '@/components/Utilities/ReleaseManagement/ReleaseManagementPreviewModal';
+import { translate } from '@/core/i18n';
 import { useReleaseManagementSeriesDetailQuery } from '@/core/react-query/release-management/queries';
 import { useSeriesQuery } from '@/core/react-query/series/queries';
 import toast from '@/core/toast';
@@ -39,7 +40,7 @@ const Title = (
   return (
     <div className="flex min-w-0 grow items-center gap-x-2">
       <div onClick={() => navigate(-1)} className="shrink-0 cursor-pointer text-panel-text-primary">
-        Release Management
+        {translate('shell.utilities.releaseManagement')}
       </div>
       <Icon path={mdiChevronRight} size={1} />
       <div
@@ -73,7 +74,7 @@ const Title = (
 
         {isAiring && (
           <Badge className="bg-panel-text-warning text-button-primary-text">
-            Airing
+            {translate('utilities.common.airing')}
           </Badge>
         )}
       </div>
@@ -136,7 +137,7 @@ const ReleaseManagementSeriesDetail = () => {
     return (
       <>
         <title>
-          Release Management | Shoko
+          {`${translate('shell.utilities.releaseManagement')} | Shoko`}
         </title>
         <div className="flex grow items-center justify-center">
           <Icon path={mdiLoading} size={4} spin className="text-panel-text-primary" />
@@ -148,7 +149,7 @@ const ReleaseManagementSeriesDetail = () => {
   return (
     <>
       <title>
-        {`${series.Name} | Release Management | Shoko`}
+        {`${series.Name} | ${translate('shell.utilities.releaseManagement')} | Shoko`}
       </title>
       <ShokoPanel
         title={
@@ -166,10 +167,12 @@ const ReleaseManagementSeriesDetail = () => {
               id="includeVariations"
               isChecked={includeVariations}
               onChange={handleFilterChange}
-              label="Include Variations"
+              label={translate('utilities.common.includeVariations')}
               labelRight
               disabled={activeTab === 'mixmatch'}
-              tooltip={activeTab === 'mixmatch' ? 'Variations are always included for Mix & Match' : ''}
+              tooltip={activeTab === 'mixmatch'
+                ? translate('utilities.releaseManagement.variationsAlwaysIncluded')
+                : ''}
             />
           </div>
 
@@ -177,10 +180,10 @@ const ReleaseManagementSeriesDetail = () => {
             buttonType="secondary"
             className="flex items-center gap-x-1 px-4 py-3"
             onClick={toggleManageVariationsModal}
-            tooltip="Multi-select files to mark or unmark as variations"
+            tooltip={translate('utilities.releaseManagement.manageVariationsTooltip')}
           >
             <Icon path={mdiFlagOutline} size={0.8333} />
-            Manage Variations
+            {translate('utilities.releaseManagement.manageVariations')}
           </Button>
 
           <Button
@@ -190,7 +193,7 @@ const ReleaseManagementSeriesDetail = () => {
             disabled={isDeleteDisabled}
           >
             <Icon path={mdiTrashCanOutline} size={0.8333} />
-            Delete
+            {translate('common.delete')}
           </Button>
         </div>
       </ShokoPanel>
@@ -207,7 +210,7 @@ const ReleaseManagementSeriesDetail = () => {
             to={`?tab=candidates&includeVariations=${includeVariations}`}
             replace
           >
-            Candidates
+            {translate('utilities.releaseManagement.tabs.candidates')}
           </Link>
           <Link
             type="button"
@@ -220,7 +223,7 @@ const ReleaseManagementSeriesDetail = () => {
             to={`?tab=mixmatch&includeVariations=${includeVariations}`}
             replace
           >
-            Mix &amp; Match
+            {translate('utilities.releaseManagement.tabs.mixAndMatch')}
           </Link>
         </div>
 

@@ -5,6 +5,7 @@ import { flatMap, map } from 'lodash';
 
 import Button from '@/components/Input/Button';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import useToggleModalKeybinds from '@/hooks/useToggleModalKeybinds';
 
 import DuplicatesInfo from './DuplicatesInfo';
@@ -40,7 +41,7 @@ const Footer = ({ count, index, onChange, onClose }: FooterProps) => (
       </Button>
     </div>
     <Button buttonType="secondary" buttonSize="normal" onClick={onClose}>
-      Close
+      {translate('common.close')}
     </Button>
   </div>
 );
@@ -61,7 +62,7 @@ const DuplicateFilesModal = (props: Props) => {
       show={show}
       size="xl"
       onRequestClose={onClose}
-      header="Duplicate Files"
+      header={translate('shell.utilities.duplicateFiles')}
       subHeader={subheader && <div className="text-sm opacity-65">{subheader}</div>}
       footer={
         <Footer

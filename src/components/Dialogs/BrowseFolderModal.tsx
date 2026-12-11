@@ -1,6 +1,7 @@
 import Button from '@/components/Input/Button';
 import ModalPanel from '@/components/Panels/ModalPanel';
 import TreeView from '@/components/TreeView/TreeView';
+import { translate } from '@/core/i18n';
 import { setSelectedNode, setStatus } from '@/core/slices/modals/browseFolder';
 import { useDispatch, useSelector } from '@/core/store';
 
@@ -28,7 +29,7 @@ const BrowseFolderModal = ({ onSelect }: Props) => {
     <ModalPanel
       show={status}
       onRequestClose={() => handleClose()}
-      header="Select Managed Folder"
+      header={translate('dialogs.browseFolder.title')}
       size="sm"
       overlayClassName="!z-[90]"
     >
@@ -36,8 +37,12 @@ const BrowseFolderModal = ({ onSelect }: Props) => {
         <TreeView />
       </div>
       <div className="flex justify-end gap-x-3 font-semibold">
-        <Button onClick={handleClose} buttonType="secondary" className="px-6 py-2">Cancel</Button>
-        <Button onClick={handleSelect} buttonType="primary" className="px-6 py-2">Select</Button>
+        <Button onClick={handleClose} buttonType="secondary" className="px-6 py-2">
+          {translate('common.cancel')}
+        </Button>
+        <Button onClick={handleSelect} buttonType="primary" className="px-6 py-2">
+          {translate('common.select')}
+        </Button>
       </div>
     </ModalPanel>
   );

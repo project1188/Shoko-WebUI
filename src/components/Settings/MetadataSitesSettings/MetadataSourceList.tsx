@@ -7,6 +7,7 @@ import Checkbox from '@/components/Input/Checkbox';
 import InputSmall from '@/components/Input/InputSmall';
 import MetadataImageSettings from '@/components/Settings/MetadataSitesSettings/MetadataImageSettings';
 import MetadataSourceSettings from '@/components/Settings/MetadataSitesSettings/MetadataSourceSettings';
+import { translate } from '@/core/i18n';
 import { getMetadataSources, isSameKey } from '@/core/react-query/metadata/helpers';
 import { useMetadataLinkSourcesQuery, useMetadataProvidersQuery } from '@/core/react-query/metadata/queries';
 
@@ -23,7 +24,7 @@ const MatchLookAheadInput = (
   { id, onChange, value }: { id: string, value: number, onChange: (value: number) => void },
 ) => (
   <div className="flex items-center justify-between">
-    Match Episodes Airing Within (Days)
+    {translate('settings.metadata.matchEpisodesAiringWithin')}
     <InputSmall
       id={id}
       value={value}
@@ -79,8 +80,8 @@ const MetadataSourceList = ({ metadataDraft, newSettings, setMetadataDraft, setN
     <>
       <div className="flex flex-col gap-y-6">
         <div className="flex flex-col gap-y-1">
-          <div className="font-semibold">Source Defaults</div>
-          <div className="text-sm opacity-65">For every source without options of its own.</div>
+          <div className="font-semibold">{translate('settings.metadata.sourceDefaults')}</div>
+          <div className="text-sm opacity-65">{translate('settings.metadata.sourceDefaultsDescription')}</div>
         </div>
         <div className="flex flex-col gap-y-1">
           <MatchLookAheadInput
@@ -107,7 +108,7 @@ const MetadataSourceList = ({ metadataDraft, newSettings, setMetadataDraft, setN
       )}
       {providersQuery.isSuccess && sources.length === 0 && (
         <>
-          <div className="opacity-65">No metadata provider is registered.</div>
+          <div className="opacity-65">{translate('settings.metadata.noMetadataProvider')}</div>
           <div className="border-b border-panel-border" />
         </>
       )}
@@ -125,7 +126,7 @@ const MetadataSourceList = ({ metadataDraft, newSettings, setMetadataDraft, setN
               <div className="flex flex-col gap-y-1">
                 <Checkbox
                   justify
-                  label="Use Own Episode Matching Window"
+                  label={translate('settings.metadata.useOwnEpisodeMatchingWindow')}
                   id={`metadata-${summary.source}-own-match-look-ahead`}
                   isChecked={ownLookAhead !== null}
                   onChange={event =>
@@ -147,7 +148,7 @@ const MetadataSourceList = ({ metadataDraft, newSettings, setMetadataDraft, setN
                 <div className="flex flex-col gap-y-1">
                   <Checkbox
                     justify
-                    label="Use Own Image Options"
+                    label={translate('settings.metadata.useOwnImageOptions')}
                     id={`metadata-${summary.source}-own-images`}
                     isChecked={ownImages !== null}
                     onChange={event =>

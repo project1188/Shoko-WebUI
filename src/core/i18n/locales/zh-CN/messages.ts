@@ -1,6 +1,44 @@
 import type { MessagesKey } from '@/core/i18n/locales/en/messages';
 import type { TranslationValue } from '@/core/i18n/types';
 
-const zhMessages: Record<MessagesKey, TranslationValue> = {};
+const zhMessages: Record<MessagesKey, TranslationValue> = {
+  'messages.avdump.installFailed': 'AVDump 安装失败！',
+  'messages.group.created': '已创建新合集！',
+  'messages.group.filesRelocated': '合集文件已重命名/移动！',
+  'messages.group.moved': '已将系列移动到新合集！',
+  'messages.group.updated': '合集已更新！',
+  'messages.image.deleted': '图片已删除。',
+  'messages.image.deleteFailed': '删除图片失败。',
+  'messages.image.type.backdrop': '背景图',
+  'messages.image.type.banner': '横幅',
+  'messages.image.type.disc': '光盘',
+  'messages.image.type.logo': '标志',
+  'messages.image.type.none': '图片',
+  'messages.image.type.primary': '海报',
+  'messages.metadata.nothingToExportMessage': '没有交叉引用匹配所选选项。',
+  'messages.metadata.nothingToExportTitle': '没有可导出的内容',
+  'messages.series.anidbRefreshQueued': 'AniDB 刷新已加入队列！',
+  'messages.series.filesRelocated': '系列文件已重命名/移动！',
+  'messages.series.nameUpdated': '名称更新成功！',
+  'messages.series.nameUpdateFailed': '名称无法更新！',
+  'messages.series.rehashQueued': '系列文件重新哈希已加入队列！',
+  'messages.series.rescanQueued': '系列文件重新扫描已加入队列！',
+  'messages.series.tmdbAutoSearchQueued': 'TMDB 自动搜索已加入队列！',
+  'messages.series.tmdbImagesQueued': 'TMDB 图片下载已加入队列！',
+  'messages.series.tmdbRefreshQueued': 'TMDB 刷新已加入队列！',
+  'messages.series.unwatched': '剧集已标记为未观看！',
+  'messages.series.unwatchFailed': '标记剧集为未观看失败！',
+  'messages.series.voted': '投票成功！',
+  'messages.series.voteFailed': '投票失败！',
+  'messages.series.watched': '剧集已标记为已观看！',
+  'messages.series.watchFailed': '标记剧集为已观看失败！',
+  'messages.signalr.connectionError': 'SignalR 连接错误！',
+  'messages.signalr.connectionFailed': '无法建立 SignalR 连接！',
+  'messages.signalr.connectionLost': 'SignalR 连接已断开！',
+  'messages.signalr.connectionRestored': 'SignalR 连接已恢复！',
+  'messages.signalr.reconnectFailed': 'SignalR 连接无法重新建立！',
+  'messages.signalr.reconnectFailedMessage': '请检查服务器是否正在运行，并在其启动后刷新页面',
+  'messages.signalr.reconnecting': '正在尝试重新连接...',
+};
 
 export default zhMessages;

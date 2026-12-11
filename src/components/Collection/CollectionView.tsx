@@ -11,6 +11,7 @@ import { debounce } from 'lodash';
 import { listItemSize, posterItemSize } from '@/components/Collection/constants';
 import ListViewItem from '@/components/Collection/ListViewItem';
 import PosterViewItem from '@/components/Collection/PosterViewItem';
+import { translate } from '@/core/i18n';
 
 import type { CollectionGroupType } from '@/core/types/api/collection';
 import type { SeriesType } from '@/core/types/api/series';
@@ -89,7 +90,7 @@ const CollectionView = (props: Props) => {
         <div className="flex w-full justify-center" ref={gridContainerRef}>
           {isFetching
             ? <Icon path={mdiLoading} size={3} className="text-panel-text-primary" spin />
-            : 'No series/groups available!'}
+            : translate('collection.view.empty')}
         </div>
       </div>
     );

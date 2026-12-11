@@ -5,6 +5,7 @@ import cx from 'classnames';
 
 import Button from '@/components/Input/Button';
 import TransitionDiv from '@/components/TransitionDiv';
+import { translate } from '@/core/i18n';
 import { setSaved as setFirstRunSaved } from '@/core/slices/firstrun';
 import { useDispatch } from '@/core/store';
 import useFirstRunSettingsContext from '@/hooks/useFirstRunSettingsContext';
@@ -66,13 +67,10 @@ const MetadataSources = () => {
     <>
       <title>First Run &gt; Metadata Sources | Shoko</title>
       <TransitionDiv className="flex max-w-152 flex-col justify-center gap-y-6 overflow-y-auto">
-        <div className="text-xl font-semibold">Metadata Sources</div>
-        <div className="text-justify">
-          Shoko gets the metadata for the series in your collection from AniDB and from the sources its plugins add. We
-          highly recommend that you review the settings for each source and configure them to meet your preferences.
-        </div>
+        <div className="text-xl font-semibold">{translate('firstRun.step.metadataSources')}</div>
+        <div className="text-justify">{translate('firstRun.metadataSources.description')}</div>
         <div className="flex items-center gap-x-2 pb-3 text-xl font-semibold">
-          <div>Recently Imported</div>
+          <div>{translate('firstRun.metadataSources.recentlyImported')}</div>
           <Icon path={mdiChevronRight} size={1} />
           <TabButton
             active={activeTab === 'anidb'}
@@ -85,7 +83,7 @@ const MetadataSources = () => {
             active={activeTab === 'metadata'}
             setActiveTab={setActiveTab}
             tabKey="metadata"
-            title="Metadata"
+            title={translate('firstRun.metadataSources.tabMetadata')}
           />
         </div>
         <div className="flex h-80 shrink flex-col overflow-y-auto pr-8">

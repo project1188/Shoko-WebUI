@@ -11,6 +11,7 @@ import Button from '@/components/Input/Button';
 import { buttonSizeClasses, buttonTypeClasses } from '@/components/Input/Button.utils';
 import Checkbox from '@/components/Input/Checkbox';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useImportMetadataCrossReferencesMutation } from '@/core/react-query/metadata/mutations';
 import toast from '@/core/toast';
 import useToggleModalKeybinds from '@/hooks/useToggleModalKeybinds';
@@ -35,9 +36,8 @@ const defaultOptions: Record<ImportOptionKeyType, boolean> = {
 const getOptionDetails = (sourceName: string): { key: ImportOptionKeyType, label: string, description: string }[] => [
   {
     key: 'removeExisting',
-    label: 'Remove Existing',
-    description:
-      'Remove existing movie and episode links for any AniDB episode in the file that are not part of the file.',
+    label: translate('dialogs.metadataImport.removeExisting.label'),
+    description: translate('dialogs.metadataImport.removeExisting.description'),
   },
   {
     key: 'addMissingMovies',
@@ -61,7 +61,7 @@ const MetadataImportModal = ({ onClose, show, source, sourceName }: Props) => {
   const selectFile = (selectedFile?: File) => {
     if (!selectedFile) return;
     if (!selectedFile.name.toLowerCase().endsWith('.csv')) {
-      toast.error('Only CSV files are supported.');
+      toast.error(translate('dialogs.metadataImport.onlyCsv'));
       return;
     }
     setFile(selectedFile);
@@ -101,7 +101,7 @@ const MetadataImportModal = ({ onClose, show, source, sourceName }: Props) => {
       footer={
         <div className="flex justify-end gap-x-3">
           <Button buttonType="secondary" buttonSize="normal" onClick={onClose} disabled={isPending}>
-            Cancel
+            {translate('common.cancel')}
           </Button>
           <Button
             buttonType="primary"
@@ -110,14 +110,15 @@ const MetadataImportModal = ({ onClose, show, source, sourceName }: Props) => {
             disabled={!file || isPending}
             loading={isPending}
           >
-            Import
+            {translate('common.import')}
           </Button>
         </div>
       }
     >
       <div>
-        Add AniDB to {sourceName}{' '}
-        links from a CSV file exported by Shoko. Links you have verified are never downgraded to automatic links.
+        {translate('dialogs.metadataImport.descriptionPrefix')}
+        {sourceName}
+        {translate('dialogs.metadataImport.descriptionSuffix')}
       </div>
 
       <div
@@ -140,7 +141,7 @@ const MetadataImportModal = ({ onClose, show, source, sourceName }: Props) => {
               {file.name} — {prettyBytes(file.size)}
             </div>
           )
-          : <div className="font-semibold">Drag &amp; drop a CSV file here</div>}
+          : <div className="font-semibold">{translate('dialogs.metadataImport.dropHint')}</div>}
 
         <label
           className={cx(
@@ -150,7 +151,7 @@ const MetadataImportModal = ({ onClose, show, source, sourceName }: Props) => {
             isPending ? 'cursor-default opacity-65' : 'cursor-pointer hover:bg-button-primary-hover',
           )}
         >
-          {file ? 'Change File' : 'Browse'}
+          {translate(file ? 'dialogs.metadataImport.changeFile' : 'dialogs.metadataImport.browse')}
           <input
             type="file"
             accept=".csv,text/csv"
@@ -162,7 +163,7 @@ const MetadataImportModal = ({ onClose, show, source, sourceName }: Props) => {
       </div>
 
       <div className="flex flex-col gap-y-2">
-        <div className="font-semibold">Options</div>
+        <div className="font-semibold">{translate('common.options')}</div>
         {getOptionDetails(sourceName).map(({ description, key, label }) => (
           <div key={key} className="flex flex-col gap-y-1">
             <Checkbox

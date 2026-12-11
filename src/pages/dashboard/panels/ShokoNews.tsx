@@ -3,6 +3,7 @@ import { Icon } from '@mdi/react';
 import cx from 'classnames';
 
 import ShokoPanel from '@/components/Panels/ShokoPanel';
+import { translate } from '@/core/i18n';
 import { useShokoNewsQuery } from '@/core/react-query/external/queries';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import { useSelector } from '@/core/store';
@@ -23,7 +24,9 @@ const NewsRow = ({ item }: { item: DashboardNewsType }) => {
     <div className="flex flex-col gap-y-1" key={item.meta.title}>
       <div className={cx('flex justify-between gap-x-4 font-semibold', shokoNewsPostsCount > 4 && ('mr-4'))}>
         <p>{item.meta.date}</p>
-        {newNewsCheck(item.meta.date) && <p className="text-panel-text-important">New!</p>}
+        {newNewsCheck(item.meta.date) && (
+          <p className="text-panel-text-important">{translate('dashboard.shokoNews.new')}</p>
+        )}
       </div>
       <a
         href={newsUrl}
@@ -45,7 +48,11 @@ const ShokoNews = () => {
   const { shokoNewsPostsCount } = useSettingsQuery().data.WebUI_Settings.dashboard;
 
   return (
-    <ShokoPanel title="Shoko News" isFetching={newsQuery.isPending} editMode={layoutEditMode}>
+    <ShokoPanel
+      title={translate('dashboard.shokoNews.title')}
+      isFetching={newsQuery.isPending}
+      editMode={layoutEditMode}
+    >
       <div className="mr-3 flex flex-col gap-y-4">
         {newsQuery.data?.slice(0, shokoNewsPostsCount).map(item => <NewsRow item={item} key={item.meta.title} />)}
       </div>

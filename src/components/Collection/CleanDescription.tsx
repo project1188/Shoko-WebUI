@@ -1,6 +1,7 @@
 import cx from 'classnames';
 import { trim } from 'lodash';
 
+import { translate } from '@/core/i18n';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 
 // The question marks are there because people can't spell...
@@ -72,7 +73,12 @@ const CleanDescription = ({ altText, className, text }: Props) => {
 
   // Fallback to alt text if modified text is empty
   if (modifiedText === '') {
-    return <CleanDescription className={className} text={altText ?? 'Description Not Available.'} />;
+    return (
+      <CleanDescription
+        className={className}
+        text={altText ?? translate('collection.cleanDescription.notAvailable')}
+      />
+    );
   }
 
   return <div className={cx(className, 'pr-4 text-base whitespace-pre-line')}>{modifiedText}</div>;

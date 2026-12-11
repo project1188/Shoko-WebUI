@@ -1,6 +1,7 @@
 import { produce } from 'immer';
 
 import Checkbox from '@/components/Input/Checkbox';
+import { translate } from '@/core/i18n';
 
 import type { SettingsContextType } from '@/core/types/context';
 
@@ -17,7 +18,7 @@ const MetadataSearchSettings = ({ newSettings, setNewSettings }: Props) => {
   return (
     <Checkbox
       justify
-      label="Include Restricted in Search"
+      label={translate('settings.metadata.includeRestricted')}
       id="metadata-include-restricted"
       isChecked={newSettings.WebUI_Settings.collection.metadata.includeRestricted}
       onChange={event => handleIncludeRestrictedChange(event.target.checked)}

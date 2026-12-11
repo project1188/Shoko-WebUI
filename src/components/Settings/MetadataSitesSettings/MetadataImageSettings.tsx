@@ -6,6 +6,7 @@ import LanguagesModal from '@/components/Dialogs/LanguagesModal';
 import Checkbox from '@/components/Input/Checkbox';
 import InputSmall from '@/components/Input/InputSmall';
 import LanguageOrderList from '@/components/Settings/LanguageOrderList';
+import { translate } from '@/core/i18n';
 
 import type { SettingsMetadataImageType } from '@/core/types/api/settings';
 
@@ -83,12 +84,12 @@ const MetadataImageSettings = ({ id, onChange, settings }: Props) => {
         </div>
       ))}
       <LanguageOrderList
-        label="Image Languages"
+        label={translate('settings.metadata.imageLanguages')}
         order={settings.ImageLanguageOrder}
         onAddLanguage={() => setShowLanguagesModal(true)}
         onOrderChange={languages => update('ImageLanguageOrder', languages)}
         noLanguageOption
-        emptyStateMessage="No image language preference set. Images in all languages will be downloaded."
+        emptyStateMessage={translate('settings.metadata.imageLanguagesEmpty')}
       />
       <LanguagesModal
         type={showLanguagesModal ? 'Image' : null}

@@ -6,6 +6,7 @@ import DnDList from '@/components/DnDList/DnDList';
 import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import InsetPanel from '@/components/Panels/InsetPanel';
+import { translate } from '@/core/i18n';
 import { useReleaseInfoProvidersQuery } from '@/core/react-query/release-info/queries';
 import { showProviderInfo } from '@/core/slices/modals/providerInfo';
 import { reorderProvider, toggleProvider } from '@/core/slices/settings/release';
@@ -44,12 +45,12 @@ const ReleaseSettings = () => {
 
   return (
     <div className="flex flex-col gap-y-6">
-      <div className="flex items-center font-semibold">Release Provider Options</div>
+      <div className="flex items-center font-semibold">{translate('settings.release.providerOptions')}</div>
 
       <div className="flex flex-col gap-y-2">
         <div className="flex items-center">
-          Auto-Linking Release Providers&nbsp;
-          <span className="text-xs opacity-65">(Drag to Reorder)</span>
+          {translate('settings.release.autoLinkProviders')}&nbsp;
+          <span className="text-xs opacity-65">{translate('common.dragToReorder')}</span>
         </div>
 
         <InsetPanel className="flex min-h-10 p-4">
@@ -93,14 +94,14 @@ const ReleaseSettings = () => {
           </DnDList>
         </InsetPanel>
         <div className="text-sm text-panel-text opacity-65">
-          Enabled auto-search release providers in the automated linking process, in priority order.
+          {translate('settings.release.autoLinkDescription')}
         </div>
       </div>
 
       <div className="flex flex-col gap-y-2">
         <div className="flex items-center">
-          Manual Linking Release Providers&nbsp;
-          <span className="text-xs opacity-65">(Drag to Reorder)</span>
+          {translate('settings.release.manualLinkProviders')}&nbsp;
+          <span className="text-xs opacity-65">{translate('common.dragToReorder')}</span>
         </div>
 
         <InsetPanel className="flex min-h-10 p-4">
@@ -144,7 +145,7 @@ const ReleaseSettings = () => {
           </DnDList>
         </InsetPanel>
         <div className="text-sm text-panel-text opacity-65">
-          Enabled auto-search release providers in the manual linking process, in priority order.
+          {translate('settings.release.manualLinkDescription')}
         </div>
       </div>
     </div>

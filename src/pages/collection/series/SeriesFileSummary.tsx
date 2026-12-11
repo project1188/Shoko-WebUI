@@ -7,6 +7,7 @@ import FileMissingEpisodes from '@/components/Collection/Files/FilesMissingEpiso
 import FileOverview from '@/components/Collection/Files/FilesOverview';
 import FilesSummaryGroups from '@/components/Collection/Files/FilesSummaryGroup';
 import MultiStateButton from '@/components/Input/MultiStateButton';
+import { translate } from '@/core/i18n';
 import { useSeriesFileSummaryQuery } from '@/core/react-query/webui/queries';
 
 import type { SeriesContextType } from '@/components/Collection/constants';
@@ -26,8 +27,8 @@ type FileSelectionHeaderProps = {
 const FilesSelectionHeader = ({ fileSummary, mode, setMode }: FileSelectionHeaderProps) => (
   <div className="flex h-24.5 items-center justify-between rounded-lg border border-panel-border bg-panel-background-transparent px-6 py-4">
     <div className="flex gap-x-2 text-xl font-semibold">
-      {mode}
-      &nbsp;Files |
+      {translate(mode === 'Series' ? 'series.files.seriesFiles' : 'series.files.missingFiles')}
+      &nbsp;|
       {mode === 'Series'
         ? (
           <>

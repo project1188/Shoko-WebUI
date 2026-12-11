@@ -4,6 +4,7 @@ import Button from '@/components/Input/Button';
 import Input from '@/components/Input/Input';
 import Select from '@/components/Input/Select';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import {
   useCreateRelocationPresetMutation,
   useUpdateRelocationPresetMutation,
@@ -48,7 +49,7 @@ const PresetModal = (props: Props) => {
         Name: presetName,
       }, {
         onSuccess: onClose,
-        onError: () => toast.error('Error while renaming preset!'),
+        onError: () => toast.error(translate('renamer.toast.presetRenameFailed')),
       });
       return;
     }
@@ -61,7 +62,7 @@ const PresetModal = (props: Props) => {
         toast.success('Preset created successfully!', `Name: "${newPreset.Name}"`);
         onClose();
       },
-      onError: () => toast.error('Error while creating preset!'),
+      onError: () => toast.error(translate('renamer.toast.presetCreateFailed')),
     });
   };
 
@@ -69,11 +70,11 @@ const PresetModal = (props: Props) => {
     <ModalPanel
       show={show}
       onRequestClose={onClose}
-      header={rename ? 'Rename Preset' : 'Create Preset'}
+      header={rename ? translate('renamer.preset.rename') : translate('renamer.preset.create')}
       size="sm"
     >
       <Select
-        label="Provider"
+        label={translate('renamer.preset.provider')}
         id="provider"
         value={selectedProvider}
         onChange={event => setPickedProvider(event.target.value)}
@@ -87,7 +88,7 @@ const PresetModal = (props: Props) => {
 
         {providers?.length === 0 && (
           <option key="na" value="na">
-            No providers found!
+            {translate('renamer.preset.noProviders')}
           </option>
         )}
 
@@ -101,13 +102,15 @@ const PresetModal = (props: Props) => {
       <Input
         id="preset-name"
         type="text"
-        label="Preset Name"
+        label={translate('renamer.preset.name')}
         value={presetName}
         onChange={event => setPresetName(event.target.value)}
       />
 
       <div className="flex justify-end gap-x-3 font-semibold">
-        <Button onClick={onClose} buttonType="secondary" className="px-6 py-2">Cancel</Button>
+        <Button onClick={onClose} buttonType="secondary" className="px-6 py-2">
+          {translate('common.cancel')}
+        </Button>
         <Button
           onClick={handleSave}
           buttonType="primary"
@@ -115,7 +118,7 @@ const PresetModal = (props: Props) => {
           loading={isUpdatePresetPending || isCreatePresetPending}
           disabled={!presetName || selectedProvider === 'na'}
         >
-          Save
+          {translate('common.save')}
         </Button>
       </div>
     </ModalPanel>

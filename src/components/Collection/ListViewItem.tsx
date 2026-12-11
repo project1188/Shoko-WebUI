@@ -17,6 +17,7 @@ import BackgroundImagePlaceholderDiv from '@/components/BackgroundImagePlacehold
 import { listItemSize } from '@/components/Collection/constants';
 import TagButton from '@/components/Collection/TagButton';
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { useSeriesTagsQuery } from '@/core/react-query/series/queries';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import { dayjs, formatDate, formatThousand, getPartialDateEnd } from '@/core/util';
@@ -101,6 +102,9 @@ const ListViewItem = ({ groupExtras, isSeries = false, isSidebarOpen, item }: Pr
   const routeLink = useRouteLink(item);
   const editSeriesModalCallback = useEditSeriesCallback(item);
   const editGroupModalCallback = useEditGroupCallback(item);
+  const editTooltip = (isSeries || item.Size === 1)
+    ? translate('collection.list.editSeries')
+    : translate('collection.list.editGroup');
 
   return (
     <div
@@ -121,7 +125,7 @@ const ListViewItem = ({ groupExtras, isSeries = false, isSidebarOpen, item }: Pr
               <Button
                 className="pointer-events-auto h-fit"
                 onClick={(isSeries || item.Size === 1) ? editSeriesModalCallback : editGroupModalCallback}
-                tooltip={(isSeries || item.Size === 1) ? 'Edit Series' : 'Edit Group'}
+                tooltip={editTooltip}
               >
                 <Icon path={mdiPencilCircleOutline} size="2rem" />
               </Button>
@@ -129,7 +133,7 @@ const ListViewItem = ({ groupExtras, isSeries = false, isSidebarOpen, item }: Pr
             {showGroupIndicator && groupCount > 1 && (
               <div className="absolute bottom-0 left-0 flex w-full justify-center rounded-bl-md bg-panel-background-overlay py-1.5 text-sm font-semibold opacity-100 transition-opacity group-hover:opacity-0">
                 {groupCount}
-                &nbsp;Series
+                &nbsp;{translate('collection.countLabel.series')}
               </div>
             )}
           </BackgroundImagePlaceholderDiv>
@@ -159,11 +163,11 @@ const ListViewItem = ({ groupExtras, isSeries = false, isSidebarOpen, item }: Pr
                   <div className="flex items-center gap-x-2 align-middle">
                     <Icon path={mdiCalendarMonthOutline} size={1} />
                     <span className="text-sm font-semibold">
-                      {airDate ? formatDate(airDate, 'MMMM Do, YYYY') : 'Unknown'}
+                      {airDate ? formatDate(airDate, 'MMMM Do, YYYY') : translate('common.unknown')}
                       {airDate !== endDate && (
                         <>
                           &nbsp;-&nbsp;
-                          {endDate ? formatDate(endDate, 'MMMM Do, YYYY') : 'Current'}
+                          {endDate ? formatDate(endDate, 'MMMM Do, YYYY') : translate('collection.list.current')}
                         </>
                       )}
                     </span>
@@ -171,7 +175,7 @@ const ListViewItem = ({ groupExtras, isSeries = false, isSidebarOpen, item }: Pr
                   {isSeriesOngoing && (
                     <div className="flex items-center gap-x-2 align-middle">
                       <Icon path={mdiTelevisionAmbientLight} size={1} />
-                      <span className="text-sm font-semibold">Ongoing Series</span>
+                      <span className="text-sm font-semibold">{translate('collection.list.ongoingSeries')}</span>
                     </div>
                   )}
                 </>

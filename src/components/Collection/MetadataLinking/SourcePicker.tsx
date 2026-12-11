@@ -3,6 +3,7 @@ import { Icon } from '@mdi/react';
 import cx from 'classnames';
 
 import MetadataSourceIcon from '@/components/Collection/MetadataSourceIcon';
+import { translate } from '@/core/i18n';
 import { isSameKey, isSearchableSource } from '@/core/react-query/metadata/helpers';
 
 import type { MetadataLinkSourceType } from '@/core/types/api/metadata';
@@ -18,11 +19,13 @@ type Props = {
 };
 
 const getHint = (item: MetadataLinkSourceType, isLinked: boolean) => {
-  if (!item.Status.IsConfigured) return 'not configured';
-  if (item.Status.IsPaused) return 'paused';
-  if (isLinked) return 'already linked';
-  if (item.IsSeriesEnabled && item.IsMovieEnabled) return 'series and movies';
-  return item.IsMovieEnabled ? 'movies only' : 'series only';
+  if (!item.Status.IsConfigured) return translate('metadata.linking.source.notConfigured');
+  if (item.Status.IsPaused) return translate('metadata.linking.source.paused');
+  if (isLinked) return translate('metadata.linking.source.alreadyLinked');
+  if (item.IsSeriesEnabled && item.IsMovieEnabled) return translate('metadata.linking.source.seriesAndMovies');
+  return item.IsMovieEnabled
+    ? translate('metadata.linking.source.moviesOnly')
+    : translate('metadata.linking.source.seriesOnly');
 };
 
 /** The list of sources to link a series to, shown before one is picked. */
@@ -33,7 +36,7 @@ const SourcePicker = ({ isLoading, linkedIds, onPick, sources }: Props) => {
   return (
     <div className="flex flex-col gap-y-2">
       <div className="rounded-lg border border-panel-border bg-panel-background-alt p-4 font-semibold">
-        Link to a source
+        {translate('metadata.linking.sourcePickerTitle')}
       </div>
       <div className="flex flex-col gap-y-1 rounded-lg border border-panel-border bg-panel-input p-2">
         {isLoading && (
@@ -42,7 +45,7 @@ const SourcePicker = ({ isLoading, linkedIds, onPick, sources }: Props) => {
           </div>
         )}
         {!isLoading && sources.length === 0 && (
-          <div className="p-2 opacity-65">No source can be linked to right now.</div>
+          <div className="p-2 opacity-65">{translate('metadata.linking.noSourceAvailable')}</div>
         )}
         {!isLoading && sources.map((item) => {
           // Searching a source that is not configured or paused is refused, so it cannot be picked.

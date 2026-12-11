@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 
+import { translate } from '@/core/i18n';
 import { useEpisodeAniDBQuery } from '@/core/react-query/episode/queries';
 import { useSeriesAniDBQuery } from '@/core/react-query/series/queries';
 import { getAnidbAnimeLink, getAnidbEpisodeLink } from '@/core/util';
@@ -19,7 +20,7 @@ const CrossReference = ({ xref }: { xref: ReleaseCrossReferenceType }) => {
 
   return (
     <span className="text-sm font-semibold">
-      {episodeQuery.isLoading && <span>Loading...</span>}
+      {episodeQuery.isLoading && <span>{translate('common.loading')}</span>}
       {episodeQuery.isSuccess && (
         <>
           <span className="text-panel-text-important">
@@ -41,7 +42,7 @@ const CrossReference = ({ xref }: { xref: ReleaseCrossReferenceType }) => {
           </span>
           &nbsp;-&nbsp;
           <span className="opacity-65">
-            &lt;unknown&gt;
+            {translate('common.unknownName')}
           </span>
         </>
       )}
@@ -69,7 +70,7 @@ const CrossReference = ({ xref }: { xref: ReleaseCrossReferenceType }) => {
       {xref.AnidbAnimeID && (
         <>
           &nbsp;|&nbsp;
-          {animeQuery.isLoading && <span>Loading...</span>}
+          {animeQuery.isLoading && <span>{translate('common.loading')}</span>}
           {animeQuery.isSuccess && (
             <>
               <span>
@@ -90,7 +91,7 @@ const CrossReference = ({ xref }: { xref: ReleaseCrossReferenceType }) => {
           )}
           {animeQuery.isError && (
             <span className="opacity-65">
-              &lt;unknown&gt;
+              {translate('common.unknownName')}
             </span>
           )}
           &nbsp;

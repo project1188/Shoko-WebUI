@@ -2,6 +2,7 @@ import { mdiLoading } from '@mdi/js';
 import { Icon } from '@mdi/react';
 
 import DynamicSection from '@/components/Dynamic/DynamicSection';
+import { translate } from '@/core/i18n';
 import { useConfigurationSchemaQuery } from '@/core/react-query/configuration/queries';
 
 type Props = {
@@ -26,7 +27,7 @@ const DynamicForm = ({ configuration, configurationId, hideCodeBlocks, hideHeade
   if (schemaQuery.isError || !schemaQuery.data) {
     return (
       <div className="flex grow items-center justify-center py-16 text-panel-text-important">
-        Failed to load configuration schema.
+        {translate('generic.dynamicForm.schemaLoadFailed')}
       </div>
     );
   }
@@ -38,7 +39,7 @@ const DynamicForm = ({ configuration, configurationId, hideCodeBlocks, hideHeade
     return (
       <div className="flex grow items-center justify-center py-16 text-panel-text-important">
         {/* TODO: DynamicTab */}
-        Unsupported section type: tab
+        {translate('generic.dynamicForm.unsupportedTab')}
       </div>
     );
   }

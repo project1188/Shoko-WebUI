@@ -6,6 +6,7 @@ import cx from 'classnames';
 import ConfirmationPromptModal from '@/components/Dialogs/ConfirmationPromptModal';
 import Button from '@/components/Input/Button';
 import { formatFolderPath } from '@/components/Utilities/constants';
+import { translate } from '@/core/i18n';
 import { useDeleteFileLocationMutation } from '@/core/react-query/file/mutations';
 import { invalidateQueries } from '@/core/react-query/queryClient';
 import { extractFileNameFromPath } from '@/core/util';
@@ -48,7 +49,7 @@ const DuplicatesInfo = ({ file, location }: Props) => {
           isDeleted && 'opacity-65',
         )}
         data-tooltip-id="tooltip"
-        data-tooltip-content={isDeleted ? 'This file location is deleted' : ''}
+        data-tooltip-content={isDeleted ? translate('utilities.duplicateFiles.locationDeleted') : ''}
         data-tooltip-place="top"
       >
         <div className="flex items-center justify-between">
@@ -71,7 +72,7 @@ const DuplicatesInfo = ({ file, location }: Props) => {
               buttonType="danger"
               buttonSize="small"
               onClick={() => setConfirmDelete(true)}
-              tooltip={isDeleted ? '' : 'Delete'}
+              tooltip={isDeleted ? '' : translate('common.delete')}
               disabled={isDeleted}
             >
               <Icon path={mdiTrashCanOutline} size={1} />
@@ -84,11 +85,11 @@ const DuplicatesInfo = ({ file, location }: Props) => {
         onConfirm={handleDelete}
         onClose={() => setConfirmDelete(false)}
         show={confirmDelete}
-        title="Delete file location"
+        title={translate('utilities.duplicateFiles.deleteLocationTitle')}
         confirmButtonType="danger"
-        confirmText="Delete"
+        confirmText={translate('common.delete')}
       >
-        Do you want to delete the following file location?
+        {translate('utilities.duplicateFiles.deleteLocationPrompt')}
         <div className="flex flex-col gap-1">
           <div className="text-sm opacity-65">
             {formatFolderPath(folderName, relativePath)}

@@ -3,6 +3,7 @@ import { mdiClose, mdiEyeOffOutline, mdiEyeOutline, mdiUndo } from '@mdi/js';
 import { useToggle } from 'usehooks-ts';
 
 import Input from '@/components/Input/Input';
+import { translate } from '@/core/i18n';
 
 import type { EndIcon } from '@/components/Input/Input';
 
@@ -38,21 +39,29 @@ const PasswordField = ({ id, label, onChange, value }: Props) => {
   const hasTyped = typedValue !== '';
 
   let placeholder = '';
-  if (isUnchanged) placeholder = 'Unchanged (hidden)';
-  else if (storedMask && !hasTyped) placeholder = 'Cleared when saved';
+  if (isUnchanged) placeholder = translate('generic.passwordField.unchanged');
+  else if (storedMask && !hasTyped) placeholder = translate('generic.passwordField.cleared');
 
   const endIcons: EndIcon[] = [];
   if (hasTyped) {
     endIcons.push({
       icon: showPassword ? mdiEyeOffOutline : mdiEyeOutline,
       onClick: toggleShowPassword,
-      tooltip: showPassword ? 'Hide' : 'Show',
+      tooltip: showPassword ? translate('common.hide') : translate('common.show'),
     });
   }
   if (isUnchanged) {
-    endIcons.push({ icon: mdiClose, onClick: () => onChange(''), tooltip: 'Clear the stored value' });
+    endIcons.push({
+      icon: mdiClose,
+      onClick: () => onChange(''),
+      tooltip: translate('generic.passwordField.clearStored'),
+    });
   } else if (storedMask) {
-    endIcons.push({ icon: mdiUndo, onClick: () => onChange(storedMask), tooltip: 'Keep the stored value' });
+    endIcons.push({
+      icon: mdiUndo,
+      onClick: () => onChange(storedMask),
+      tooltip: translate('generic.passwordField.keepStored'),
+    });
   }
 
   return (

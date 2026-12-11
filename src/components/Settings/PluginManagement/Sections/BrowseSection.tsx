@@ -9,6 +9,7 @@ import { Badge } from '@/components/Badge';
 import Button from '@/components/Input/Button';
 import InsetPanel from '@/components/Panels/InsetPanel';
 import PluginInstallModal from '@/components/Settings/PluginManagement/Dialogs/PluginInstallModal';
+import { translate } from '@/core/i18n';
 import { usePluginPackageManifestsQuery } from '@/core/react-query/plugin-package/queries';
 import { formatDate } from '@/core/util';
 
@@ -31,16 +32,16 @@ const Version = ({ manifest, version }: { manifest: PackageManifestInfoType, ver
         <div className="flex grow font-semibold">
           {version.Version}&nbsp;
           <span className="opacity-65">{version.Channel === 'Dev' && '(Dev)'}</span>
-          <span className="opacity-65">{!isCompatible && ' [Incompatible]'}</span>
+          <span className="opacity-65">{!isCompatible && ` [${translate('plugins.management.incompatible')}]`}</span>
           {version.IsInstalled && (
             <Badge className="ml-2 bg-panel-text-important text-button-primary-text">
-              Installed
+              {translate('plugins.browse.installed')}
             </Badge>
           )}
         </div>
 
         <div className="opacity-65">
-          Released: &nbsp;
+          {translate('plugins.browse.released')} &nbsp;
           {formatDate(version.ReleasedAt, 'MMMM Do, YYYY')}
         </div>
 
@@ -49,9 +50,9 @@ const Version = ({ manifest, version }: { manifest: PackageManifestInfoType, ver
           buttonSize="small"
           onClick={toggleInstallModal}
           disabled={cannotInstall}
-          tooltip={!isCompatible ? 'Incompatible' : ''}
+          tooltip={!isCompatible ? translate('plugins.management.incompatible') : ''}
         >
-          Install
+          {translate('common.install')}
         </Button>
       </div>
 
@@ -116,7 +117,7 @@ const Package = ({ plugin }: { plugin: PackageManifestInfoType }) => {
       {oldVersions.length > 0 && (
         <>
           <Button className="-mt-2 flex justify-center text-panel-text-primary" onClick={toggleOlderVersions}>
-            {`${showOlderVersions ? 'Hide' : 'Show'} older versions`}
+            {translate(showOlderVersions ? 'plugins.browse.hideOlder' : 'plugins.browse.showOlder')}
           </Button>
 
           <AnimateHeight
@@ -150,9 +151,9 @@ const BrowseSection = ({ query }: Props) => {
   if (manifestsQuery.isError) {
     return (
       <InsetPanel className="flex flex-col gap-y-2 p-6">
-        <div className="text-lg font-semibold">Catalog unavailable</div>
+        <div className="text-lg font-semibold">{translate('plugins.browse.catalogUnavailable')}</div>
         <div className="opacity-65">
-          The plugin catalog could not be loaded.
+          {translate('plugins.browse.loadFailed')}
         </div>
       </InsetPanel>
     );

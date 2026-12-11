@@ -7,6 +7,7 @@ import { useDebounceValue } from 'usehooks-ts';
 import Button from '@/components/Input/Button';
 import IconButton from '@/components/Input/IconButton';
 import Input from '@/components/Input/Input';
+import { translate } from '@/core/i18n';
 import { toServerSearch } from '@/core/react-query/logging/helpers';
 import { useLogsDownloadMutation } from '@/core/react-query/logging/mutations';
 import { useLogsQuery } from '@/core/react-query/logging/queries';
@@ -56,18 +57,18 @@ const LogsPage = () => {
       levels: activeLevels,
       search: toServerSearch(debouncedSearch),
     }, {
-      onError: () => toast.error('Failed to download logs.'),
+      onError: () => toast.error(translate('logs.download.failed')),
     });
   };
 
   return (
     <>
-      <title>Logs | Shoko</title>
+      <title>{translate('logs.pageTitle')}</title>
       <div className="flex grow flex-col gap-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-panel-border bg-panel-background p-6">
           <div className="flex flex-col">
             <div className="text-xl font-semibold">
-              Logs
+              {translate('logs.title')}
             </div>
             <div className="text-sm opacity-65">
               {filtersActive
@@ -92,7 +93,7 @@ const LogsPage = () => {
             <Input
               id="search"
               type="text"
-              placeholder="Search..."
+              placeholder={translate('common.searchEllipsis')}
               startIcon={mdiMagnify}
               value={search}
               onChange={event => setSearch(event.target.value)}
@@ -104,7 +105,7 @@ const LogsPage = () => {
               buttonSize="normal"
               disabled={!filtersActive}
               onClick={clearFilters}
-              tooltip="Clear filters"
+              tooltip={translate('common.clearFilters')}
             />
             <IconButton
               icon={mdiDownload}
@@ -112,7 +113,7 @@ const LogsPage = () => {
               buttonSize="normal"
               loading={isDownloading}
               onClick={handleDownload}
-              tooltip="Download logs"
+              tooltip={translate('logs.download.tooltip')}
             />
             <IconButton
               icon={mdiArrowVerticalLock}
@@ -121,7 +122,7 @@ const LogsPage = () => {
               disabled={filtersActive}
               className={cx(scrollToBottom ? 'text-panel-icon-action' : 'text-panel-text!')}
               onClick={() => setScrollToBottom(prev => !prev)}
-              tooltip={`${scrollToBottom ? 'Disable' : 'Enable'} scroll to bottom`}
+              tooltip={translate(scrollToBottom ? 'logs.scrollToBottom.disable' : 'logs.scrollToBottom.enable')}
             />
           </div>
         </div>

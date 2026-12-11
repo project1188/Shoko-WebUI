@@ -7,6 +7,7 @@ import { useToggle } from 'usehooks-ts';
 
 import ShokoIcon from '@/components/ShokoIcon';
 import UtilitiesTable from '@/components/Utilities/UtilitiesTable';
+import { translate } from '@/core/i18n';
 import { useDuplicateFilesQuery, useDuplicateFilesSeriesQuery } from '@/core/react-query/duplicate-files/queries';
 import { useMissingEpisodesQuery, useMissingEpisodesSeriesQuery } from '@/core/react-query/missing-episodes/queries';
 import { resetQueries } from '@/core/react-query/queryClient';
@@ -34,7 +35,7 @@ const seriesColumns: UtilityHeaderType<ReleaseManagementSeriesType>[] = [
           target="_blank"
           rel="noreferrer noopener"
           className="cursor-pointer text-panel-text-primary"
-          aria-label="Open AniDB series page"
+          aria-label={translate('utilities.common.openAnidbSeriesPage')}
           onClick={event =>
             event.stopPropagation()}
         >
@@ -92,7 +93,7 @@ const episodeNameColumn: UtilityHeaderType<EpisodeType> = {
         target="_blank"
         rel="noreferrer noopener"
         className="cursor-pointer text-panel-text-primary"
-        aria-label="Open AniDB episode page"
+        aria-label={translate('utilities.common.openAnidbEpisodePage')}
         onClick={event => event.stopPropagation()}
       >
         <div className="flex items-center gap-x-2 font-semibold text-panel-text-primary">
@@ -257,9 +258,8 @@ const UtilitySeriesList = (
 
           {seriesQuery.isSuccess && seriesCount === 0 && (
             <div className="flex grow items-center justify-center text-lg font-semibold">
-              No series with
-              {type === 'DuplicateFiles' && ' duplicate files!'}
-              {type === 'MissingEpisodes' && ' missing episodes!'}
+              {type === 'DuplicateFiles' && translate('utilities.common.noSeriesWithDuplicateFiles')}
+              {type === 'MissingEpisodes' && translate('utilities.common.noSeriesWithMissingEpisodes')}
             </div>
           )}
 
@@ -278,8 +278,9 @@ const UtilitySeriesList = (
         </div>
 
         <div className="flex w-1/2 overflow-y-auto rounded-md border border-panel-border bg-panel-background p-6">
-          {(!seriesQuery.isSuccess
-            || selectedSeries === 0) && <div className="m-auto text-lg font-semibold">Select series to populate</div>}
+          {(!seriesQuery.isSuccess || selectedSeries === 0) && (
+            <div className="m-auto text-lg font-semibold">{translate('utilities.common.selectSeriesToPopulate')}</div>
+          )}
 
           {seriesQuery.isSuccess && (
             <>
@@ -306,14 +307,12 @@ const UtilitySeriesList = (
               {selectedSeries > 0 && episodesQuery.isSuccess && episodeCount === 0 && (
                 <div className="flex grow items-center justify-center">
                   {type !== 'MissingEpisodes'
-                    ? (
-                      <>
-                        All&nbsp;
-                        {type === 'DuplicateFiles' ? 'duplicates' : 'multiples'}
-                        &nbsp;cleared!
-                      </>
+                    ? translate(
+                      type === 'DuplicateFiles'
+                        ? 'utilities.common.allDuplicatesCleared'
+                        : 'utilities.common.allMultiplesCleared',
                     )
-                    : 'No missing episodes for this series!'}
+                    : translate('utilities.common.noMissingEpisodesForSeries')}
                 </div>
               )}
             </>

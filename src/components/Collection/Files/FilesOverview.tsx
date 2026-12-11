@@ -2,6 +2,7 @@ import { Fragment, useMemo } from 'react';
 import prettyBytes from 'pretty-bytes';
 
 import ShokoPanel from '@/components/Panels/ShokoPanel';
+import { translate } from '@/core/i18n';
 
 import type { EpisodeTypeValues } from '@/core/types/api/episode';
 import type { WebuiSeriesFileSummaryOverview, WebuiSeriesFileSummarySourceCount } from '@/core/types/api/webui';
@@ -17,7 +18,7 @@ const FileTypeSummary = ({ sources, type }: FileTypeSummaryProps) => {
     <div className="flex flex-col gap-y-1">
       <span className="font-bold">
         {type}
-        s&nbsp;
+        &nbsp;
         {sourceMap.length > 1
           && (
             <span className="opacity-65">
@@ -48,7 +49,7 @@ const FileOverview = ({ overview }: Props) => {
     const groupSet = new Set();
     overview?.ReleaseGroups.forEach(groupName => groupSet.add(groupName));
 
-    return (groupSet.size === 0) ? 'N/A' : [...groupSet].join(', ');
+    return (groupSet.size === 0) ? translate('common.notAvailable') : [...groupSet].join(', ');
   }, [overview?.ReleaseGroups]);
 
   const fileTypeSummaries = useMemo(() => (
@@ -56,7 +57,7 @@ const FileOverview = ({ overview }: Props) => {
   ), [overview?.SourcesByType]);
   return (
     <ShokoPanel
-      title="Files Overview"
+      title={translate('series.files.overview')}
       className="w-100 shrink-0 grow"
       contentClassName="gap-y-6"
       transparent
@@ -65,11 +66,11 @@ const FileOverview = ({ overview }: Props) => {
     >
       {fileTypeSummaries}
       <div className="flex flex-col gap-y-1">
-        <span className="font-bold">Total File Size</span>
+        <span className="font-bold">{translate('series.files.totalSize')}</span>
         {prettyBytes(overview?.TotalFileSize ?? 0, { binary: true })}
       </div>
       <div className="flex flex-col gap-y-1">
-        <span className="font-bold">Groups</span>
+        <span className="font-bold">{translate('series.files.groups')}</span>
         {releaseGroups}
       </div>
     </ShokoPanel>

@@ -21,6 +21,7 @@ import ItemCount from '@/components/Utilities/ItemCount';
 import AddSeriesModal from '@/components/Utilities/SeriesWithoutFiles/AddSeriesModal';
 import MenuButton from '@/components/Utilities/Unrecognized/MenuButton';
 import UtilitiesTable from '@/components/Utilities/UtilitiesTable';
+import { translate } from '@/core/i18n';
 import { invalidateQueries } from '@/core/react-query/queryClient';
 import { useDeleteSeriesMutation } from '@/core/react-query/series/mutations';
 import { useSeriesWithoutFilesInfiniteQuery } from '@/core/react-query/series/queries';
@@ -60,7 +61,7 @@ const columns: UtilityHeaderType<SeriesType>[] = [
           target="_blank"
           rel="noreferrer noopener"
           className="flex gap-x-1 font-semibold"
-          aria-label="Open AniDB series page"
+          aria-label={translate('utilities.common.openAnidbSeriesPage')}
           onClick={event =>
             event.stopPropagation()}
         >
@@ -116,20 +117,20 @@ const Menu = (props: { selectedRows: SeriesType[], setSelectedRows: Updater<Reco
               invalidateQueries(['series', 'without-files']);
             }}
             icon={mdiRefresh}
-            name="Refresh"
+            name={translate('common.refresh')}
           />
         </TransitionDiv>
         <TransitionDiv className="absolute flex grow gap-x-4" show={selectedRows.length !== 0}>
           <MenuButton
             onClick={() => handleDeleteSeries()}
             icon={mdiMinusCircleOutline}
-            name="Delete"
+            name={translate('common.delete')}
             highlightType="danger"
           />
           <MenuButton
             onClick={() => setSelectedRows([])}
             icon={mdiCloseCircleOutline}
-            name="Cancel Selection"
+            name={translate('common.cancelSelection')}
             highlightType="primary"
           />
         </TransitionDiv>
@@ -141,7 +142,7 @@ const Menu = (props: { selectedRows: SeriesType[], setSelectedRows: Updater<Reco
         onClick={toggleAddSeriesModal}
       >
         <Icon path={mdiPlusCircleOutline} size={1} />
-        Add Series
+        {translate('utilities.seriesWithoutFiles.addSeries')}
       </Button>
       <AddSeriesModal show={showAddSeriesModal} onClose={toggleAddSeriesModal} />
     </>
@@ -164,17 +165,23 @@ const SeriesWithoutFilesUtility = () => {
 
   return (
     <>
-      <title>Series Without Files | Shoko</title>
+      <title>{`${translate('shell.utilities.seriesWithoutFiles')} | Shoko`}</title>
       <div className="flex grow flex-col gap-y-6">
         <div>
           <ShokoPanel
-            title="Series Without Files"
-            options={<ItemCount count={seriesCount} selected={selectedRows?.length} suffix="Series" />}
+            title={translate('shell.utilities.seriesWithoutFiles')}
+            options={
+              <ItemCount
+                count={seriesCount}
+                selected={selectedRows?.length}
+                suffix={translate('utilities.common.seriesSuffix')}
+              />
+            }
           >
             <div className="flex items-center gap-x-3">
               <Input
                 type="text"
-                placeholder="Search..."
+                placeholder={translate('common.searchEllipsis')}
                 startIcon={mdiMagnify}
                 id="search"
                 value={search}
@@ -194,7 +201,9 @@ const SeriesWithoutFilesUtility = () => {
           )}
 
           {!seriesQuery.isPending && seriesCount === 0 && (
-            <div className="flex grow items-center justify-center font-semibold">No series without files!</div>
+            <div className="flex grow items-center justify-center font-semibold">
+              {translate('utilities.seriesWithoutFiles.empty')}
+            </div>
           )}
 
           {seriesQuery.isSuccess && seriesCount > 0 && (

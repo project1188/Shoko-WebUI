@@ -18,6 +18,7 @@ import EditReleaseInfoModal from '@/components/Utilities/LinkFilesWithProvider/E
 import LinkCard from '@/components/Utilities/LinkFilesWithProvider/LinkCard';
 import Menu from '@/components/Utilities/LinkFilesWithProvider/Menu';
 import TitleOptions from '@/components/Utilities/LinkFilesWithProvider/TitleOptions';
+import { translate } from '@/core/i18n';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import toast from '@/core/toast';
 import { handleShiftSelect } from '@/core/util';
@@ -308,7 +309,7 @@ const LinkFilesWithProviders = () => {
     <>
       <TransitionDiv className="flex size-full grow flex-col">
         <ShokoPanel
-          title="Link With Providers"
+          title={translate('linking.title')}
           options={<TitleOptions links={links} selectedCount={selectedRows.length} />}
         >
           <div className="flex items-center gap-x-3">
@@ -330,7 +331,7 @@ const LinkFilesWithProviders = () => {
                 disabled={!initialized}
                 keybinding="Esc"
               >
-                Cancel
+                {translate('common.cancel')}
               </Button>
               <Button
                 onClick={handleSubmit}
@@ -339,7 +340,7 @@ const LinkFilesWithProviders = () => {
                 disabled={!allSubmitted && !canSubmit}
                 keybinding="Enter"
               >
-                {allSubmitted ? 'Done' : 'Submit Pending'}
+                {allSubmitted ? translate('common.done') : translate('linking.submitPending')}
               </Button>
             </div>
           </div>
@@ -397,11 +398,11 @@ const LinkFilesWithProviders = () => {
         onConfirm={navigateBack}
         onClose={() => setConfirmCancel(false)}
         show={confirmCancel}
-        title="Abort linking"
-        cancelText="No"
-        confirmText="Yes"
+        title={translate('linking.abort.title')}
+        cancelText={translate('common.no')}
+        confirmText={translate('common.yes')}
       >
-        Are you sure you want to abort the linking with unsubmitted changes?
+        {translate('linking.abort.message')}
       </ConfirmationPromptModal>
 
       <EditReleaseInfoModal

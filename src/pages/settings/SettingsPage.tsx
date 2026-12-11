@@ -9,6 +9,7 @@ import { groupBy, isEmpty, isEqual, map } from 'lodash';
 import { useDebounceValue } from 'usehooks-ts';
 
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 import { emptyMetadataDraft, isMetadataDraftEmpty, saveMetadataDraft } from '@/core/react-query/metadata/draft';
 import { usePluginPagesQuery } from '@/core/react-query/plugin/queries';
 import { usePatchSettingsMutation } from '@/core/react-query/settings/mutations';
@@ -92,8 +93,8 @@ const SettingsPage = () => {
     }
 
     toastId.current = toast.info(
-      'Unsaved Changes for Core Settings',
-      'Please save before leaving the settings.',
+      translate('settings.page.unsavedChangesTitle'),
+      translate('settings.page.unsavedChangesMessage'),
       { autoClose: false, position: 'top-right' },
       true,
     );
@@ -169,16 +170,16 @@ const SettingsPage = () => {
   const validateAndSave = () => {
     if (!isHttpServerUrlValid()) {
       toast.error(
-        'Invalid HTTP Server URL',
+        translate('settings.page.invalidServerUrlTitle'),
         <div className="flex flex-col gap-y-4">
-          {'It must be in the following format: {scheme}://{address}:{port}'}
+          {translate('settings.page.invalidServerUrlFormat')}
           <div>
-            Scheme: `http` or `https`
+            {translate('settings.page.invalidServerUrlScheme')}
             <br />
-            Port: optional
+            {translate('settings.page.invalidServerUrlPort')}
             <br />
           </div>
-          <span>eg., http://api.anidb.net:9001</span>
+          <span>{translate('settings.page.invalidServerUrlExample')}</span>
         </div>,
       );
 
@@ -201,7 +202,7 @@ const SettingsPage = () => {
       <div className="relative top-0 z-10 flex w-87.5 flex-col gap-y-4 rounded-lg border border-panel-border bg-panel-background-transparent p-6 font-semibold">
         <div className="sticky top-6">
           <div className="mb-8 text-center text-xl">
-            Core Settings
+            {translate('settings.page.title')}
           </div>
           <div className="flex flex-col items-center gap-y-2">
             {items.map(item => (
@@ -217,7 +218,7 @@ const SettingsPage = () => {
             ))}
             {!isEmpty(pluginGroups) && (
               <div className="mt-6 w-full border-t border-panel-border pt-6">
-                <div className="mb-4 text-center text-lg">Plugins</div>
+                <div className="mb-4 text-center text-lg">{translate('settings.page.plugins')}</div>
                 {map(pluginGroups, (group, groupId) => (
                   <div className="mb-4 flex flex-col gap-y-2" key={groupId}>
                     <div className="px-2 text-center text-sm text-panel-text-primary opacity-60">
@@ -293,7 +294,7 @@ const SettingsPage = () => {
                     buttonType="secondary"
                     buttonSize="normal"
                   >
-                    Cancel
+                    {translate('common.cancel')}
                   </Button>
                   <Button
                     onClick={validateAndSave}
@@ -302,7 +303,7 @@ const SettingsPage = () => {
                     loading={settingsPatchPending || isProviderSavePending}
                     disabled={!unsavedChanges}
                   >
-                    Save
+                    {translate('common.save')}
                   </Button>
                 </div>
               )}

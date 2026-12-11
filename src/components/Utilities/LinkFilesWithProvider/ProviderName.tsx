@@ -1,3 +1,4 @@
+import { translate } from '@/core/i18n';
 import { isUserEdited } from '@/core/utilities/releaseInfoHelpers';
 
 import type { ManualLinkType } from '@/core/types/utilities/link-files-with-providers';
@@ -56,7 +57,7 @@ const ProviderName = ({ link }: Props) => {
             {editedByUser && (
               <>
                 &nbsp;
-                <span className="opacity-65">(Edited by User)</span>
+                <span className="opacity-65">({translate('linking.editedByUser')})</span>
               </>
             )}
           </span>

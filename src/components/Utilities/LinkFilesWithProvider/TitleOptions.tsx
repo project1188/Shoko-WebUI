@@ -1,5 +1,7 @@
 import { countBy } from 'lodash';
 
+import { translate } from '@/core/i18n';
+
 import type { LinkStateType, ManualLinkType } from '@/core/types/utilities/link-files-with-providers';
 
 const TitleOptions = ({ links, selectedCount }: { links: ManualLinkType[], selectedCount: number }) => {
@@ -18,21 +20,21 @@ const TitleOptions = ({ links, selectedCount }: { links: ManualLinkType[], selec
           <div className="text-panel-text-important">
             {submittedCount + pendingCount}
           </div>
-          &nbsp;Submitted&nbsp;|&nbsp;
+          &nbsp;{translate('linking.submitted')}&nbsp;|&nbsp;
         </>
       )}
       <div className="text-panel-text-important">
         {links.length}
       </div>
       &nbsp;
-      {links.length === 1 ? 'File' : 'Files'}
+      {translate(links.length === 1 ? 'common.file' : 'common.files')}
       {selectedCount > 0 && (
         <>
           &nbsp;|&nbsp;
           <div className="text-panel-text-important">
             {selectedCount}
           </div>
-          &nbsp;Selected
+          &nbsp;{translate('common.selected')}
         </>
       )}
     </div>

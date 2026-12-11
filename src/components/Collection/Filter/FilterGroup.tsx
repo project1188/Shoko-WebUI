@@ -10,6 +10,7 @@ import FilterLeaf from '@/components/Collection/Filter/FilterLeaf';
 import NotToggle from '@/components/Collection/Filter/NotToggle';
 import UnsupportedCondition from '@/components/Collection/Filter/UnsupportedCondition';
 import Select from '@/components/Input/Select';
+import { translate } from '@/core/i18n';
 import { addGroup, removeNode, setGroupOperator, setNegate } from '@/core/slices/collection';
 import { useDispatch } from '@/core/store';
 
@@ -47,8 +48,8 @@ const FilterGroup = ({ catalog, isRoot = false, node }: Props) => {
           <div className="flex items-center gap-x-2">
             <NotToggle negate={node.negate} onToggle={toggleNegate} />
             <Select id={`${node.id}-operator`} value={node.operator} onChange={changeOperator}>
-              <option value="And">Match All of the following</option>
-              <option value="Or">Match Any of the following</option>
+              <option value="And">{translate('filter.group.matchAll')}</option>
+              <option value="Or">{translate('filter.group.matchAny')}</option>
             </Select>
           </div>
           {!isRoot && (
@@ -58,7 +59,7 @@ const FilterGroup = ({ catalog, isRoot = false, node }: Props) => {
                 path={mdiMinusCircleOutline}
                 size={1}
                 data-tooltip-id="tooltip"
-                data-tooltip-content="Remove Group"
+                data-tooltip-content={translate('filter.group.removeGroup')}
                 data-tooltip-delay-show={500}
               />
             </div>
@@ -84,14 +85,14 @@ const FilterGroup = ({ catalog, isRoot = false, node }: Props) => {
           onClick={() => setShowAddCondition(true)}
         >
           <Icon path={mdiFilterPlusOutline} size={0.85} />
-          Add condition
+          {translate('filter.group.addCondition')}
         </div>
         <div
           className="flex cursor-pointer items-center gap-x-2 font-semibold text-panel-text-primary"
           onClick={addSubGroup}
         >
           <Icon path={mdiPlusCircleMultipleOutline} size={0.75} />
-          Add group
+          {translate('filter.group.addGroup')}
         </div>
       </div>
 

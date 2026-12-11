@@ -7,6 +7,7 @@ import Checkbox from '@/components/Input/Checkbox';
 import Input from '@/components/Input/Input';
 import ModalPanel from '@/components/Panels/ModalPanel';
 import Events from '@/core/events';
+import { translate } from '@/core/i18n';
 import { useAddUserMutation, useChangePasswordMutation } from '@/core/react-query/user/mutations';
 import { useCurrentUserQuery } from '@/core/react-query/user/queries';
 import { useDispatch } from '@/core/store';
@@ -53,28 +54,28 @@ const AddUserModal = (props: AddUserModalProps) => {
       updatePassword({ userId, Password: password1, RevokeAPIKeys: logoutOthers }, {
         onSuccess() {
           if (currentUserQuery.data?.ID === userId && logoutOthers) {
-            toast.success('Password changed successfully!', 'You will be logged out in 5 seconds!', {
+            toast.success(translate('plugins.users.passwordChanged'), translate('plugins.users.logoutSoon'), {
               autoClose: 5000,
             });
             setTimeout(() => {
               dispatch({ type: Events.AUTH_LOGOUT });
             }, 6000);
-          } else toast.success('Password changed successfully!');
+          } else toast.success(translate('plugins.users.passwordChanged'));
           onClose();
         },
         onError(error) {
-          toast.error('Failed to update password for user!');
+          toast.error(translate('plugins.users.passwordChangeFailed'));
           console.error(error);
         },
       });
     } else {
       addUser({ Username: username, Password: password1 }, {
         onSuccess() {
-          toast.success('User has been added successfully!');
+          toast.success(translate('plugins.users.added'));
           onClose();
         },
         onError(error) {
-          toast.error('Failed to add user!');
+          toast.error(translate('plugins.users.addFailed'));
           console.error(error);
         },
       });
@@ -96,17 +97,17 @@ const AddUserModal = (props: AddUserModalProps) => {
         setLogoutOthers(false);
       }}
       size="sm"
-      header={isExisting ? 'Change Password' : 'Add User'}
+      header={isExisting ? translate('plugins.users.changePassword') : translate('plugins.users.add')}
     >
       <div className="flex flex-col gap-y-3">
         {!isExisting && (
           <Input
             id="username"
             value={username}
-            label="Username"
+            label={translate('plugins.users.username')}
             type="text"
             autoFocus={!isExisting}
-            placeholder="Username"
+            placeholder={translate('plugins.users.username')}
             onChange={handleUsernameInputChange}
             onKeyUp={handleKeyUp}
             className="w-full"
@@ -115,10 +116,10 @@ const AddUserModal = (props: AddUserModalProps) => {
         <Input
           id="password"
           value={password1}
-          label="Password"
+          label={translate('plugins.users.password')}
           type="password"
           autoFocus={isExisting}
-          placeholder="Password"
+          placeholder={translate('plugins.users.password')}
           onChange={handlePasswordInputChange}
           onKeyUp={handleKeyUp}
           className="w-full"
@@ -126,9 +127,9 @@ const AddUserModal = (props: AddUserModalProps) => {
         <Input
           id="confirm-password"
           value={password2}
-          label="Confirm Password"
+          label={translate('plugins.users.confirmPassword')}
           type="password"
-          placeholder="Confirm Password"
+          placeholder={translate('plugins.users.confirmPassword')}
           onChange={handlePasswordInputChange}
           onKeyUp={handleKeyUp}
           className="w-full"
@@ -137,7 +138,7 @@ const AddUserModal = (props: AddUserModalProps) => {
           <div className="h-8">
             <Checkbox
               justify
-              label="Logout all sessions"
+              label={translate('plugins.users.logoutAllSessions')}
               id="logout-all"
               isChecked={logoutOthers}
               onChange={toggleLogoutOthers}
@@ -147,9 +148,11 @@ const AddUserModal = (props: AddUserModalProps) => {
         )}
       </div>
       <div className="flex justify-end gap-x-3 font-semibold">
-        <Button onClick={onClose} buttonType="secondary" className="px-6 py-2" disabled={isLoading}>Cancel</Button>
+        <Button onClick={onClose} buttonType="secondary" className="px-6 py-2" disabled={isLoading}>
+          {translate('common.cancel')}
+        </Button>
         <Button onClick={handleSave} buttonType="primary" className="px-6 py-2" loading={isLoading} disabled={!canSave}>
-          {isExisting ? 'Save' : 'Add'}
+          {isExisting ? translate('common.save') : translate('common.add')}
         </Button>
       </div>
     </ModalPanel>

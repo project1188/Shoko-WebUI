@@ -5,6 +5,7 @@ import { filter, map } from 'lodash';
 import Button from '@/components/Input/Button';
 import Select from '@/components/Input/Select';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { useFilterExpressionsQuery } from '@/core/react-query/filter/queries';
 import { addLeaf, selectUsedExpressionsInGroup } from '@/core/slices/collection';
 import { useDispatch, useSelector } from '@/core/store';
@@ -40,28 +41,30 @@ const AddCriteriaModal = ({ groupId, onClose, show }: Props) => {
   const changeCriteria = (event: ChangeEvent<HTMLSelectElement>) => setNewCriteria(event.currentTarget.value);
 
   return (
-    <ModalPanel show={show} onRequestClose={onClose} header="Add Condition" size="sm">
+    <ModalPanel show={show} onRequestClose={onClose} header={translate('filter.criteria.addCondition')} size="sm">
       <Select
         id="addCondition"
-        label="Select Condition"
+        label={translate('filter.criteria.selectCondition')}
         value={newCriteria}
         onChange={changeCriteria}
       >
-        <option value="" disabled>--Select Criteria--</option>
+        <option value="" disabled>{translate('filter.criteria.selectCriteriaPlaceholder')}</option>
         {map(unusedCriteria, (item) => {
           const value = item?.Expression;
           return <option key={value} value={value}>{item.Name}</option>;
         })}
       </Select>
       <div className="flex justify-end gap-x-3 font-semibold">
-        <Button onClick={handleClose} buttonType="secondary" className="px-6 py-2">Cancel</Button>
+        <Button onClick={handleClose} buttonType="secondary" className="px-6 py-2">
+          {translate('common.cancel')}
+        </Button>
         <Button
           onClick={handleSave}
           buttonType="primary"
           className="px-6 py-2"
           disabled={!newCriteria}
         >
-          Add Condition
+          {translate('filter.criteria.addCondition')}
         </Button>
       </div>
     </ModalPanel>

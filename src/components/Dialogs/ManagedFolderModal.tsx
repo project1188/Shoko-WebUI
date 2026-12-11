@@ -10,6 +10,7 @@ import Checkbox from '@/components/Input/Checkbox';
 import Input from '@/components/Input/Input';
 import Select from '@/components/Input/Select';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import {
   useCreateManagedFolderMutation,
   useDeleteManagedFolderMutation,
@@ -112,11 +113,11 @@ const ManagedFolderModal = () => {
       skipEvents: removeRecords ? !removeFromMyList : undefined,
     })
       .then(() => {
-        toast.success('Managed folder deleted!');
+        toast.success(translate('settings.managedFolder.deleteSuccess'));
         dispatch(setStatus(false));
       })
       .catch(() => {
-        toast.error('Failed to delete managed folder.');
+        toast.error(translate('settings.managedFolder.deleteFailed'));
       });
   };
 
@@ -124,14 +125,14 @@ const ManagedFolderModal = () => {
     if (edit) {
       updateFolder(managedFolder, {
         onSuccess: () => {
-          toast.success('Managed folder edited!');
+          toast.success(translate('settings.managedFolder.editSuccess'));
           dispatch(setStatus(false));
         },
       });
     } else {
       createFolder(managedFolder, {
         onSuccess: () => {
-          toast.success('Managed folder added!');
+          toast.success(translate('settings.managedFolder.addSuccess'));
           dispatch(setStatus(false));
         },
       });
@@ -147,7 +148,7 @@ const ManagedFolderModal = () => {
         show={status}
         onRequestClose={handleClose}
         onAfterOpen={() => getFolderDetails()}
-        header={edit ? 'Edit Managed Folder' : 'Add New Managed Folder'}
+        header={edit ? translate('settings.managedFolder.editTitle') : translate('settings.managedFolder.addTitle')}
         size="sm"
         noPadding
       >
@@ -156,60 +157,62 @@ const ManagedFolderModal = () => {
             <Input
               id="Name"
               value={managedFolder.Name}
-              label="Name"
+              label={translate('common.name')}
               type="text"
-              placeholder="Folder name"
+              placeholder={translate('settings.managedFolder.namePlaceholder')}
               onChange={handleInputChange}
               className="w-full"
             />
             <Input
               id="Path"
               value={managedFolder.Path}
-              label="Location"
+              label={translate('common.location')}
               type="text"
-              placeholder="Location"
+              placeholder={translate('common.location')}
               onChange={handleInputChange}
               className="w-full"
               endIcons={[{ icon: mdiFolderOpen, onClick: handleBrowse }]}
             />
             <Select
-              label="Drop Type"
+              label={translate('settings.managedFolder.dropType')}
               id="DropFolderType"
               value={managedFolder.DropFolderType ?? 'None'}
               onChange={handleInputChange}
               className="w-full"
             >
-              <option value="None">None</option>
-              <option value="Source">Source</option>
-              <option value="Destination">Destination</option>
-              <option value="Both">Both</option>
+              <option value="None">{translate('common.none')}</option>
+              <option value="Source">{translate('common.source')}</option>
+              <option value="Destination">{translate('settings.managedFolder.dropTypeDestination')}</option>
+              <option value="Both">{translate('settings.managedFolder.dropTypeBoth')}</option>
             </Select>
             <Select
-              label="Watch For New Files"
+              label={translate('settings.managedFolder.watchForNewFiles')}
               id="WatchForNewFiles"
               value={managedFolder.WatchForNewFiles ? 1 : 0}
               onChange={handleInputChange}
               className="w-full"
             >
-              <option value={0}>No</option>
-              <option value={1}>Yes</option>
+              <option value={0}>{translate('common.no')}</option>
+              <option value={1}>{translate('common.yes')}</option>
             </Select>
           </div>
           <div className="rounded-b-lg border-t border-panel-border bg-panel-background-alt p-6">
             <div className="flex justify-end gap-x-3 font-semibold">
               {edit && (
                 <Button onClick={() => setShowDeleteConfirm(true)} buttonType="danger" buttonSize="normal">
-                  Delete
+                  {translate('common.delete')}
                 </Button>
               )}
-              <Button onClick={handleClose} buttonType="secondary" buttonSize="normal">Cancel</Button>
+              <Button onClick={handleClose} buttonType="secondary" buttonSize="normal">
+                {translate('common.cancel')}
+              </Button>
               <Button
                 onClick={handleSave}
                 buttonType="primary"
                 buttonSize="normal"
                 disabled={managedFolder.Name === '' || managedFolder.Path === '' || isLoading}
               >
-                Save
+                {translate('common.save')}
               </Button>
             </div>
           </div>
@@ -219,31 +222,33 @@ const ManagedFolderModal = () => {
         onConfirm={handleDelete}
         onClose={() => setShowDeleteConfirm(false)}
         show={showDeleteConfirm}
-        title="Delete Managed Folder"
+        title={translate('settings.managedFolder.deleteTitle')}
         confirmButtonType={deleteMode === 'remove-records' ? 'danger' : 'primary'}
-        confirmText={deleteMode === 'remove-records' ? 'Delete Records' : 'Remove Folder Only'}
+        confirmText={deleteMode === 'remove-records'
+          ? translate('settings.managedFolder.deleteRecords')
+          : translate('settings.managedFolder.removeFolderOnly')}
       >
         <div>
-          You are about to stop managing&nbsp;
+          {translate('settings.managedFolder.deleteConfirmPrefix')}&nbsp;
           <span className="font-semibold text-panel-text-important">{managedFolder.Name}</span>
-          . Your files on disk aren&apos;t touched. Only what Shoko remembers about them changes.
+          {translate('settings.managedFolder.deleteConfirmSuffix')}
         </div>
 
         <div>
-          <div className="text-sm opacity-65">Location</div>
+          <div className="text-sm opacity-65">{translate('common.location')}</div>
           <div className="break-all text-panel-text-important">{managedFolder.Path}</div>
         </div>
 
         <div className="flex flex-col gap-y-3">
           <DeleteModeOption
-            title="The files only moved"
-            description="Keeps every file record. Pick this for a new drive letter, a renamed path, or a migration, then add the new location so your collection re-links without re-hashing."
+            title={translate('settings.managedFolder.deleteFilesMovedTitle')}
+            description={translate('settings.managedFolder.deleteFilesMovedDescription')}
             isSelected={deleteMode === 'keep-records'}
             onSelect={() => setDeleteMode('keep-records')}
           />
           <DeleteModeOption
-            title="The files are gone for good"
-            description="Shoko forgets every file here: episode matches, watched state, resume position, and stored hashes. Files that also live in another managed folder are kept."
+            title={translate('settings.managedFolder.deleteFilesGoneTitle')}
+            description={translate('settings.managedFolder.deleteFilesGoneDescription')}
             isSelected={deleteMode === 'remove-records'}
             onSelect={() => setDeleteMode('remove-records')}
           />
@@ -251,11 +256,11 @@ const ManagedFolderModal = () => {
 
         {deleteMode === 'keep-records' && (
           <div className="text-sm opacity-65">
-            Changed your mind later? Run&nbsp;
+            {translate('settings.managedFolder.keepRecordsNotePrefix')}&nbsp;
             <span className="font-semibold text-panel-text-important">Remove Missing Files</span>
-            &nbsp;from the Actions menu to clear out records whose files are no longer accessible, or&nbsp;
+            &nbsp;{translate('settings.managedFolder.keepRecordsNoteMiddle')}&nbsp;
             <span className="font-semibold text-panel-text-important">Remove Missing Files (Keep in MyList)</span>
-            &nbsp;to do the same without touching your AniDB MyList.
+            &nbsp;{translate('settings.managedFolder.keepRecordsNoteSuffix')}
           </div>
         )}
 
@@ -265,11 +270,11 @@ const ManagedFolderModal = () => {
               id="remove-from-mylist"
               isChecked={removeFromMyList}
               onChange={event => setRemoveFromMyList(event.target.checked)}
-              label="Also remove these files from your AniDB MyList"
+              label={translate('settings.managedFolder.removeFromMyList')}
               labelRight
             />
             <div className="text-sm opacity-65">
-              This cannot be undone by re-adding the folder. Uncheck it to leave your MyList untouched.
+              {translate('settings.managedFolder.removeFromMyListNote')}
             </div>
           </div>
         )}

@@ -41,6 +41,7 @@ import MenuItem from '@/components/Layout/MenuItem';
 import RestartNotice from '@/components/RestartNotice';
 import ShokoIcon from '@/components/ShokoIcon';
 import Events from '@/core/events';
+import { translate } from '@/core/i18n';
 import { useVersionQuery } from '@/core/react-query/init/queries';
 import { useCheckNetworkConnectivityMutation } from '@/core/react-query/settings/mutations';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
@@ -140,7 +141,13 @@ const TopNav = () => {
             <div className="flex items-center gap-x-2">
               <div className="mr-1 flex size-8 items-center justify-center rounded-full bg-header-user-background text-xl text-header-user-text">
                 {currentUserQuery.data?.Avatar
-                  ? <img src={currentUserQuery.data?.Avatar} alt="avatar" className="size-8 rounded-full" />
+                  ? (
+                    <img
+                      src={currentUserQuery.data?.Avatar}
+                      alt={translate('shell.avatar')}
+                      className="size-8 rounded-full"
+                    />
+                  )
                   : currentUserQuery.data?.Username.charAt(0)}
               </div>
               <span className="text-header-text">{currentUserQuery.data?.Username}</span>
@@ -151,7 +158,7 @@ const TopNav = () => {
                 cx({ 'text-topnav-text-primary': isActive, 'pointer-events-none opacity-65': layoutEditMode })}
               onClick={closeModalsAndSubmenus}
               data-tooltip-id="tooltip"
-              data-tooltip-content="Settings"
+              data-tooltip-content={translate('shell.nav.settings')}
               data-tooltip-place="bottom"
             >
               <Icon
@@ -162,7 +169,7 @@ const TopNav = () => {
             </NavLink>
             <Button
               onClick={handleLogout}
-              tooltip="Log out"
+              tooltip={translate('shell.logOut')}
               tooltipPlace="bottom"
             >
               <Icon
@@ -180,18 +187,18 @@ const TopNav = () => {
                 icon={mdiViewDashboardOutline}
                 onClick={closeModalsAndSubmenus}
                 path="dashboard"
-                text="Dashboard"
+                text={translate('shell.nav.dashboard')}
               />
 
               <LinkMenuItem
                 icon={mdiLayersTripleOutline}
                 onClick={closeModalsAndSubmenus}
                 path="collection"
-                text="Collection"
+                text={translate('shell.nav.collection')}
               />
               <MenuItem
                 id="utilities"
-                text="Utilities"
+                text={translate('shell.nav.utilities')}
                 icon={mdiTools}
                 onClick={() => {
                   closeModalsAndSubmenus(undefined, 'utilities');
@@ -203,11 +210,11 @@ const TopNav = () => {
                 onClick={closeModalsAndSubmenus}
                 icon={mdiTextBoxOutline}
                 path="log"
-                text="Log"
+                text={translate('shell.nav.log')}
               />
               <MenuItem
                 id="actions"
-                text="Actions"
+                text={translate('shell.nav.actions')}
                 icon={mdiFormatListBulletedSquare}
                 onClick={() => {
                   closeModalsAndSubmenus();
@@ -220,7 +227,7 @@ const TopNav = () => {
               {pathname === '/webui/dashboard' && (
                 <MenuItem
                   id="dashboard-settings"
-                  text="Dashboard Settings"
+                  text={translate('shell.dashboardSettings')}
                   icon={mdiViewDashboardEditOutline}
                   onClick={() => {
                     closeModalsAndSubmenus();
@@ -232,7 +239,7 @@ const TopNav = () => {
               {updateCheckIsFetching && (
                 <div className="flex cursor-pointer items-center gap-x-2.5 font-semibold">
                   <Icon path={mdiLoading} size={1} spin className="text-topnav-text-primary" />
-                  Checking for updates
+                  {translate('shell.checkingForUpdates')}
                 </div>
               )}
               {!updateCheckIsFetching && serverUpdateCheckQuery.isSuccess
@@ -243,7 +250,7 @@ const TopNav = () => {
                 >
                   <Icon path={mdiDownloadCircleOutline} size={1} className="text-header-text-important" />
                   <div>
-                    Server Update Available
+                    {translate('shell.serverUpdateAvailable')}
                   </div>
                 </div>
               )}
@@ -255,7 +262,7 @@ const TopNav = () => {
                 >
                   <Icon path={mdiDownloadCircleOutline} size={1} className="text-header-text-important" />
                   <div>
-                    WebUI Update Available
+                    {translate('shell.webuiUpdateAvailable')}
                   </div>
                 </div>
               )}
@@ -280,15 +287,27 @@ const TopNav = () => {
                         className="text-topnav-icon-warning"
                       />
                     )}
-                  No Internet Connection
+                  {translate('shell.noInternetConnection')}
                 </Button>
               )}
               <AniDBBanDetectionItem type="HTTP" banStatus={banStatus.http} />
               <AniDBBanDetectionItem type="UDP" banStatus={banStatus.udp} />
               <div className="flex items-center gap-x-5">
-                <ExternalLinkMenuItem url="https://discord.gg/vpeHDsg" icon={siDiscord.path} name="Discord" />
-                <ExternalLinkMenuItem url={docsUrl} icon={mdiHelpCircleOutline} name="Docs" />
-                <ExternalLinkMenuItem url="https://github.com/ShokoAnime" icon={mdiGithub} name="GitHub" />
+                <ExternalLinkMenuItem
+                  url="https://discord.gg/vpeHDsg"
+                  icon={siDiscord.path}
+                  name={translate('shell.discord')}
+                />
+                <ExternalLinkMenuItem
+                  url={docsUrl}
+                  icon={mdiHelpCircleOutline}
+                  name={translate('shell.docs')}
+                />
+                <ExternalLinkMenuItem
+                  url="https://github.com/ShokoAnime"
+                  icon={mdiGithub}
+                  name={translate('shell.github')}
+                />
               </div>
             </div>
           </div>
@@ -302,43 +321,43 @@ const TopNav = () => {
               icon={mdiFileQuestionOutline}
               onClick={closeModalsAndSubmenus}
               path="utilities/unrecognized"
-              text="Unrecognized Files"
+              text={translate('shell.utilities.unrecognizedFiles')}
             />
             <LinkMenuItem
               icon={mdiFileDocumentMultipleOutline}
               onClick={closeModalsAndSubmenus}
               path="utilities/release-management"
-              text="Release Management"
+              text={translate('shell.utilities.releaseManagement')}
             />
             <LinkMenuItem
               icon={mdiFileDocumentAlertOutline}
               onClick={closeModalsAndSubmenus}
               path="utilities/series-without-files"
-              text="Series Without Files"
+              text={translate('shell.utilities.seriesWithoutFiles')}
             />
             <LinkMenuItem
               icon={mdiFileSearchOutline}
               onClick={closeModalsAndSubmenus}
               path="utilities/file-search"
-              text="File Search"
+              text={translate('shell.utilities.fileSearch')}
             />
             <LinkMenuItem
               icon={mdiFileDocumentEditOutline}
               onClick={closeModalsAndSubmenus}
               path="utilities/renamer"
-              text="Relocate Files"
+              text={translate('shell.utilities.relocateFiles')}
             />
             <LinkMenuItem
               icon={mdiFileDocumentMultipleOutline}
               onClick={closeModalsAndSubmenus}
               path="utilities/duplicate-files"
-              text="Duplicate Files"
+              text={translate('shell.utilities.duplicateFiles')}
             />
             <LinkMenuItem
               icon={mdiFileDocumentRemoveOutline}
               onClick={closeModalsAndSubmenus}
               path="utilities/missing-episodes"
-              text="Missing Episodes"
+              text={translate('shell.utilities.missingEpisodes')}
             />
           </div>
         </AnimateHeight>

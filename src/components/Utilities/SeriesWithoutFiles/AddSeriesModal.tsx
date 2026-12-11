@@ -8,6 +8,7 @@ import { useDebounceValue } from 'usehooks-ts';
 import Button from '@/components/Input/Button';
 import Input from '@/components/Input/Input';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { invalidateQueries } from '@/core/react-query/queryClient';
 import { useRefreshAniDBSeriesMutation } from '@/core/react-query/series/mutations';
 import { useSeriesAniDBSearchQuery } from '@/core/react-query/series/queries';
@@ -34,13 +35,13 @@ const AddSeriesModal = ({ onClose, show }: Props) => {
   const createSeries = (anidbId: number) => {
     refreshSeries({ anidbID: anidbId, immediate: true, createSeriesEntry: true, force: true }, {
       onSuccess: () => {
-        toast.success('Series added successfully!');
+        toast.success(translate('utilities.addSeries.success'));
         invalidateQueries(['series', 'without-files']);
         onClose();
       },
       onError: (error) => {
         console.error(error);
-        toast.error('Failed to add series! Unable to create series entry.');
+        toast.error(translate('utilities.addSeries.failed'));
       },
     });
   };
@@ -50,7 +51,7 @@ const AddSeriesModal = ({ onClose, show }: Props) => {
       show={show}
       onRequestClose={onClose}
       onAfterOpen={() => setSearchText('')}
-      header="Add new series"
+      header={translate('utilities.addSeries.header')}
       size="sm"
       noPadding
     >
@@ -58,8 +59,7 @@ const AddSeriesModal = ({ onClose, show }: Props) => {
         <div className="flex justify-start gap-x-2">
           <Icon className="shrink-0" path={mdiInformationOutline} size={1} />
           <div className="flex">
-            Search for a series using the provided search, then click on a result to create an empty series (without
-            files) in Shoko.
+            {translate('utilities.addSeries.info')}
           </div>
         </div>
         <div className="flex flex-col gap-y-2">
@@ -67,7 +67,7 @@ const AddSeriesModal = ({ onClose, show }: Props) => {
             id="search"
             value={searchText}
             type="text"
-            placeholder="Search..."
+            placeholder={translate('common.searchEllipsis')}
             onChange={event => setSearchText(event.target.value)}
             startIcon={mdiMagnify}
             disabled={isRefreshPending}
@@ -104,7 +104,7 @@ const AddSeriesModal = ({ onClose, show }: Props) => {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-panel-text-primary"
-                            aria-label="Open AniDB series page"
+                            aria-label={translate('utilities.common.openAnidbSeriesPage')}
                             onClick={event => event.stopPropagation()}
                           >
                             <Icon path={mdiOpenInNew} size={0.833} />
@@ -122,7 +122,7 @@ const AddSeriesModal = ({ onClose, show }: Props) => {
             className="flex items-center justify-center"
             onClick={onClose}
           >
-            Cancel
+            {translate('common.cancel')}
           </Button>
         </div>
       </div>

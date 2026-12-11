@@ -2,6 +2,7 @@ import type { SubmitEvent } from 'react';
 
 import Input from '@/components/Input/Input';
 import TransitionDiv from '@/components/TransitionDiv';
+import { translate } from '@/core/i18n';
 import { useSetDefaultUserMutation } from '@/core/react-query/init/mutations';
 import { useDefaultUserQuery } from '@/core/react-query/init/queries';
 import { setSaved as setFirstRunSaved, setUser as setUserState } from '@/core/slices/firstrun';
@@ -26,7 +27,7 @@ const LocalAccount = () => {
     if (event) event.preventDefault();
     createUser(user, {
       onSuccess: () => {
-        toast.success('Account Creation Successful!');
+        toast.success(translate('firstRun.localAccount.createSuccess'));
         dispatch(setUserState(user));
         dispatch(setFirstRunSaved('local-account'));
         navigate('../anidb-account');
@@ -42,26 +43,23 @@ const LocalAccount = () => {
     <>
       <title>First Run &gt; Local Account | Shoko</title>
       <TransitionDiv className="flex max-w-152 flex-col justify-center gap-y-6">
-        <div className="text-xl font-semibold">Creating Your Account</div>
-        <div className="text-justify">
-          To use Shoko, you will need to create an account. This account will allow Shoko to manage links to all
-          supported metadata sites, enabling the synchronization of watch states and collection statuses.
-        </div>
+        <div className="text-xl font-semibold">{translate('firstRun.localAccount.title')}</div>
+        <div className="text-justify">{translate('firstRun.localAccount.description')}</div>
         <form className="flex flex-col" onSubmit={handleSave}>
           <Input
             id="Username"
             value={user.Username}
-            label="Username"
+            label={translate('firstRun.username')}
             type="text"
-            placeholder="Username"
+            placeholder={translate('firstRun.username')}
             onChange={event => setUser({ ...user, Username: event.target.value })}
           />
           <Input
             id="Password"
             value={user.Password}
-            label="Password"
+            label={translate('firstRun.password')}
             type="password"
-            placeholder="Password"
+            placeholder={translate('firstRun.password')}
             onChange={event => setUser({ ...user, Password: event.target.value })}
             className="mt-9"
           />
