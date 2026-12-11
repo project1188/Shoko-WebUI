@@ -70,7 +70,8 @@ This project uses the **React Compiler** (via `@rolldown/plugin-babel`). The com
 - Language persists in `localStorage` under `webui-language`, defaulting to the browser language (`zh*` → `zh-CN`, otherwise `en`). Switching language reloads the page so module-level strings are re-evaluated; `dayjs`'s locale and `<html lang>` follow the active language.
 - Translate user-visible copy only: labels, headings, tooltips, placeholders, aria labels, toasts, empty states, confirmation prompts, and page titles. Never translate API enum values, route paths, CSS classes, series/user/plugin names, file paths, hashes, log payloads, or server-returned error messages.
 - Reuse `common.*` for generic verbs/labels and `shell.*` for navigation and the top bar before adding domain-specific keys. The language picker (`src/components/Layout/LanguageSelector.tsx`) lives only in Settings → General → Interface Language.
-- `formatDate` in `@/core/util` is language-aware once localized; use it (and `dayjs`) instead of formatting dates manually.
+- Date formatting goes through `@/core/util`: `formatDate`, `formatDateTime`, `formatMonthDay`, `formatTime`. The locale `L`/`LT` patterns are configured there with dayjs `localizedFormat` + `updateLocale`; don't branch on `getLanguage()` in components to pick formats.
+- `buildResource` logs a key collision and drops the conflicting entry, so dictionary keys must not be prefixes of one another (`foo` vs `foo.bar`). `missingKeyHandler` logs missing translations, and failed `init` / `changeLanguage` calls are logged with `console.error`.
 
 ## Code Style
 
