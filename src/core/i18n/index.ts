@@ -46,16 +46,37 @@ const detectBrowserLanguage = (): Language => {
 
 const initialLanguage = readStoredLanguage() ?? detectBrowserLanguage();
 
+const logKeyCollision = (key: string, conflictingPath: string) => {
+  console.error(
+    `[i18n] Dictionary key "${key}" collides with "${conflictingPath}"; the conflicting value was ignored.`,
+  );
+};
+
 const setNestedValue = (resource: ResourceNode, dottedKey: string, value: string) => {
   const segments = dottedKey.split('.');
   let node = resource;
 
-  for (const segment of segments.slice(0, -1)) {
-    if (typeof node[segment] !== 'object') node[segment] = {};
-    node = node[segment];
+  for (let index = 0; index < segments.length - 1; index += 1) {
+    const segment = segments[index];
+    const existing = node[segment];
+
+    if (typeof existing === 'string') {
+      logKeyCollision(dottedKey, segments.slice(0, index + 1).join('.'));
+      return;
+    }
+
+    if (!existing) node[segment] = {};
+    node = node[segment] as ResourceNode;
   }
 
-  node[segments[segments.length - 1]] = value;
+  const leaf = segments[segments.length - 1];
+
+  if (leaf in node) {
+    logKeyCollision(dottedKey, leaf);
+    return;
+  }
+
+  node[leaf] = value;
 };
 
 const buildResource = (dictionary: PluggableDictionary): ResourceNode => {
@@ -88,7 +109,10 @@ i18n.use(initReactI18next).init({
   },
   returnNull: false,
   initAsync: false,
-}).catch(() => undefined);
+  missingKeyHandler: (languages, _namespace, key) => {
+    console.warn(`[i18n] Missing translation for "${key}" in "${languages.join(', ')}".`);
+  },
+}).catch(error => console.error('[i18n] Failed to initialize i18next.', error));
 
 const applyLanguageSideEffects = (language: Language) => {
   dayjs.locale(language === 'zh-CN' ? 'zh-cn' : 'en');
@@ -102,7 +126,9 @@ export const getLanguage = (): Language => (i18n.resolvedLanguage === 'zh-CN' ? 
 
 export const setLanguage = (language: Language) => {
   applyLanguageSideEffects(language);
-  i18n.changeLanguage(language).catch(() => undefined);
+  i18n
+    .changeLanguage(language)
+    .catch(error => console.error(`[i18n] Failed to switch language to "${language}".`, error));
 
   try {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
@@ -120,15 +146,7 @@ export const changeLanguage = (language: Language) => {
   globalThis.location?.reload();
 };
 
-export const translate = (key: TranslationKey, params?: TranslationParams): string => {
-  const translation = i18n.t(key, params ?? {});
-
-  if (import.meta.env.DEV && translation === key) {
-    console.warn(`[i18n] Missing "${key}" translation for "${getLanguage()}".`);
-  }
-
-  return translation;
-};
+export const translate = (key: TranslationKey, params?: TranslationParams): string => i18n.t(key, params ?? {});
 
 export const translateFor = (language: Language, key: TranslationKey, params?: TranslationParams): string =>
   i18n.getFixedT(language)(key, params ?? {});
