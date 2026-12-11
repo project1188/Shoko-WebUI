@@ -55,12 +55,18 @@ const zhFirstRun: Record<FirstRunKey, TranslationValue> = {
     '在此页面你可以尝试启动服务器，启动进度会显示在下方。启动和数据库创建过程完成后，你便可以设置受管文件夹。',
   'firstRun.startServer.notStarted': '未启动！',
   'firstRun.startServer.started': '已启动！',
+  'firstRun.startServer.failedTitle': '服务器启动失败。',
+  'firstRun.startServer.failedDescription':
+    '如果是插件导致，可在“管理插件”中禁用、更新或卸载它。状态页会显示完整信息，问题修复后可在那里重启服务器。',
+  'firstRun.startServer.serverStatus': '服务器状态',
+  'firstRun.startServer.managePlugins': '管理插件',
   'firstRun.step.acknowledgement': '确认声明',
   'firstRun.step.anidbAccount': 'AniDB 账号',
   'firstRun.step.dataCollection': '数据收集',
   'firstRun.step.localAccount': '本地账号',
   'firstRun.step.managedFolders': '受管文件夹',
   'firstRun.step.metadataSources': '元数据来源',
+  'firstRun.step.plugins': '插件',
   'firstRun.step.startServer': '启动服务器',
   'firstRun.username': '用户名',
 };

@@ -56,12 +56,18 @@ const enFirstRun = {
     'On this page you can try and start the server, startup progress will be reported below. After the startup and database creation process is complete you will be able to setup managed folders.',
   'firstRun.startServer.notStarted': 'Not Started!',
   'firstRun.startServer.started': 'Started!',
+  'firstRun.startServer.failedTitle': 'The server failed to start.',
+  'firstRun.startServer.failedDescription':
+    'If a plugin is the cause, you can disable, update or uninstall it under Manage Plugins. The status page shows the full message and lets you restart the server once the problem is fixed.',
+  'firstRun.startServer.serverStatus': 'Server Status',
+  'firstRun.startServer.managePlugins': 'Manage Plugins',
   'firstRun.step.acknowledgement': 'Acknowledgement',
   'firstRun.step.anidbAccount': 'AniDB Account',
   'firstRun.step.dataCollection': 'Data Collection',
   'firstRun.step.localAccount': 'Local Account',
   'firstRun.step.managedFolders': 'Managed Folders',
   'firstRun.step.metadataSources': 'Metadata Sources',
+  'firstRun.step.plugins': 'Plugins',
   'firstRun.step.startServer': 'Start Server',
   'firstRun.username': 'Username',
 } as const;

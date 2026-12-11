@@ -2,7 +2,6 @@ import { useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, MouseEvent } from 'react';
 import { mdiBrushOutline, mdiOpenInNew, mdiPower, mdiRefresh, mdiRestart } from '@mdi/js';
 import { Icon } from '@mdi/react';
-import { isAxiosError } from 'axios';
 import cx from 'classnames';
 
 import ConfirmationPromptModal from '@/components/Dialogs/ConfirmationPromptModal';
@@ -10,9 +9,10 @@ import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import SelectSmall from '@/components/Input/SelectSmall';
 import LanguageSelector from '@/components/Layout/LanguageSelector';
+import SettingsDivider from '@/components/Settings/SettingsDivider';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import SettingsSection from '@/components/Settings/SettingsSection';
 import { translate } from '@/core/i18n';
-import { useServerRestartMutation, useServerShutdownMutation } from '@/core/react-query/init/mutations';
 import { useServerStatusQuery, useVersionQuery } from '@/core/react-query/init/queries';
 import { useWebuiUploadThemeMutation } from '@/core/react-query/webui/mutations';
 import {
@@ -20,26 +20,17 @@ import {
   useWebuiThemesQuery,
   useWebuiUpdateCheckQuery,
 } from '@/core/react-query/webui/queries';
-import { clearAction, setAction } from '@/core/slices/serverLifecycle';
-import { useDispatch } from '@/core/store';
 import toast from '@/core/toast';
 import { getUiVersion, isDebug } from '@/core/util';
-import useNavigateVoid from '@/hooks/useNavigateVoid';
+import useServerLifecycleActions from '@/hooks/useServerLifecycleActions';
 import useSettingsContext from '@/hooks/useSettingsContext';
 
 let themeUpdateCounter = 0;
 
 const UI_VERSION = getUiVersion();
 
-const isNetworkError = (error: unknown): boolean => {
-  if (!isAxiosError(error)) return false;
-  return !error.response || error.code === 'ERR_NETWORK' || error.message === 'Network Error';
-};
-
 const GeneralSettings = () => {
   const { newSettings, updateSetting } = useSettingsContext();
-  const dispatch = useDispatch();
-  const navigate = useNavigateVoid();
 
   const {
     Logging,
@@ -60,8 +51,8 @@ const GeneralSettings = () => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const versionQuery = useVersionQuery();
   const serverStatusQuery = useServerStatusQuery();
-  const { isPending: isRestarting, mutateAsync: restartServer } = useServerRestartMutation();
-  const { isPending: isShuttingDown, mutateAsync: shutdownServer } = useServerShutdownMutation();
+  const { isRestarting, isShuttingDown, restart: onConfirmRestart, shutdown: onConfirmShutdown } =
+    useServerLifecycleActions();
   const themesQuery = useWebuiThemesQuery();
   const { isPending: isUploading, mutate: uploadTheme } = useWebuiUploadThemeMutation();
   const [showRestartConfirm, setShowRestartConfirm] = useState(false);
@@ -105,40 +96,6 @@ const GeneralSettings = () => {
           .catch(console.error);
       },
     });
-  };
-
-  const onConfirmRestart = async () => {
-    dispatch(setAction('restarting'));
-    try {
-      await restartServer(undefined);
-      navigate('/webui/status');
-    } catch (error) {
-      console.error(error);
-      if (isNetworkError(error)) {
-        // Server likely dropped the connection mid-restart; treat as success
-        navigate('/webui/status');
-        return;
-      }
-      dispatch(clearAction());
-      toast.error(translate('settings.general.restartFailed'));
-    }
-  };
-
-  const onConfirmShutdown = async () => {
-    dispatch(setAction('shutting-down'));
-    try {
-      await shutdownServer(undefined);
-      navigate('/webui/status');
-    } catch (error) {
-      console.error(error);
-      if (isNetworkError(error)) {
-        // Server likely dropped the connection mid-shutdown; treat as success
-        navigate('/webui/status');
-        return;
-      }
-      dispatch(clearAction());
-      toast.error(translate('settings.general.shutdownFailed'));
-    }
   };
 
   const currentTheme = useMemo(() => (
@@ -199,11 +156,11 @@ const GeneralSettings = () => {
         {translate('settings.general.description')}
       </SettingsHeader>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
-      <div className="flex flex-col gap-y-6">
-        <div className="flex items-center justify-between">
-          <div className="font-semibold">{translate('settings.general.versionInformation')}</div>
+      <SettingsSection
+        title={translate('settings.general.versionInformation')}
+        actions={
           <Button
             buttonType="primary"
             buttonSize="small"
@@ -221,7 +178,8 @@ const GeneralSettings = () => {
             />
             <span>{translate('common.refresh')}</span>
           </Button>
-        </div>
+        }
+      >
         <div className="flex flex-col gap-y-1">
           <div className="flex h-8 justify-between">
             <span>{translate('settings.general.serverVersion')}</span>
@@ -271,37 +229,40 @@ const GeneralSettings = () => {
             </SelectSmall>
           </div>
         </div>
-      </div>
+      </SettingsSection>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
-      <div className="flex flex-col gap-y-6">
-        <div className="flex items-center justify-between">
-          <div className="font-semibold">{translate('settings.general.themeOptions')}</div>
-          <input
-            ref={fileInputRef}
-            className="hidden"
-            multiple
-            id="file-input-field"
-            name="file"
-            type="file"
-            onChange={onFileChange}
-          />
-          <Button
-            buttonType="secondary"
-            buttonSize="small"
-            className="flex flex-row flex-wrap items-center gap-x-2"
-            onClick={onOpenFileDialog}
-            disabled={isUploading}
-            tooltip={translate('settings.general.uploadThemeTooltip')}
-          >
-            <Icon
-              path={mdiBrushOutline}
-              size={0.85}
+      <SettingsSection
+        title={translate('settings.general.themeOptions')}
+        actions={
+          <>
+            <input
+              ref={fileInputRef}
+              className="hidden"
+              multiple
+              id="file-input-field"
+              name="file"
+              type="file"
+              onChange={onFileChange}
             />
-            <span>{translate('settings.general.uploadTheme')}</span>
-          </Button>
-        </div>
+            <Button
+              buttonType="secondary"
+              buttonSize="small"
+              className="flex flex-row flex-wrap items-center gap-x-2"
+              onClick={onOpenFileDialog}
+              disabled={isUploading}
+              tooltip={translate('settings.general.uploadThemeTooltip')}
+            >
+              <Icon
+                path={mdiBrushOutline}
+                size={0.85}
+              />
+              <span>{translate('settings.general.uploadTheme')}</span>
+            </Button>
+          </>
+        }
+      >
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
             {translate('settings.general.theme')}
@@ -329,30 +290,32 @@ const GeneralSettings = () => {
             {currentTheme?.Author ?? translate('settings.general.defaultThemeAuthor')}
           </div>
         </div>
-      </div>
+      </SettingsSection>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
-      <div className="flex flex-col gap-y-6">
-        <div className="flex flex-col gap-y-1">
-          <div className="font-semibold">{translate('settings.general.interfaceLanguage')}</div>
+      <SettingsSection
+        title={translate('settings.general.interfaceLanguage')}
+      >
+        <div className="flex flex-col gap-y-2">
           <div className="text-sm opacity-65">{translate('settings.general.interfaceLanguageDescription')}</div>
+          <LanguageSelector />
         </div>
-        <LanguageSelector />
-      </div>
+      </SettingsSection>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
-      <div className="flex flex-col gap-y-6">
-        <div className="flex justify-between">
-          <div className="flex items-center font-semibold">{translate('settings.general.notificationOptions')}</div>
+      <SettingsSection
+        title={translate('settings.general.notificationOptions')}
+        actions={
           <Checkbox
             label={translate('common.enable')}
             id="enable-notifications"
             isChecked={WebUI_Settings?.notifications ?? true}
             onChange={event => updateSetting('WebUI_Settings', 'notifications', event.target.checked)}
           />
-        </div>
+        }
+      >
         <div
           className={cx(
             'flex items-center justify-between transition-opacity',
@@ -369,20 +332,21 @@ const GeneralSettings = () => {
             <option value="top-right">{translate('settings.general.positionTopRight')}</option>
           </SelectSmall>
         </div>
-      </div>
+      </SettingsSection>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
-      <div className="flex flex-col gap-y-6">
-        <div className="flex justify-between">
-          <div className="flex items-center font-semibold">{translate('settings.general.logOptions')}</div>
+      <SettingsSection
+        title={translate('settings.general.logOptions')}
+        actions={
           <Checkbox
             id="enable-logs"
             label={translate('common.enable')}
             isChecked={Logging.RotationEnabled}
             onChange={event => updateSetting('Logging', 'RotationEnabled', event.target.checked)}
           />
-        </div>
+        }
+      >
         <div
           className={cx(
             'flex flex-col gap-y-2 transition-opacity',
@@ -434,8 +398,8 @@ const GeneralSettings = () => {
             onChange={event => updateSetting('Logging', 'TraceLog', event.target.checked)}
           />
         </div>
-      </div>
-      <div className="border-b border-panel-border" />
+      </SettingsSection>
+      <SettingsDivider />
     </>
   );
 };

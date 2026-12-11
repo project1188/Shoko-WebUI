@@ -17,6 +17,9 @@ const enLogs = {
   'logs.scrollToBottom.enable': 'Enable scroll to bottom',
   'logs.search.empty': 'No server log entries match your search.',
   'logs.search.emptyHint': 'Try different keywords or clear the filters.',
+  'logs.search.readingFile': 'Reading log file...',
+  'logs.search.fileEmpty': 'This log file has no entries.',
+  'logs.search.loadFailed': 'Failed to load log entries.',
   'logs.search.searching': 'Searching server logs...',
   'logs.search.searchingHint': 'This covers the full log history, not just the live tail.',
   'logs.subtitle.liveTail': {
@@ -24,6 +27,7 @@ const enLogs = {
     other: '{{count}} lines in the live tail',
   },
   'logs.subtitle.searching': 'Searching the full log history on the server',
+  'logs.subtitle.viewingFile': 'Viewing {{name}}',
   'logs.title': 'Logs',
 } as const;
 

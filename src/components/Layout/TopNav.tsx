@@ -3,6 +3,7 @@ import type { MouseEvent } from 'react';
 import AnimateHeight from 'react-animate-height';
 import { Link, NavLink, useLocation } from 'react-router';
 import {
+  mdiCalendarMonthOutline,
   mdiCogOutline,
   mdiDownloadCircleOutline,
   mdiFileDocumentAlertOutline,
@@ -195,6 +196,12 @@ const TopNav = () => {
                 onClick={closeModalsAndSubmenus}
                 path="collection"
                 text={translate('shell.nav.collection')}
+              />
+              <LinkMenuItem
+                icon={mdiCalendarMonthOutline}
+                onClick={closeModalsAndSubmenus}
+                path="airing-schedule"
+                text="Schedule"
               />
               <MenuItem
                 id="utilities"

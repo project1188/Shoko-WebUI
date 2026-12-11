@@ -20,10 +20,14 @@ const zhLogs: Record<LogsKey, TranslationValue> = {
   'logs.scrollToBottom.enable': '启用滚动到底部',
   'logs.search.empty': '没有匹配的服务器日志条目。',
   'logs.search.emptyHint': '请尝试其他关键词或清除筛选条件。',
+  'logs.search.readingFile': '正在读取日志文件...',
+  'logs.search.fileEmpty': '此日志文件没有条目。',
+  'logs.search.loadFailed': '加载日志条目失败。',
   'logs.search.searching': '正在搜索服务器日志...',
   'logs.search.searchingHint': '搜索范围涵盖完整日志历史，而不仅是实时日志。',
   'logs.subtitle.liveTail': '实时日志 {{count}} 行',
   'logs.subtitle.searching': '正在服务器上搜索完整日志历史',
+  'logs.subtitle.viewingFile': '正在查看 {{name}}',
   'logs.title': '日志',
 };
 

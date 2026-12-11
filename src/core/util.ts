@@ -36,6 +36,7 @@ dayjs.updateLocale('en', { formats: { L: 'MMM DD, YYYY', LT: 'h:mm A' } });
 dayjs.updateLocale('zh-cn', { formats: { L: 'YYYY年M月D日', LT: 'HH:mm' } });
 
 export { default as dayjs } from 'dayjs';
+export type { Dayjs } from 'dayjs';
 
 export * from '@/core/anidbUtils';
 

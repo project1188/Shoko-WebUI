@@ -9,6 +9,7 @@ import { map, pull, toNumber } from 'lodash';
 import Button from '@/components/Input/Button';
 import Checkbox from '@/components/Input/Checkbox';
 import SelectSmall from '@/components/Input/SelectSmall';
+import SettingsSection from '@/components/Settings/SettingsSection';
 import { translate } from '@/core/i18n';
 import {
   useChangePlexLibrariesMutation,
@@ -155,11 +156,10 @@ const PlexSettings = () => {
   };
 
   return (
-    <div className="flex flex-col gap-y-6">
-      <div className="flex justify-between">
-        <div className="flex items-center font-semibold">{translate('settings.integrations.plexOptions')}</div>
-        <PlexLinkButton />
-      </div>
+    <SettingsSection
+      title={translate('settings.integrations.plexOptions')}
+      actions={<PlexLinkButton />}
+    >
       <div className={cx('flex flex-col gap-y-2', !isAuthenticated && 'pointer-events-none opacity-65')}>
         <SelectSmall
           label={translate('settings.integrations.server')}
@@ -207,7 +207,7 @@ const PlexSettings = () => {
           </div>
         </AnimateHeight>
       </div>
-    </div>
+    </SettingsSection>
   );
 };
 

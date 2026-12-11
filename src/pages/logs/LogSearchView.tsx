@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { mdiLoading, mdiTextSearch } from '@mdi/js';
+import { mdiAlertCircleOutline, mdiLoading, mdiTextSearch } from '@mdi/js';
 import { Icon } from '@mdi/react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 
@@ -10,18 +10,20 @@ import { useLogsSearchQuery } from '@/core/react-query/logging/queries';
 import useVirtualizerScrollRectWorkaround from '@/hooks/useVirtualizerScrollRectWorkaround';
 import LogRow from '@/pages/logs/LogRow';
 
-import type { LogLevelType } from '@/core/react-query/logging/types';
+import type { LogFileType, LogLevelType } from '@/core/react-query/logging/types';
 
 type Props = {
   activeLevels: Set<LogLevelType>;
+  file?: LogFileType;
   onClearFilters: () => void;
   search: string;
 };
 
-const LogSearchView = ({ activeLevels, onClearFilters, search }: Props) => {
+const LogSearchView = ({ activeLevels, file, onClearFilters, search }: Props) => {
   const serverSearch = toServerSearch(search);
 
-  const { data, fetchNextPage, hasNextPage, isFetching, isFetchingNextPage } = useLogsSearchQuery({
+  const { data, fetchNextPage, hasNextPage, isError, isFetching, isFetchingNextPage } = useLogsSearchQuery({
+    file,
     search: serverSearch,
     levels: activeLevels,
   });
@@ -29,11 +31,12 @@ const LogSearchView = ({ activeLevels, onClearFilters, search }: Props) => {
   const logEntries = data?.pages.flatMap(page => page.Entries) ?? [];
 
   const searching = isFetching && logEntries.length === 0;
+  const filtersActive = search !== '' || activeLevels.size > 0;
 
   const parentRef = useRef<HTMLDivElement>(null);
   // oxlint-disable-next-line react/incompatible-library -- @tanstack/react-virtual attaches refs during render, which is incompatible with the React Compiler
   const rowVirtualizer = useVirtualizer({
-    count: logEntries.length + (hasNextPage ? 1 : 0),
+    count: logEntries.length + (hasNextPage && !isError ? 1 : 0),
     getScrollElement: () => parentRef.current,
     estimateSize: () => 36,
     useFlushSync: false,
@@ -45,10 +48,10 @@ const LogSearchView = ({ activeLevels, onClearFilters, search }: Props) => {
   const lastVirtualItem = virtualItems[virtualItems.length - 1];
   const lastVirtualIndex = lastVirtualItem?.index;
   useEffect(() => {
-    if (lastVirtualIndex === logEntries.length && hasNextPage && !isFetchingNextPage) {
+    if (lastVirtualIndex === logEntries.length && hasNextPage && !isFetchingNextPage && !isError) {
       fetchNextPage().catch(console.error);
     }
-  }, [lastVirtualIndex, hasNextPage, isFetchingNextPage, fetchNextPage, logEntries.length]);
+  }, [lastVirtualIndex, hasNextPage, isError, isFetchingNextPage, fetchNextPage, logEntries.length]);
 
   useVirtualizerScrollRectWorkaround(rowVirtualizer, parentRef);
 
@@ -60,19 +63,34 @@ const LogSearchView = ({ activeLevels, onClearFilters, search }: Props) => {
       {searching && (
         <div className="flex h-full flex-col items-center justify-center gap-y-2 text-panel-text">
           <Icon path={mdiLoading} size={2} spin className="text-panel-icon-action" />
-          <div className="font-semibold">{translate('logs.search.searching')}</div>
-          <div className="text-sm opacity-65">{translate('logs.search.searchingHint')}</div>
+          <div className="font-semibold">
+            {file ? translate('logs.search.readingFile') : translate('logs.search.searching')}
+          </div>
+          {!file && <div className="text-sm opacity-65">{translate('logs.search.searchingHint')}</div>}
         </div>
       )}
 
-      {!searching && !isFetching && logEntries.length === 0 && (
+      {isError && !isFetching && logEntries.length === 0 && (
+        <div className="flex h-full flex-col items-center justify-center gap-y-2 text-panel-text">
+          <Icon path={mdiAlertCircleOutline} size={2} className="opacity-50" />
+          <div className="font-semibold">{translate('logs.search.loadFailed')}</div>
+        </div>
+      )}
+
+      {!isError && !isFetching && logEntries.length === 0 && (
         <div className="flex h-full flex-col items-center justify-center gap-y-2 text-panel-text">
           <Icon path={mdiTextSearch} size={2} className="opacity-50" />
-          <div className="font-semibold">{translate('logs.search.empty')}</div>
-          <div className="text-sm opacity-65">{translate('logs.search.emptyHint')}</div>
-          <Button buttonType="primary" buttonSize="small" className="mt-2" onClick={onClearFilters}>
-            {translate('common.clearFilters')}
-          </Button>
+          <div className="font-semibold">
+            {filtersActive ? translate('logs.search.empty') : translate('logs.search.fileEmpty')}
+          </div>
+          {filtersActive && (
+            <>
+              <div className="text-sm opacity-65">{translate('logs.search.emptyHint')}</div>
+              <Button buttonType="primary" buttonSize="small" className="mt-2" onClick={onClearFilters}>
+                {translate('common.clearFilters')}
+              </Button>
+            </>
+          )}
         </div>
       )}
 

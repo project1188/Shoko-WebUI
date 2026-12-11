@@ -1,4 +1,5 @@
 import PlexSettings from '@/components/Settings/MetadataSitesSettings/PlexSettings';
+import SettingsDivider from '@/components/Settings/SettingsDivider';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
 import { translate } from '@/core/i18n';
 
@@ -8,10 +9,10 @@ const IntegrationsSettings = () => (
       {translate('settings.integrations.description')}
     </SettingsHeader>
 
-    <div className="border-b border-panel-border" />
+    <SettingsDivider />
 
     <PlexSettings />
-    <div className="border-b border-panel-border" />
+    <SettingsDivider />
   </>
 );
 

@@ -11,7 +11,9 @@ import InputSmall from '@/components/Input/InputSmall';
 import SelectSmall from '@/components/Input/SelectSmall';
 import MetadataSearchSettings from '@/components/Settings/MetadataSitesSettings/MetadataSearchSettings';
 import MetadataSourceList from '@/components/Settings/MetadataSitesSettings/MetadataSourceList';
+import SettingsDivider from '@/components/Settings/SettingsDivider';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import SettingsSection from '@/components/Settings/SettingsSection';
 import { translate } from '@/core/i18n';
 import { useMetadataLinkSourcesQuery } from '@/core/react-query/metadata/queries';
 import useSettingsContext from '@/hooks/useSettingsContext';
@@ -38,10 +40,9 @@ const MetadataSettings = () => {
         {translate('settings.metadata.description')}
       </SettingsHeader>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
-      <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">{translate('settings.metadata.generalOptions')}</div>
+      <SettingsSection title={translate('settings.metadata.generalOptions')}>
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
             {translate('settings.metadata.purgeOrphanedAfterDays')}
@@ -72,9 +73,9 @@ const MetadataSettings = () => {
           </div>
           <MetadataSearchSettings newSettings={newSettings} setNewSettings={setNewSettings} />
         </div>
-      </div>
+      </SettingsSection>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
       <MetadataSourceList
         metadataDraft={metadataDraft}
@@ -83,8 +84,7 @@ const MetadataSettings = () => {
         setNewSettings={setNewSettings}
       />
 
-      <div className="flex flex-col gap-y-6">
-        <div className="font-semibold">{translate('settings.metadata.crossReferences')}</div>
+      <SettingsSection title={translate('settings.metadata.crossReferences')}>
         <div>
           {translate('settings.metadata.crossReferencesDescription')}
         </div>
@@ -128,9 +128,9 @@ const MetadataSettings = () => {
               </div>
             </div>
           )}
-      </div>
+      </SettingsSection>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
       {crossReferenceSource && (
         <>

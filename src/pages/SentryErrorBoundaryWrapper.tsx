@@ -6,6 +6,7 @@ import semver from 'semver';
 
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { useServerStatusQuery, useVersionQuery } from '@/core/react-query/init/queries';
+import toast from '@/core/toast';
 import { getMinimumServerVersion, isDebug } from '@/core/util';
 import useNavigateVoid from '@/hooks/useNavigateVoid';
 
@@ -15,15 +16,28 @@ const RECOVERY_THROTTLE_MS = 5000;
 // something outside its control (a browser extension, a third-party script) mutating a DOM node it manages —
 // see https://react.dev/learn/manipulating-the-dom-with-refs ("Avoid changing DOM nodes managed by React") and
 // https://github.com/facebook/react/issues/17256 (still open; a Chrome extension causes this exact error) — a
-// later commit's removeChild/insertBefore then targets a node that's already gone. It isn't caused by our code —
-// seen on unrelated screens with frequent re-renders, e.g. /webui/firstrun/start-server (status polling) and
-// /webui/collection/filter/live (debounced search) — so we recover instead of showing the crash page.
+// later commit's removeChild/insertBefore then targets a node that's already gone. Page translators do the same to
+// bare text nodes, so wrap text that React swaps out in its own element. We can't cover every outside mutation (seen
+// on screens with frequent re-renders, e.g. /webui/collection/filter/live), so we recover instead of showing the crash
+// page.
 // Chrome and Firefox word the message differently ("Failed to execute 'insertBefore' on 'Node': …" vs
 // "Node.insertBefore: …"), so match the part they share.
 const isRecoverableDomRaceError = (error: unknown): error is Error =>
   error instanceof Error
   && error.name === 'NotFoundError'
   && error.message.includes('not a child of this node');
+
+// Deferred because each page's toast container is inside this boundary: raised during the recovery itself, the toast
+// can land in the container being torn down and vanish with it.
+const warnAboutRecovery = () => {
+  setTimeout(() => {
+    toast.warning(
+      'The page had to be reset',
+      'A page translator or browser extension may have caused this. Anything unsaved may be lost.',
+      { autoClose: 10000, toastId: 'dom-race-recovery' },
+    );
+  });
+};
 
 type RaceRecoveryFallbackProps = {
   error?: Error;
@@ -45,6 +59,7 @@ const RaceRecoveryFallback = ({ error, lastAutoRecoveredAtRef, resetError }: Rac
     if (!canAutoRecover) return;
     recoveryRef.current = Date.now();
     resetError();
+    warnAboutRecovery();
   }, [canAutoRecover, recoveryRef, resetError]);
 
   if (canAutoRecover) return null;

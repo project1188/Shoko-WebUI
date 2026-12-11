@@ -8,7 +8,9 @@ import Checkbox from '@/components/Input/Checkbox';
 import InsetPanel from '@/components/Panels/InsetPanel';
 import LanguageOrderList from '@/components/Settings/LanguageOrderList';
 import OrderList from '@/components/Settings/OrderList';
+import SettingsDivider from '@/components/Settings/SettingsDivider';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import SettingsSection from '@/components/Settings/SettingsSection';
 import TextSourceLabel from '@/components/Settings/TextSourceLabel';
 import { translate } from '@/core/i18n';
 import { getTextSourceOrder, getTextSources } from '@/core/react-query/metadata/helpers';
@@ -158,11 +160,10 @@ const CollectionSettings = () => {
         {translate('settings.collection.description')}
       </SettingsHeader>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
       {/* Language Settings */}
-      <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">{translate('settings.collection.languageOptions')}</div>
+      <SettingsSection title={translate('settings.collection.languageOptions')}>
         <div className="flex flex-col gap-y-1">
           <Checkbox
             label={translate('settings.collection.alsoUseSynonyms')}
@@ -210,13 +211,12 @@ const CollectionSettings = () => {
           onOrderChange={sources => showSourcesModal && handleSourceOrderChange(showSourcesModal, sources)}
           onClose={() => setShowSourcesModal(null)}
         />
-      </div>
+      </SettingsSection>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
       {/*   Relation Settings */}
-      <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">{translate('settings.collection.relationOptions')}</div>
+      <SettingsSection title={translate('settings.collection.relationOptions')}>
         <div className="flex flex-col gap-y-1">
           <Checkbox
             justify
@@ -247,8 +247,8 @@ const CollectionSettings = () => {
             ))}
           </InsetPanel>
         </div>
-      </div>
-      <div className="border-b border-panel-border" />
+      </SettingsSection>
+      <SettingsDivider />
     </>
   );
 };

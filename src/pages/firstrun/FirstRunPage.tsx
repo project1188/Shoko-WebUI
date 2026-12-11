@@ -119,6 +119,7 @@ const FirstRunPage = () => {
               <MenuItem text={translate('firstRun.step.localAccount')} id="local-account" />
               <MenuItem text={translate('firstRun.step.anidbAccount')} id="anidb-account" />
               <MenuItem text={translate('firstRun.step.metadataSources')} id="metadata-sources" />
+              <MenuItem text={translate('firstRun.step.plugins')} id="plugins" />
               <MenuItem text={translate('firstRun.step.startServer')} id="start-server" />
               <MenuItem text={translate('firstRun.step.managedFolders')} id="managed-folders" />
               <MenuItem text={translate('firstRun.step.dataCollection')} id="data-collection" />

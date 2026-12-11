@@ -13,7 +13,9 @@ import InputSmall from '@/components/Input/InputSmall';
 import InsetPanel from '@/components/Panels/InsetPanel';
 import AddUserModal from '@/components/Settings/AddUserModal';
 import AvatarEditorModal from '@/components/Settings/AvatarEditorModal';
+import SettingsDivider from '@/components/Settings/SettingsDivider';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import SettingsSection from '@/components/Settings/SettingsSection';
 import { translate } from '@/core/i18n';
 import { useAniDBTagsQuery } from '@/core/react-query/tag/queries';
 import { useDeleteUserMutation, usePutUserMutation } from '@/core/react-query/user/mutations';
@@ -155,11 +157,11 @@ const UserManagementSettings = () => {
         {translate('plugins.users.description')}
       </SettingsHeader>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
-      <div className="flex flex-col gap-y-6">
-        <div className="flex items-center justify-between">
-          <span className="font-semibold">{translate('plugins.users.current')}</span>
+      <SettingsSection
+        title={translate('plugins.users.current')}
+        actions={
           <Button onClick={handleAddUserButton} tooltip={translate('plugins.users.add')}>
             <Icon
               className="text-panel-icon-action"
@@ -167,7 +169,8 @@ const UserManagementSettings = () => {
               size={0.85}
             />
           </Button>
-        </div>
+        }
+      >
         <div className="flex flex-col gap-y-1">
           {map(usersQuery.data, user => (
             <div className="flex h-8 justify-between" key={`user-${user.ID}`}>
@@ -183,13 +186,13 @@ const UserManagementSettings = () => {
             </div>
           ))}
         </div>
-      </div>
+      </SettingsSection>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
-      <div className="flex flex-col gap-y-6">
-        <div className="flex items-center justify-between font-semibold">
-          {translate('plugins.users.options')}
+      <SettingsSection
+        title={translate('plugins.users.options')}
+        actions={
           <div className="flex gap-x-2">
             <label
               htmlFor="avatar"
@@ -217,7 +220,8 @@ const UserManagementSettings = () => {
               {translate('plugins.users.changePassword')}
             </Button>
           </div>
-        </div>
+        }
+      >
         <div className="flex flex-col gap-y-1">
           <div className="flex h-8 justify-between">
             <div className="mx-0 my-auto">{translate('plugins.users.displayName')}</div>
@@ -256,12 +260,11 @@ const UserManagementSettings = () => {
             />
           </div>
         </div>
-      </div>
+      </SettingsSection>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
-      <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">{translate('plugins.users.tagRestrictions')}</div>
+      <SettingsSection title={translate('plugins.users.tagRestrictions')}>
         <div>
           <div className="mb-2 font-semibold">{translate('plugins.users.availableTags')}</div>
           <Input
@@ -318,9 +321,9 @@ const UserManagementSettings = () => {
               )}
           </InsetPanel>
         </div>
-      </div>
+      </SettingsSection>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
       <div className="flex justify-end gap-x-3 font-semibold">
         <Button onClick={handleCancel} buttonType="secondary" buttonSize="normal">

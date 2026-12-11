@@ -9,6 +9,7 @@ const TitleOptions = ({ links, selectedCount }: { links: ManualLinkType[], selec
   const submittedCount = countByStatus.submitted ?? 0;
   const pendingCount = (countByStatus.submitting ?? 0) + (countByStatus.ready ?? 0);
 
+  // Text that comes, goes or changes gets its own element: React throws on bare text that a page translator has replaced.
   return (
     <div className="flex text-lg font-semibold">
       {(submittedCount + pendingCount) > 0 && (
@@ -16,25 +17,24 @@ const TitleOptions = ({ links, selectedCount }: { links: ManualLinkType[], selec
           <div className="text-panel-text-important">
             {submittedCount}
           </div>
-          &nbsp;/&nbsp;
+          <span>&nbsp;/&nbsp;</span>
           <div className="text-panel-text-important">
             {submittedCount + pendingCount}
           </div>
-          &nbsp;{translate('linking.submitted')}&nbsp;|&nbsp;
+          <span>&nbsp;{translate('linking.submitted')}&nbsp;|&nbsp;</span>
         </>
       )}
       <div className="text-panel-text-important">
         {links.length}
       </div>
-      &nbsp;
-      {translate('common.fileUnit', { count: links.length })}
+      <span>&nbsp;{translate('common.fileUnit', { count: links.length })}</span>
       {selectedCount > 0 && (
         <>
-          &nbsp;|&nbsp;
+          <span>&nbsp;|&nbsp;</span>
           <div className="text-panel-text-important">
             {selectedCount}
           </div>
-          &nbsp;{translate('common.selected')}
+          <span>&nbsp;{translate('common.selected')}</span>
         </>
       )}
     </div>

@@ -6,7 +6,9 @@ import { map } from 'lodash';
 
 import Button from '@/components/Input/Button';
 import Input from '@/components/Input/Input';
+import SettingsDivider from '@/components/Settings/SettingsDivider';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import SettingsSection from '@/components/Settings/SettingsSection';
 import { translate } from '@/core/i18n';
 import { useCreateApiToken, useDeleteApiToken } from '@/core/react-query/auth/mutations';
 import { useApiKeyQuery } from '@/core/react-query/auth/queries';
@@ -111,10 +113,9 @@ const ApiKeys = () => {
         {translate('plugins.apiKeys.description')}
       </SettingsHeader>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
-      <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">{translate('plugins.apiKeys.generate')}</div>
+      <SettingsSection title={translate('plugins.apiKeys.generate')}>
         <div className="flex flex-row justify-between gap-x-2">
           <Input
             id="key-input"
@@ -143,16 +144,15 @@ const ApiKeys = () => {
             {translate('plugins.apiKeys.generateButton')}
           </Button>
         </div>
-      </div>
+      </SettingsSection>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
-      <div className="flex flex-col gap-y-6">
-        <div className="flex items-center font-semibold">{translate('plugins.apiKeys.issued')}</div>
+      <SettingsSection title={translate('plugins.apiKeys.issued')}>
         <div className="flex flex-col gap-y-1">
           {map(tokens, token => <UserApiTokens key={token.Device} token={token} />)}
         </div>
-      </div>
+      </SettingsSection>
     </>
   );
 };

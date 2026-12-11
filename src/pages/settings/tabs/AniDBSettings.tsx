@@ -1,7 +1,9 @@
 import Button from '@/components/Input/Button';
 import InputSmall from '@/components/Input/InputSmall';
 import AniDBSettingsControls from '@/components/Settings/AniDBSettings';
+import SettingsDivider from '@/components/Settings/SettingsDivider';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import SettingsSection from '@/components/Settings/SettingsSection';
 import { translate } from '@/core/i18n';
 import { useAniDBTestLoginMutation } from '@/core/react-query/settings/mutations';
 import toast from '@/core/toast';
@@ -31,11 +33,11 @@ const AniDBSettings = () => {
         {translate('settings.anidb.description')}
       </SettingsHeader>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
-      <div className="mt-0.5 flex flex-col gap-y-6">
-        <div className="flex justify-between">
-          <div className="items-center font-semibold">{translate('settings.anidb.loginOptions')}</div>
+      <SettingsSection
+        title={translate('settings.anidb.loginOptions')}
+        actions={
           <Button
             onClick={() => testLogin()}
             loading={isAnidbLoginPending}
@@ -44,7 +46,8 @@ const AniDBSettings = () => {
           >
             {translate('settings.anidb.testLogin')}
           </Button>
-        </div>
+        }
+      >
         <div className="flex flex-col gap-y-1">
           <div className="flex justify-between">
             {translate('settings.anidb.username')}
@@ -87,9 +90,9 @@ const AniDBSettings = () => {
             />
           </div>
         </div>
-      </div>
+      </SettingsSection>
 
-      <div className="border-b border-panel-border" />
+      <SettingsDivider />
 
       <AniDBSettingsControls
         newSettings={newSettings}
