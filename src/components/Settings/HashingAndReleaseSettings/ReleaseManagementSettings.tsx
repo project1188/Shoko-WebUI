@@ -7,7 +7,6 @@ import InputSmall from '@/components/Input/InputSmall';
 import SelectSmall from '@/components/Input/SelectSmall';
 import InsetPanel from '@/components/Panels/InsetPanel';
 import { translate } from '@/core/i18n';
-import { signalLabels } from '@/core/utilities/releaseManagementHelpers';
 
 import type { TranslationKey } from '@/core/i18n';
 import type { ReleaseComparisonPreferencesType, ReleaseSignalTypeValues } from '@/core/types/api/settings';
@@ -133,7 +132,9 @@ const ReleaseManagementSettings = ({ onChange, preferences }: Props) => {
               item: (
                 <div className="flex cursor-grab items-center gap-x-2 py-1 active:cursor-grabbing">
                   <Icon path={mdiDragHorizontalVariant} size={0.8333} className="shrink-0 opacity-50" />
-                  <span className="text-sm">{signalLabels[signal] ?? `Signal ${signal}`}</span>
+                  <span className="text-sm">
+                    {translate(signalLabelKeys[signal] ?? 'settings.release.signalFallback', { signal })}
+                  </span>
                 </div>
               ),
             }))}

@@ -81,7 +81,7 @@ const seriesColumns: UtilityHeaderType<SeriesType>[] = [
     className: 'w-32',
     item: (series) => {
       const count = series.Sizes.ManualLinks;
-      return `${count} ${count === 1 ? 'File' : 'Files'}`;
+      return translate('common.fileCount', { count });
     },
   },
 ];
@@ -129,7 +129,7 @@ const episodeColumns: UtilityHeaderType<EpisodeType>[] = [
       return (
         <>
           <span className="text-panel-text-important">{count}</span>
-          {count === 1 ? ' File' : ' Files'}
+          {translate('unrecognized.manuallyLinked.fileCountSuffix', { count })}
         </>
       );
     },
@@ -148,8 +148,10 @@ const Menu = (props: { selectedFileIds: number[], setSelectedRows: Updater<Recor
       .allSettled(promises)
       .then((result) => {
         const failedCount = countBy(result, 'status').rejected;
-        if (failedCount) toast.error(`Rescan failed for ${failedCount} files!`);
-        if (failedCount !== selectedFileIds.length) toast.success(`Rescanning ${selectedFileIds.length} files!`);
+        if (failedCount) toast.error(translate('unrecognized.toast.rescanFailed', { count: failedCount }));
+        if (failedCount !== selectedFileIds.length) {
+          toast.success(translate('unrecognized.toast.rescanSuccess', { count: selectedFileIds.length }));
+        }
       })
       .catch(console.error);
   };
@@ -221,8 +223,10 @@ const ManuallyLinkedTab = () => {
       .allSettled(promises)
       .then((result) => {
         const failedCount = countBy(result, 'status').rejected;
-        if (failedCount) toast.error(`Error unlinking ${failedCount} files!`);
-        if (failedCount !== selectedFileIds.length) toast.success(`${selectedFileIds.length} files unlinked!`);
+        if (failedCount) toast.error(translate('unrecognized.toast.unlinkFailed', { count: failedCount }));
+        if (failedCount !== selectedFileIds.length) {
+          toast.success(translate('unrecognized.toast.unlinkSuccess', { count: selectedFileIds.length }));
+        }
         resetQueries(['series']);
         setUnlinkingInProgress(false);
       })

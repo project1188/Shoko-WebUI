@@ -382,8 +382,8 @@ const Renamer = () => {
       presetId: selectedPreset.ID,
       ...newConfig,
     }, {
-      onSuccess: () => toast.success(`"${selectedPreset.Name}" saved successfully!`),
-      onError: () => toast.error(`"${selectedPreset.Name}" could not be saved!`),
+      onSuccess: () => toast.success(translate('renamer.toast.presetSaved', { name: selectedPreset.Name })),
+      onError: () => toast.error(translate('renamer.toast.presetSaveFailed', { name: selectedPreset.Name })),
     });
   };
 
@@ -391,8 +391,8 @@ const Renamer = () => {
     if (!selectedPreset) return;
 
     deletePreset(selectedPreset.ID, {
-      onSuccess: () => toast.success(`"${selectedPreset.Name}" deleted successfully!`),
-      onError: () => toast.error(`"${selectedPreset.Name}" could not be deleted!`),
+      onSuccess: () => toast.success(translate('renamer.toast.presetDeleted', { name: selectedPreset.Name })),
+      onError: () => toast.error(translate('renamer.toast.presetDeleteFailed', { name: selectedPreset.Name })),
     });
 
     changeSelectedPreset(defaultPreset?.ID ?? relocationPresetsQuery.data?.[0]?.ID ?? '');
@@ -405,7 +405,7 @@ const Renamer = () => {
       presetId: selectedPreset.ID,
       IsDefault: true,
     }, {
-      onSuccess: () => toast.success(`${selectedPreset.Name} set as default preset!`),
+      onSuccess: () => toast.success(translate('renamer.toast.defaultSet', { name: selectedPreset.Name })),
       onError: error => toast.error('', error.message),
     });
   };

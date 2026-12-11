@@ -96,8 +96,8 @@ const SeriesRow = ({
 
         <div className="flex flex-wrap gap-x-4 gap-y-0.5 opacity-80">
           <div>
-            <span className="font-semibold text-panel-text-important">{series.Candidates.length}</span>
-            {series.Candidates.length === 1 ? ' candidate' : ' candidates'}
+            <span className="font-semibold text-panel-text-important">{series.Candidates.length}</span>{' '}
+            {translate('utilities.releaseManagement.candidates', { count: series.Candidates.length })}
           </div>
 
           {primary && (
@@ -112,7 +112,7 @@ const SeriesRow = ({
             ? (
               <div>
                 <span className="font-semibold text-panel-text-danger">{series.FilesToAutoDeleteCount}</span>{' '}
-                {series.FilesToAutoDeleteCount === 1 ? 'file' : 'files'} to auto-delete
+                {translate('utilities.releaseManagement.filesToAutoDelete', { count: series.FilesToAutoDeleteCount })}
               </div>
             )
             : <div>{translate('utilities.releaseManagement.noAutoDelete')}</div>}

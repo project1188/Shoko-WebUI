@@ -86,7 +86,9 @@ const SeriesOverview = () => {
 
   return (
     <>
-      <title>{`${series.Name} > Overview | Shoko`}</title>
+      <title>
+        {translate('series.pageTitle', { name: series.Name, section: translate('series.tabs.overview') })}
+      </title>
       <div className="flex gap-x-6">
         <div className="flex w-full gap-x-6">
           <ShokoPanel
@@ -221,7 +223,10 @@ const SeriesOverview = () => {
               key={item.ID}
               image={item.Poster}
               title={item.Title}
-              subtitle={`${round(item.UserApproval.Value, 2)}% (${item.UserApproval.Votes} votes)`}
+              subtitle={translate('series.overview.votes', {
+                percent: round(item.UserApproval.Value, 2),
+                votes: item.UserApproval.Votes,
+              })}
               shokoId={item.ShokoID}
               anidbSeriesId={item.ID}
               inCollection={!!item.ShokoID}

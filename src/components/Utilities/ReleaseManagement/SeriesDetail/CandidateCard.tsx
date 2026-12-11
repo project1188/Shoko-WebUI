@@ -46,11 +46,12 @@ const CandidateCard = ({
   const isVersion = candidate.DecidingSignal === 'Version';
 
   let strategyLabel = '';
-  if (candidate.VersionStrategy === 'Consistent') strategyLabel = `v${candidate.Version} Consistent`;
-  else if (candidate.VersionStrategy === 'BestAvailable') {
+  if (candidate.VersionStrategy === 'Consistent') {
+    strategyLabel = translate('utilities.candidate.strategyConsistent', { version: candidate.Version });
+  } else if (candidate.VersionStrategy === 'BestAvailable') {
     strategyLabel = candidate.Version > 1
-      ? `Best Available (up to v${candidate.Version})`
-      : 'Best Available';
+      ? translate('utilities.candidate.strategyBestUpTo', { version: candidate.Version })
+      : translate('utilities.candidate.strategyBest');
   }
 
   const { mutateAsync: markVariation } = useMarkVariationMutation();
@@ -59,7 +60,7 @@ const CandidateCard = ({
       setMarkVariationsPending(true);
       await Promise.all(realFiles.map(file => markVariation({ fileId: file.VideoLocalID, variation: true })));
       resetQueries(['release-management']);
-      toast.success(`Marked ${realFiles.length} file${realFiles.length !== 1 ? 's' : ''} as variations`);
+      toast.success(translate('utilities.candidate.markedToast', { count: realFiles.length }));
     } catch (_error) {
       toast.error(translate('utilities.candidate.markFailed'));
     }
@@ -189,10 +190,8 @@ const CandidateCard = ({
             data-tooltip-content={translate('utilities.candidate.multiFileTooltip')}
           >
             (
-            {multiFileEpisodeCount}
-            &nbsp;
-            {multiFileEpisodeCount === 1 ? 'episode has' : 'episodes have'}
-            &nbsp;multiple files)
+            {multiFileEpisodeCount}{' '}
+            {translate('utilities.candidate.episodesHaveMultipleFiles', { count: multiFileEpisodeCount })})
           </span>
         )}
 
@@ -204,7 +203,7 @@ const CandidateCard = ({
             <>
               &nbsp;(
               <span className="text-panel-text-danger">
-                {candidate.RedundantFileCount} to delete
+                {translate('utilities.candidate.toDelete', { count: candidate.RedundantFileCount })}
                 {redundantEpisodeStr && `, ${redundantEpisodeStr}`}
               </span>
               )
@@ -213,9 +212,7 @@ const CandidateCard = ({
           {variationFiles.length > 0 && (
             <>
               &nbsp;(+
-              {variationFiles.length}
-              &nbsp;
-              {variationFiles.length === 1 ? 'variation' : 'variations'})
+              {variationFiles.length} {translate('utilities.common.variations', { count: variationFiles.length })})
             </>
           )}
           &nbsp;,&nbsp;

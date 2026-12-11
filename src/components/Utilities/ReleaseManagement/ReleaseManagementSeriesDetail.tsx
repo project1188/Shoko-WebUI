@@ -121,7 +121,7 @@ const ReleaseManagementSeriesDetail = () => {
 
   useEffect(() => {
     if (seriesQuery.isError) {
-      toast.error(`Series ${seriesId} is invalid`);
+      toast.error(translate('utilities.releaseManagement.invalidSeries', { id: seriesId }));
       navigate('/webui/utilities/release-management');
     }
   }, [navigate, seriesId, seriesQuery.isError]);

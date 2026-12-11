@@ -1,6 +1,8 @@
 const enStatus = {
+  'status.failed.databaseBlocked': 'Database blocked: {{reason}}',
   'status.failed.helpPrefix': 'Still stuck? Hop on our',
   'status.failed.helpSuffix': 'and share the message above.',
+  'status.failed.unknownReason': 'Unknown reason',
   'status.mascotAlt': 'mascot',
   'status.unsupported.blocked': 'You Shall Not Pass!',
   'status.unsupported.daily':

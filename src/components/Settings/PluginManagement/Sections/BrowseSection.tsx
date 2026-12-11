@@ -92,7 +92,7 @@ const Package = ({ plugin }: { plugin: PackageManifestInfoType }) => {
             </div>
             {installedVersion && (
               <Badge className="bg-panel-text-important text-button-primary-text">
-                {`Installed: ${installedVersion}`}
+                {translate('plugins.browse.installedWithVersion', { version: installedVersion })}
               </Badge>
             )}
           </div>
@@ -102,8 +102,7 @@ const Package = ({ plugin }: { plugin: PackageManifestInfoType }) => {
           </div>
 
           <div className="text-xs text-panel-text-important">
-            By&nbsp;
-            {plugin.Authors}
+            {translate('plugins.browse.by', { authors: plugin.Authors })}
           </div>
         </div>
       </div>

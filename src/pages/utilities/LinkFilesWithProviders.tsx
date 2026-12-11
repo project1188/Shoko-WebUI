@@ -282,16 +282,15 @@ const LinkFilesWithProviders = () => {
     });
 
     if (failedAutoMatchCount > 0) {
-      toast.error(
-        failedAutoMatchCount === 1
-          ? 'Failed to auto-match an episode for 1 file'
-          : `Failed to auto-match an episode for ${failedAutoMatchCount} files`,
-      );
+      toast.error(translate('linking.toast.autoMatchFailed', { count: failedAutoMatchCount }));
     }
 
     if (unfilledRangeFillCount > 0) {
       toast.warning(
-        `Only ${selectedRows.length - unfilledRangeFillCount} of ${selectedRows.length} files could be range-filled`,
+        translate('linking.toast.rangeFillPartial', {
+          filled: selectedRows.length - unfilledRangeFillCount,
+          total: selectedRows.length,
+        }),
       );
     }
   };

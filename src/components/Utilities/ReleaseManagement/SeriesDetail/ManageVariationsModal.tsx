@@ -59,7 +59,10 @@ const ManageVariationsModal = ({ onClose, seriesId, seriesTitle, show }: Props) 
       await Promise.all(ids.map(fileId => markVariation({ fileId, variation })));
       resetQueries(['release-management']);
       toast.success(
-        `${variation ? 'Marked' : 'Unmarked'} ${ids.length} ${ids.length !== 1 ? 'files' : 'file'} as variation`,
+        translate(
+          variation ? 'utilities.manageVariations.markedSuccess' : 'utilities.manageVariations.unmarkedSuccess',
+          { count: ids.length },
+        ),
       );
     } catch {
       toast.error(
@@ -94,11 +97,10 @@ const ManageVariationsModal = ({ onClose, seriesId, seriesTitle, show }: Props) 
           />
 
           <div className="text-sm opacity-65">
-            {selectedIds.size}
-            &nbsp;of&nbsp;
-            {allVideoLocalIds.length}
-            {allVideoLocalIds.length > 1 ? ' files' : ' file'}
-            &nbsp;selected
+            {translate(
+              'utilities.manageVariations.selectedOf',
+              { selected: selectedIds.size, total: allVideoLocalIds.length },
+            )}
           </div>
         </div>
       }

@@ -150,7 +150,9 @@ const SeriesEpisodes = () => {
 
   return (
     <>
-      <title>{`${series.Name} > Episodes | Shoko`}</title>
+      <title>
+        {translate('series.pageTitle', { name: series.Name, section: translate('series.tabs.episodes') })}
+      </title>
       <div className="flex w-full flex-col gap-6 lg:flex-row">
         <EpisodeSearchAndFilterPanel
           onFilterChange={onFilterChange}

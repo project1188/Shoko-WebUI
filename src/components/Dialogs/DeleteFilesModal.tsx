@@ -22,7 +22,7 @@ const Title = ({ fileCount }: { fileCount: number }) => (
     <div>
       <span className="text-panel-text-important">{fileCount}</span>
       &nbsp;
-      {fileCount === 1 ? 'File' : 'Files'}
+      {translate('dialogs.deleteFiles.filesLabel', { count: fileCount })}
     </div>
   </div>
 );
@@ -45,7 +45,7 @@ const DeleteFilesModal = (props: Props) => {
         >
           <div className="grow">
             {file.Locations[0]?.RelativePath?.split(/[/\\]+/g).slice(-2).join('/')
-              ?? `<missing file path for ${file.ID}>`}
+              ?? translate('dialogs.deleteFiles.missingPath', { id: file.ID })}
           </div>
           <div className="cursor-pointer text-panel-text-danger">
             <Icon path={mdiMinusCircleOutline} size={1} />

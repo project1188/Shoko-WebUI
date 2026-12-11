@@ -5,9 +5,11 @@ const enShell = {
   'shell.anidbBan.body.suffix':
     ' for excessive connection attempts. It happens and just means you’ll need to wait a bit for the temporary ban to expire.',
   'shell.anidbBan.checkOn': 'Shoko will automatically check your ban status on:',
+  'shell.anidbBan.detected': 'AniDB {{type}} Ban Detected!',
   'shell.anidbBan.docsLink': 'AniDB Ban | Shoko Docs',
   'shell.anidbBan.learnMore':
     'Click the link below to learn more and how you can minimize the chances of an AniDB Ban.',
+  'shell.anidbBan.modalHeader': 'AniDB {{type}} Ban Detected',
   'shell.avatar': 'avatar',
   'shell.checkingForUpdates': 'Checking for updates',
   'shell.dashboardSettings': 'Dashboard Settings',
@@ -22,6 +24,7 @@ const enShell = {
   'shell.nav.settings': 'Settings',
   'shell.nav.utilities': 'Utilities',
   'shell.noInternetConnection': 'No Internet Connection',
+  'shell.queueCount': 'Queue Count: {{count}}',
   'shell.serverUpdateAvailable': 'Server Update Available',
   'shell.utilities.duplicateFiles': 'Duplicate Files',
   'shell.utilities.fileSearch': 'File Search',

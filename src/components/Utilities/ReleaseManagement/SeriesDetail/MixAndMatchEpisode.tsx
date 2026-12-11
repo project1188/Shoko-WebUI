@@ -42,7 +42,7 @@ const getOptionSummary = (option: FileOption): string => {
   const parts: string[] = [];
   if (option.isChaptered) parts.push(translate('utilities.mixAndMatch.chapteredShort'));
   if (option.subtitleStreamCount > 0) {
-    parts.push(`${option.subtitleStreamCount} ${option.subtitleStreamCount === 1 ? 'sub' : 'subs'}`);
+    parts.push(translate('utilities.mixAndMatch.subCount', { count: option.subtitleStreamCount }));
   }
   if (option.version > 0) parts.push(`v${option.version}`);
   if (option.source) parts.push(option.source);
@@ -83,14 +83,14 @@ export const MixAndMatchEpisode = ({
         <div className="w-32 shrink-0">
           <div className="text-sm font-semibold">{`${episode.type} ${episode.number}`}</div>
           <div className="text-xs opacity-50">
-            {episode.options.length} {episode.options.length === 1 ? 'file' : 'files'}
+            {translate('utilities.mixAndMatch.fileCount', { count: episode.options.length })}
           </div>
         </div>
         <span className="min-w-0 grow text-sm">
           {!selectedPlaceID && (
             <span className="flex items-center gap-x-1 font-semibold text-panel-text-danger">
               <Icon path={mdiAlertOutline} size={0.6667} />
-              Unassigned
+              {translate('utilities.mixAndMatch.unassignedLabel')}
             </span>
           )}
           {selectedOption && (
@@ -163,16 +163,25 @@ export const MixAndMatchEpisode = ({
                     <div className="text-xs opacity-65">{summary}</div>
                     {(audioLanguages.length > 0 || subtitleLanguages.length > 0) && (
                       <div className="text-xs opacity-65">
-                        {audioLanguages.length > 0 && `Audio: ${audioLanguages.join(', ')}`}
-                        {audioLanguages.length > 0 && subtitleLanguages.length > 0 && ', '}
-                        {subtitleLanguages.length > 0 && `Subs: ${subtitleLanguages.join(', ')}`}
+                        {audioLanguages.length > 0
+                          && translate('utilities.common.audioList', { list: audioLanguages.join(', ') })}
+                        {audioLanguages.length > 0 && subtitleLanguages.length > 0
+                          && translate('utilities.common.listSeparator')}
+                        {subtitleLanguages.length > 0
+                          && translate('utilities.common.subtitleList', { list: subtitleLanguages.join(', ') })}
                       </div>
                     )}
                     {(!!releasedAt || !!importedAt) && (
                       <div className="text-xs opacity-65">
-                        {releasedAt && `Released: ${formatDate(releasedAt, 'MMMM Do, YYYY')}`}
-                        {releasedAt && importedAt && ', '}
-                        {importedAt && `Imported: ${formatDate(importedAt, 'MMMM Do, YYYY | HH:mm')}`}
+                        {releasedAt
+                          && translate('utilities.mixAndMatch.released', {
+                            date: formatDate(releasedAt, 'MMMM Do, YYYY'),
+                          })}
+                        {releasedAt && importedAt && translate('utilities.common.listSeparator')}
+                        {importedAt
+                          && translate('utilities.mixAndMatch.imported', {
+                            date: formatDate(importedAt, 'MMMM Do, YYYY | HH:mm'),
+                          })}
                       </div>
                     )}
                     {absolutePath != null
@@ -188,7 +197,7 @@ export const MixAndMatchEpisode = ({
                         data-tooltip-id="tooltip"
                         data-tooltip-content={originalFilename}
                       >
-                        Original: {originalFilename}
+                        {translate('utilities.mixAndMatch.original', { name: originalFilename })}
                       </div>
                     )}
                   </div>

@@ -1,6 +1,14 @@
 const enCollection = {
   'collection.cleanDescription.notAvailable': 'Description Not Available.',
+  'collection.countLabel.episode': {
+    one: 'Episode',
+    other: 'Episodes',
+  },
   'collection.countLabel.series': 'Series',
+  'collection.countLabel.special': {
+    one: 'Special',
+    other: 'Specials',
+  },
   'collection.displaySettings.anidbOptions': 'AniDB Options',
   'collection.displaySettings.backdropFallback': 'Show Backdrop if Thumbnail is missing',
   'collection.displaySettings.customTags': 'Custom Tags',
@@ -18,6 +26,7 @@ const enCollection = {
   'collection.displaySettings.unwatchedEpisodeCount': 'Unwatched Episode Count',
   'collection.imageUpload.browse': 'Browse',
   'collection.imageUpload.dropHere': 'Drag & drop an image here',
+  'collection.imageUpload.header': 'Upload {{type}}',
   'collection.imageUpload.onlyImages': 'Only image files are supported.',
   'collection.imageUpload.or': 'or',
   'collection.imageUpload.previewAlt': 'Preview',
@@ -26,11 +35,17 @@ const enCollection = {
   'collection.list.editSeries': 'Edit Series',
   'collection.list.ongoingSeries': 'Ongoing Series',
   'collection.poster.allWatched': 'All files have been watched',
+  'collection.poster.episodeCount': {
+    one: '{{count}} Episode',
+    other: '{{count}} Episodes',
+  },
   'collection.poster.noFiles': 'Series does not have files',
   'collection.seriesInfo.airdate': 'Airdate',
   'collection.seriesInfo.currentlyAiring': 'Currently Airing',
   'collection.seriesInfo.finished': 'Finished',
   'collection.seriesInfo.length': 'Length',
+  'collection.seriesInfo.minutesPerEpisode': '{{count}} Mins/Episode',
+  'collection.seriesInfo.ongoingRange': '{{date}} - Ongoing',
   'collection.seriesInfo.season': 'Season',
   'collection.seriesInfo.studio': 'Studio',
   'collection.seriesInfo.studioNotListed': 'Studio Not Listed',
@@ -38,9 +53,14 @@ const enCollection = {
   'collection.seriesMetadataLink.removeLink': 'Remove Link',
   'collection.timeline.title': 'Timeline',
   'collection.title.filtered': 'Filtered',
+  'collection.title.itemCount': {
+    one: '{{count}} Item',
+    other: '{{count}} Items',
+  },
   'collection.title.searchResults': 'Search Results',
   'collection.titleOptions.editFilter': 'Edit Filter',
   'collection.titleOptions.filterPresets': 'Filter Presets',
+  'collection.titleOptions.switchMode': 'Switch to {{mode}} mode',
   'collection.toast.filterExpressionsLoadFailed': 'Could not load filter expressions, try again.',
   'collection.topPanel.adultsOnly': '18+ Adults Only',
   'collection.topPanel.editTags': 'Edit Tags',
@@ -55,6 +75,8 @@ const enCollection = {
   'collection.userStats.temp': '(Temp)',
   'collection.userStats.watched': 'Watched',
   'collection.view.empty': 'No series/groups available!',
+  'collection.view.list': 'list',
+  'collection.view.poster': 'poster',
 } as const;
 
 export type CollectionKey = keyof typeof enCollection;

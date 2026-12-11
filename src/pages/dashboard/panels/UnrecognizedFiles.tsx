@@ -23,8 +23,8 @@ const FileItem = ({ file }: { file: FileType }) => {
   const { mutate: rescanFile } = useRescanFileMutation();
   const handleRescan = (id: number) =>
     rescanFile(id, {
-      onSuccess: () => toast.success('Rescanning file!'),
-      onError: error => toast.error(`Rescan failed for file! ${error.message}`),
+      onSuccess: () => toast.success(translate('dashboard.unrecognizedFiles.rescanning')),
+      onError: error => toast.error(translate('dashboard.unrecognizedFiles.rescanFailed', { error: error.message })),
     });
 
   return (
@@ -109,7 +109,7 @@ const UnrecognizedFiles = () => {
         <div className="text-xl font-semibold">
           <span className="text-panel-text-important">{fileCount}</span>
           &nbsp;
-          <span>{fileCount === 1 ? 'File' : 'Files'}</span>
+          <span>{translate('dashboard.unrecognizedFiles.fileLabel', { count: fileCount })}</span>
         </div>
       }
       isFetching={filesQuery.isPending}

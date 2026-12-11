@@ -75,7 +75,7 @@ const ManagedFolders = () => {
 
   return (
     <>
-      <title>First Run &gt; Managed Folders | Shoko</title>
+      <title>{translate('firstRun.pageTitle', { step: translate('firstRun.step.managedFolders') })}</title>
       <TransitionDiv className="flex max-w-152 flex-col justify-center gap-y-6 overflow-y-auto">
         <div className="text-xl font-semibold">{translate('firstRun.step.managedFolders')}</div>
         <div className="text-justify">{translate('firstRun.managedFolders.description')}</div>

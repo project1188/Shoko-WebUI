@@ -20,7 +20,7 @@ const Acknowledgement = () => {
 
   return (
     <>
-      <title>First Run &gt; Acknowledgement | Shoko</title>
+      <title>{translate('firstRun.pageTitle', { step: translate('firstRun.step.acknowledgement') })}</title>
       <TransitionDiv className="flex max-w-152 flex-col justify-center gap-y-6 text-justify">
         <div className="text-xl font-semibold">{translate('firstRun.step.acknowledgement')}</div>
         <div>{translate('firstRun.acknowledgement.disclaimer')}</div>

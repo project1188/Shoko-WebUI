@@ -80,7 +80,7 @@ const SelectReleaseGroup = ({
                 className="cursor-pointer px-2 py-0.5 text-panel-text transition-colors select-none data-focus:text-panel-text-primary"
               >
                 <div className="grow truncate">
-                  Create &quot;{query.trim()}&quot;
+                  {translate('linking.group.create', { name: query.trim() })}
                 </div>
               </ComboboxOption>
             )}

@@ -17,14 +17,14 @@ const SeriesUserStats = ({ series }: SeriesInfoProps) => (
       <div className="flex flex-row gap-x-1 font-normal">
         <span>{formatThousand(series.Sizes.Local.Episodes)}</span>
         <span>
-          {series.Sizes.Local.Episodes !== 1 ? 'Episodes' : 'Episode'}
+          {translate('collection.countLabel.episode', { count: series.Sizes.Local.Episodes })}
         </span>
         {series.Sizes.Local.Specials > 0 && (
           <>
             <span>|</span>
             <span>{formatThousand(series.Sizes.Local.Specials)}</span>
             <span>
-              {series.Sizes.Local.Specials !== 1 ? 'Specials' : 'Special'}
+              {translate('collection.countLabel.special', { count: series.Sizes.Local.Specials })}
             </span>
           </>
         )}
@@ -36,14 +36,14 @@ const SeriesUserStats = ({ series }: SeriesInfoProps) => (
       <div className="flex flex-row gap-x-1 font-normal">
         <span>{formatThousand(series.Sizes.Watched.Episodes)}</span>
         <span>
-          {series.Sizes.Watched.Episodes !== 1 ? 'Episodes' : 'Episode'}
+          {translate('collection.countLabel.episode', { count: series.Sizes.Watched.Episodes })}
         </span>
         {series.Sizes.Total.Specials > 0 && series.Sizes.Watched.Specials > 0 && (
           <>
             <span>|</span>
             <span>{formatThousand(series.Sizes.Watched.Specials)}</span>
             <span>
-              {series.Sizes.Watched.Specials !== 1 ? 'Specials' : 'Special'}
+              {translate('collection.countLabel.special', { count: series.Sizes.Watched.Specials })}
             </span>
           </>
         )}
@@ -62,7 +62,7 @@ const SeriesUserStats = ({ series }: SeriesInfoProps) => (
               >
                 {formatThousand(series.Sizes.Missing.Episodes)}
                 &nbsp;
-                {series.Sizes.Missing.Episodes !== 1 ? 'Episodes' : 'Episode'}
+                {translate('collection.countLabel.episode', { count: series.Sizes.Missing.Episodes })}
               </Link>
             )}
             {series.Sizes.Missing.Episodes > 0 && series.Sizes.Missing.Specials > 0 && <span>|</span>}
@@ -73,7 +73,7 @@ const SeriesUserStats = ({ series }: SeriesInfoProps) => (
               >
                 {formatThousand(series.Sizes.Missing.Specials)}
                 &nbsp;
-                {series.Sizes.Missing.Specials !== 1 ? 'Specials' : 'Special'}
+                {translate('collection.countLabel.special', { count: series.Sizes.Missing.Specials })}
               </Link>
             )}
           </div>

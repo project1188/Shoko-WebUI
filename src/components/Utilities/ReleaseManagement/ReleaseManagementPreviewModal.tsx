@@ -77,8 +77,9 @@ const SeriesPreviewRow = (
           </div>
 
           <div className="text-sm font-semibold opacity-65">
-            <span className="font-semibold text-panel-text-danger">{includedFiles.length}</span>
-            {includedFiles.length === 1 ? ' file' : ' files'} to delete,&nbsp;
+            <span className="font-semibold text-panel-text-danger">{includedFiles.length}</span>{' '}
+            {translate('utilities.preview.filesToDelete', { count: includedFiles.length })}
+            &nbsp;
             {prettyBytes(includedSize, { binary: true })}
           </div>
         </div>
@@ -225,8 +226,8 @@ const ReleaseManagementPreviewModal = ({
       {
         onSuccess: () => {
           toast.success(
-            'Deletion queued',
-            `${placeIDs.length} ${placeIDs.length === 1 ? 'file' : 'files'} queued for deletion.`,
+            translate('utilities.preview.deletionQueuedTitle'),
+            translate('utilities.preview.deletionQueuedBody', { count: placeIDs.length }),
           );
           onClose();
           resetQueries(['release-management']);
@@ -251,10 +252,10 @@ const ReleaseManagementPreviewModal = ({
             {totalFiles > 0
               ? (
                 <>
-                  <span className="font-semibold text-panel-text-danger">{totalFiles}</span>
-                  {` ${totalFiles === 1 ? 'file' : 'files'}, `}
-                  <span className="font-semibold">{prettyBytes(totalSize, { binary: true })}</span>
-                  {' to free'}
+                  <span className="font-semibold text-panel-text-danger">{totalFiles}</span>{' '}
+                  {translate('utilities.preview.filesToDelete', { count: totalFiles })}{' '}
+                  <span className="font-semibold">{prettyBytes(totalSize, { binary: true })}</span>{' '}
+                  {translate('utilities.preview.toFree')}
                 </>
               )
               : translate('utilities.preview.noFilesSelected')}

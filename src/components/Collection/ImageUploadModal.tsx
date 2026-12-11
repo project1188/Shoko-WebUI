@@ -87,7 +87,7 @@ const ImageUploadModal = ({ id, imageType, onClose, show, type }: ImageUploadMod
         setPreviewUrl(null);
       }}
       size="md"
-      header={`Upload ${imageLabel}`}
+      header={translate('collection.imageUpload.header', { type: imageLabel })}
       footer={
         <div className="flex justify-end gap-x-3">
           <Button

@@ -104,7 +104,7 @@ const MultiValueCriteriaModal = ({ catalogEntry, node, onClose, onRemove, show }
       show={show}
       size="sm"
       onRequestClose={handleCancel}
-      header={`Edit Condition - ${catalogEntry.Name}`}
+      header={translate('filter.criteria.editCondition', { name: catalogEntry.Name })}
       subHeader={catalogEntry.Description}
       fullHeight
     >

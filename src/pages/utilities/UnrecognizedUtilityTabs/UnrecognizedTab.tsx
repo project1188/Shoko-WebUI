@@ -100,8 +100,8 @@ const Menu = (
         removeFolder: true,
       },
       {
-        onSuccess: () => toast.success(`${selectedRows.length} files deleted!`),
-        onError: () => toast.error('Files could not be deleted!'),
+        onSuccess: () => toast.success(translate('unrecognized.toast.deleteSuccess', { count: selectedRows.length })),
+        onError: () => toast.error(translate('unrecognized.toast.deleteFailed')),
       },
     );
     setSelectedRows([]);
@@ -116,8 +116,10 @@ const Menu = (
       .allSettled(promises)
       .then((result) => {
         const failedCount = countBy(result, 'status').rejected;
-        if (failedCount) toast.error(`Error ignoring ${failedCount} files!`);
-        if (failedCount !== selectedRows.length) toast.success(`${selectedRows.length} files ignored!`);
+        if (failedCount) toast.error(translate('unrecognized.toast.ignoreFailed', { count: failedCount }));
+        if (failedCount !== selectedRows.length) {
+          toast.success(translate('unrecognized.toast.ignoreSuccess', { count: selectedRows.length }));
+        }
         setSelectedRows([]);
       })
       .catch(console.error);
@@ -130,8 +132,10 @@ const Menu = (
       .allSettled(promises)
       .then((result) => {
         const failedCount = countBy(result, 'status').rejected;
-        if (failedCount) toast.error(`Rehash failed for ${failedCount} files!`);
-        if (failedCount !== selectedRows.length) toast.success(`Rehashing ${selectedRows.length} files!`);
+        if (failedCount) toast.error(translate('unrecognized.toast.rehashFailed', { count: failedCount }));
+        if (failedCount !== selectedRows.length) {
+          toast.success(translate('unrecognized.toast.rehashSuccess', { count: selectedRows.length }));
+        }
         setSelectedRows([]);
       })
       .catch(console.error);
@@ -144,8 +148,10 @@ const Menu = (
       .allSettled(promises)
       .then((result) => {
         const failedCount = countBy(result, 'status').rejected;
-        if (failedCount) toast.error(`Rescan failed for ${failedCount} files!`);
-        if (failedCount !== selectedRows.length) toast.success(`Rescanning ${selectedRows.length} files!`);
+        if (failedCount) toast.error(translate('unrecognized.toast.rescanFailed', { count: failedCount }));
+        if (failedCount !== selectedRows.length) {
+          toast.success(translate('unrecognized.toast.rescanSuccess', { count: selectedRows.length }));
+        }
         setSelectedRows([]);
       })
       .catch(console.error);

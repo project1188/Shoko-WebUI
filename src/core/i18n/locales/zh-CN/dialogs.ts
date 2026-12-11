@@ -5,9 +5,12 @@ const zhDialogs: Record<DialogsKey, TranslationValue> = {
   'dialogs.browseFolder.title': '选择受管文件夹',
   'dialogs.deleteFiles.confirm': '请确认你要删除以下文件。此操作具有破坏性，且无法撤销。',
   'dialogs.deleteFiles.confirmButton': '删除文件',
+  'dialogs.deleteFiles.filesLabel': '个文件',
+  'dialogs.deleteFiles.missingPath': '<文件 {{id}} 缺少路径>',
   'dialogs.deleteFiles.removeHint': '如果误添加了文件，请点击文件名右侧的图标将其移除。',
   'dialogs.deleteFiles.title': '删除确认',
   'dialogs.hashTypes.enabledAlgorithms': '已启用的算法',
+  'dialogs.hashTypes.title': '{{name}} - 哈希类型',
   'dialogs.metadataExport.automaticHint': '自动链接是由 Shoko 创建、尚未经用户验证的链接。',
   'dialogs.metadataExport.automaticLinks': '自动链接',
   'dialogs.metadataExport.automaticOnly': '仅自动',
@@ -23,6 +26,7 @@ const zhDialogs: Record<DialogsKey, TranslationValue> = {
   'dialogs.metadataExport.mappedOnly': '仅已映射',
   'dialogs.metadataExport.sections': '分类',
   'dialogs.metadataExport.sectionsRequired': '请至少选择一个要导出的分类。',
+  'dialogs.metadataExport.title': '导出 {{source}} 交叉引用',
   'dialogs.metadataExport.unmappedOnly': '仅未映射',
   'dialogs.metadataExport.verifiedOnly': '仅用户已验证',
   'dialogs.metadataImport.browse': '浏览',
@@ -34,6 +38,7 @@ const zhDialogs: Record<DialogsKey, TranslationValue> = {
   'dialogs.metadataImport.removeExisting.description': '移除文件中每个 AniDB 剧集现有但不属于该文件的电影和剧集链接。',
   'dialogs.metadataImport.removeExisting.label': '移除现有链接',
   'dialogs.releaseManagement.title': '发布管理设置',
+  'dialogs.textSources.title': '{{type}}来源',
 };
 
 export default zhDialogs;

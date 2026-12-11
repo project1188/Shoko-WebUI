@@ -100,7 +100,7 @@ const GeneralSettings = () => {
             themePathHref.value = `${path.pathname}${path.search}`;
 
             updateSetting('WebUI_Settings', 'theme', `theme-${data.ID}`);
-            toast.info(`Successfully uploaded theme "${data.Name}"`);
+            toast.info(translate('settings.general.themeUploaded', { name: data.Name }));
           })
           .catch(console.error);
       },

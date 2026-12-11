@@ -104,7 +104,7 @@ const Group = ({ group }: { group: WebuiSeriesFileSummaryGroupType }) => {
     }
     if (group.AudioLanguages) {
       if (group.AudioStreamCount !== undefined) {
-        conditions.push(`Multi Audio (${group.AudioLanguages.join(', ')})`);
+        conditions.push(translate('series.files.multiAudio', { languages: group.AudioLanguages.join(', ') }));
       } else {
         conditions.push(group.AudioLanguages.join(', '));
       }
@@ -119,7 +119,7 @@ const Group = ({ group }: { group: WebuiSeriesFileSummaryGroupType }) => {
     }
     if (group.SubtitleLanguages) {
       if (group.SubtitleStreamCount !== undefined) {
-        conditions.push(`Multi Audio (${group.SubtitleLanguages.join(', ')})`);
+        conditions.push(translate('series.files.multiAudio', { languages: group.SubtitleLanguages.join(', ') }));
       } else {
         conditions.push(group.SubtitleLanguages.join(', '));
       }

@@ -59,7 +59,7 @@ const EpisodeFiles = ({ anidbSeriesId, episodeFiles, episodeId, seriesId }: Prop
         toast.success(translate('series.files.deleted'));
         invalidateQueries(['episode', 'files', episodeId]);
       },
-      onError: error => toast.error(`Failed to delete file! ${error.message}`),
+      onError: error => toast.error(translate('series.files.deleteFailed', { error: error.message })),
     });
   };
 
@@ -69,7 +69,7 @@ const EpisodeFiles = ({ anidbSeriesId, episodeFiles, episodeId, seriesId }: Prop
         toast.success(translate('series.files.releaseInfoRemoved'));
         invalidateQueries(['episode', 'files', episodeId]);
       },
-      onError: error => toast.error(`Failed to remove release info! ${error.message}`),
+      onError: error => toast.error(translate('series.files.releaseInfoFailed', { error: error.message })),
     });
   };
 
@@ -80,14 +80,14 @@ const EpisodeFiles = ({ anidbSeriesId, episodeFiles, episodeId, seriesId }: Prop
 
   const handleAddToMyList = (id: number) =>
     addFileToMyList(id, {
-      onSuccess: () => toast.success('Added file to MyList!'),
-      onError: error => toast.error(`Failed to add file to MyList! ${error.message}`),
+      onSuccess: () => toast.success(translate('series.files.addedToMyList')),
+      onError: error => toast.error(translate('series.files.addToMyListFailed', { error: error.message })),
     });
 
   const handleRescan = (id: number) =>
     rescanFile(id, {
-      onSuccess: () => toast.success('Rescanning file!'),
-      onError: error => toast.error(`Rescan failed for file! ${error.message}`),
+      onSuccess: () => toast.success(translate('series.files.rescanning')),
+      onError: error => toast.error(translate('series.files.rescanFailed', { error: error.message })),
     });
 
   const handleMarkVariation = (fileId: number, variation: boolean) =>
@@ -95,7 +95,12 @@ const EpisodeFiles = ({ anidbSeriesId, episodeFiles, episodeId, seriesId }: Prop
       onSuccess: () =>
         toast.success(translate(variation ? 'series.files.markedVariation' : 'series.files.unmarkedVariation')),
       onError: error =>
-        toast.error(`${variation ? 'Marking' : 'Unmarking'} file as variation failed! ${error.message}`),
+        toast.error(
+          translate(
+            variation ? 'series.files.markVariationFailed' : 'series.files.unmarkVariationFailed',
+            { error: error.message },
+          ),
+        ),
     });
 
   const handleCopyToClipboard = (id: string) => {

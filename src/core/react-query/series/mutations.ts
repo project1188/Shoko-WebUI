@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 
 import { axios } from '@/core/axios';
 import { translate } from '@/core/i18n';
-import { imageEntityLabels } from '@/core/react-query/image-management/helpers';
+import { getImageEntityLabel } from '@/core/react-query/image-management/helpers';
 import { invalidateQueries } from '@/core/react-query/queryClient';
 import toast from '@/core/toast';
 
@@ -138,28 +138,31 @@ export const useUploadSeriesImageMutation = () =>
       return axios.post(`Series/${seriesId}/Images/${imageType}/Upload`, formData);
     },
     onSuccess: (_, { imageType, seriesId }) => {
-      toast.success(`${imageEntityLabels[imageType]} uploaded successfully!`);
+      toast.success(translate('messages.image.uploaded', { type: getImageEntityLabel(imageType) }));
       invalidateQueries(['series', seriesId, 'images']);
     },
-    onError: (_, { imageType }) => toast.error(`Failed to upload ${imageEntityLabels[imageType].toLowerCase()}`),
+    onError: (_, { imageType }) =>
+      toast.error(translate('messages.image.uploadFailed', { type: getImageEntityLabel(imageType) })),
   });
 
 export const useSetSeriesPreferredImageMutation = (seriesId: number, imageType: ImageEntityValues) =>
   useMutation({
     mutationFn: (ID: string) => axios.put(`Series/${seriesId}/Images/${imageType}/Default`, { ID }),
     onSuccess: () => {
-      toast.success(`Preferred ${imageEntityLabels[imageType]} has been set.`);
+      toast.success(translate('messages.image.preferredSet', { type: getImageEntityLabel(imageType) }));
       invalidateQueries(['series', seriesId]);
     },
-    onError: () => toast.error(`Failed to set preferred ${imageEntityLabels[imageType]}.`),
+    onError: () =>
+      toast.error(translate('messages.image.preferredSetFailed', { type: getImageEntityLabel(imageType) })),
   });
 
 export const useUnsetSeriesPreferredImageMutation = (seriesId: number, imageType: ImageEntityValues) =>
   useMutation({
     mutationFn: () => axios.delete(`Series/${seriesId}/Images/${imageType}/Default`),
     onSuccess: () => {
-      toast.success(`Preferred ${imageEntityLabels[imageType]} has been unset.`);
+      toast.success(translate('messages.image.preferredUnset', { type: getImageEntityLabel(imageType) }));
       invalidateQueries(['series', seriesId]);
     },
-    onError: () => toast.error(`Failed to unset preferred ${imageEntityLabels[imageType]}.`),
+    onError: () =>
+      toast.error(translate('messages.image.preferredUnsetFailed', { type: getImageEntityLabel(imageType) })),
   });

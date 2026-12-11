@@ -35,7 +35,7 @@ const SingleTag = ({ onTagExpand, tag }: { tag: TagType, onTagExpand: (tag: TagT
             size={1}
             className={tag.Source === 'User' ? 'text-panel-icon-important' : 'text-panel-icon-action'}
             data-tooltip-id="tooltip"
-            data-tooltip-content={`${tag.Source} Tag`}
+            data-tooltip-content={translate('series.tags.sourceTooltip', { source: tag.Source })}
           />
         </div>
       </div>
@@ -123,7 +123,9 @@ const SeriesTags = () => {
   };
   return (
     <>
-      <title>{`${series.Name} > Tags | Shoko`}</title>
+      <title>
+        {translate('series.pageTitle', { name: series.Name, section: translate('series.tabs.tags') })}
+      </title>
       <div className="flex w-full gap-x-6">
         <TagsSearchAndFilterPanel
           seriesId={series.IDs.ID}

@@ -43,9 +43,15 @@ const ScheduledActionItem = ({ action, onEditTriggers }: Props) => {
   const busy = isBusy(action.State);
   const badge = getStateBadge(action);
 
-  const handleInvoke = () => invoke(action.ID, { onSuccess: () => toast.success(`"${action.Name}" queued!`) });
+  const handleInvoke = () =>
+    invoke(action.ID, {
+      onSuccess: () => toast.success(translate('plugins.scheduledActions.queued', { name: action.Name })),
+    });
 
-  const handleCancel = () => cancel(action.ID, { onSuccess: () => toast.info(`Cancelling "${action.Name}".`) });
+  const handleCancel = () =>
+    cancel(action.ID, {
+      onSuccess: () => toast.info(translate('plugins.scheduledActions.cancelling', { name: action.Name })),
+    });
 
   const handleRun = () => {
     if (action.RequiresConfirmation) setShowConfirm(true);
@@ -54,7 +60,9 @@ const ScheduledActionItem = ({ action, onEditTriggers }: Props) => {
 
   const triggersText = action.Triggers.map(describeTrigger).join(', ');
   const nextRunText = describeNextRun(action.NextRunAt, triggersText);
-  const summary = action.NextRunAt ? `Next: ${nextRunText} | ${triggersText}` : nextRunText;
+  const summary = action.NextRunAt
+    ? translate('plugins.scheduledActions.summary', { next: nextRunText, triggers: triggersText })
+    : nextRunText;
 
   return (
     <InsetPanel className="flex flex-col">
@@ -158,10 +166,10 @@ const ScheduledActionItem = ({ action, onEditTriggers }: Props) => {
         show={showConfirm}
         onClose={() => setShowConfirm(false)}
         onConfirm={handleInvoke}
-        title={`Run ${action.Name}`}
-        confirmText="Run Now"
+        title={translate('plugins.scheduledActions.runTitle', { name: action.Name })}
+        confirmText={translate('plugins.scheduledActions.runNow')}
       >
-        {action.ConfirmationMessage ?? `Run "${action.Name}" now?`}
+        {action.ConfirmationMessage ?? translate('plugins.scheduledActions.runConfirm', { name: action.Name })}
       </ConfirmationPromptModal>
     </InsetPanel>
   );

@@ -70,7 +70,9 @@ const getStatus = (status: MetadataSourceStatusType) => {
   }
   if (status.IsPaused) {
     const suspensions = status.Suspensions.map(describeSuspension).join(' ');
-    const resumes = status.ResumesAt ? `Resumes ${dayjs(status.ResumesAt).format('MMMM Do, HH:mm')}.` : null;
+    const resumes = status.ResumesAt
+      ? translate('settings.metadata.status.resumes', { time: dayjs(status.ResumesAt).format('MMMM Do, HH:mm') })
+      : null;
     return {
       className: 'text-panel-text-warning',
       label: translate('settings.metadata.status.suspended'),

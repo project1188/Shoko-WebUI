@@ -238,7 +238,7 @@ const SettingsPage = () => {
                             <button
                               type="button"
                               data-tooltip-id="tooltip"
-                              data-tooltip-content={`Open ${page.Name} in new tab`}
+                              data-tooltip-content={translate('settings.page.openInNewTab', { name: page.Name })}
                               onClick={(event) => {
                                 event.preventDefault();
                                 event.stopPropagation();

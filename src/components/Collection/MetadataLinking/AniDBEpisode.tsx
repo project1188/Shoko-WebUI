@@ -31,13 +31,15 @@ const AniDBEpisode = ({ episode, extra, isOdd, onIconClick }: Props) => (
     <div
       className={cx('flex grow flex-col', extra && 'opacity-65')}
       data-tooltip-id="tooltip"
-      data-tooltip-content={episode.AniDB?.Title ?? `Episode ${episode.AniDB?.EpisodeNumber ?? '??'}`}
+      data-tooltip-content={episode.AniDB?.Title
+        ?? translate('metadata.linking.episodeFallbackTitle', { number: episode.AniDB?.EpisodeNumber ?? '??' })}
     >
       <div className="line-clamp-1 text-xs font-semibold opacity-65">
         {episode.AniDB?.AirDate ?? translate('metadata.linking.airdateUnknown')}
       </div>
       <div className="line-clamp-1">
-        {episode.AniDB?.Title ?? `Episode ${episode.AniDB?.EpisodeNumber ?? '??'}`}
+        {episode.AniDB?.Title
+          ?? translate('metadata.linking.episodeFallbackTitle', { number: episode.AniDB?.EpisodeNumber ?? '??' })}
       </div>
     </div>
 

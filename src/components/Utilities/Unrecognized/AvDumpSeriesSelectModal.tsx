@@ -32,10 +32,7 @@ const Title = ({ count, step, stepCount }: { count: number, step: number, stepCo
         {translate('unrecognized.avdump.addSeriesTitle')}
       </div>
       <div className="flex text-base font-semibold">
-        Step &nbsp;
-        {step}
-        /
-        {stepCount}
+        {translate('unrecognized.avdump.step', { step, stepCount })}
       </div>
     </div>
     <div className="flex grow" />
@@ -102,8 +99,10 @@ const AvDumpSeriesSelectModal = ({ fileIds, links, onClose, show }: Props) => {
       .allSettled(promises)
       .then((result) => {
         const failedCount = countBy(result, 'status').rejected;
-        if (failedCount) toast.error(`Rescan failed for ${failedCount} files!`);
-        if (failedCount !== fileIds.length) toast.success(`Rescanning ${fileIds.length} files!`);
+        if (failedCount) toast.error(translate('unrecognized.toast.rescanFailed', { count: failedCount }));
+        if (failedCount !== fileIds.length) {
+          toast.success(translate('unrecognized.toast.rescanSuccess', { count: fileIds.length }));
+        }
       })
       .catch(console.error);
   };

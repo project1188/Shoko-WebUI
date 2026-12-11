@@ -18,7 +18,7 @@ import type { EpisodeType } from '@/core/types/api/episode';
 const getDuration = (duration: string) => {
   const minutes = dayjs.duration(convertTimeSpanToMs(duration)).asMinutes();
   const intMinutes = Math.round(toNumber(minutes));
-  return `${intMinutes} minutes`;
+  return translate('series.episodeDetails.duration', { minutes: intMinutes });
 };
 
 const handleCopyToClipboard = (id: string) => {

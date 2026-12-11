@@ -3,7 +3,15 @@ import type { TranslationValue } from '@/core/i18n/types';
 
 const zhCollection: Record<CollectionKey, TranslationValue> = {
   'collection.cleanDescription.notAvailable': '暂无简介。',
+  'collection.countLabel.episode': {
+    one: '集',
+    other: '集',
+  },
   'collection.countLabel.series': '个系列',
+  'collection.countLabel.special': {
+    one: '特别篇',
+    other: '特别篇',
+  },
   'collection.displaySettings.anidbOptions': 'AniDB 选项',
   'collection.displaySettings.backdropFallback': '缩略图缺失时显示背景图',
   'collection.displaySettings.customTags': '自定义标签',
@@ -21,6 +29,7 @@ const zhCollection: Record<CollectionKey, TranslationValue> = {
   'collection.displaySettings.unwatchedEpisodeCount': '未观看集数',
   'collection.imageUpload.browse': '浏览',
   'collection.imageUpload.dropHere': '将图片拖放到此处',
+  'collection.imageUpload.header': '上传{{type}}',
   'collection.imageUpload.onlyImages': '仅支持图片文件。',
   'collection.imageUpload.or': '或',
   'collection.imageUpload.previewAlt': '预览',
@@ -29,11 +38,17 @@ const zhCollection: Record<CollectionKey, TranslationValue> = {
   'collection.list.editSeries': '编辑系列',
   'collection.list.ongoingSeries': '连载中系列',
   'collection.poster.allWatched': '所有文件均已观看',
+  'collection.poster.episodeCount': {
+    one: '{{count}} 集',
+    other: '{{count}} 集',
+  },
   'collection.poster.noFiles': '系列没有文件',
   'collection.seriesInfo.airdate': '播出日期',
   'collection.seriesInfo.currentlyAiring': '播出中',
   'collection.seriesInfo.finished': '已完结',
   'collection.seriesInfo.length': '时长',
+  'collection.seriesInfo.minutesPerEpisode': '{{count}} 分钟/集',
+  'collection.seriesInfo.ongoingRange': '{{date}} 起连载中',
   'collection.seriesInfo.season': '季度',
   'collection.seriesInfo.studio': '制作公司',
   'collection.seriesInfo.studioNotListed': '未列出制作公司',
@@ -41,9 +56,14 @@ const zhCollection: Record<CollectionKey, TranslationValue> = {
   'collection.seriesMetadataLink.removeLink': '移除链接',
   'collection.timeline.title': '时间线',
   'collection.title.filtered': '已筛选',
+  'collection.title.itemCount': {
+    one: '{{count}} 项',
+    other: '{{count}} 项',
+  },
   'collection.title.searchResults': '搜索结果',
   'collection.titleOptions.editFilter': '编辑筛选器',
   'collection.titleOptions.filterPresets': '筛选器预设',
+  'collection.titleOptions.switchMode': '切换到{{mode}}模式',
   'collection.toast.filterExpressionsLoadFailed': '无法加载筛选器表达式，请重试。',
   'collection.topPanel.adultsOnly': '18+ 仅限成人',
   'collection.topPanel.editTags': '编辑标签',
@@ -58,6 +78,8 @@ const zhCollection: Record<CollectionKey, TranslationValue> = {
   'collection.userStats.temp': '（临时）',
   'collection.userStats.watched': '已观看',
   'collection.view.empty': '暂无系列或合集！',
+  'collection.view.list': '列表',
+  'collection.view.poster': '海报',
 };
 
 export default zhCollection;

@@ -14,9 +14,9 @@ const parseMixedFlag = (
   falseLabel: string,
   value?: boolean,
 ): string => {
-  if (value == null) return 'N/A';
-  if (isMixed) return value ? `Mostly ${trueLabel}` : `Mostly ${falseLabel}`;
-  return value ? 'Yes' : 'No';
+  if (value == null) return translate('common.notAvailable');
+  if (isMixed) return translate('utilities.candidateSignals.mostly', { value: value ? trueLabel : falseLabel });
+  return value ? translate('common.yes') : translate('common.no');
 };
 
 const CandidateCardSignals = ({ candidate }: Props) => (

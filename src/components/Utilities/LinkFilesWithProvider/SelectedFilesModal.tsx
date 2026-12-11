@@ -48,7 +48,9 @@ const SelectedFilesModal = ({ files, onClose, show }: Props) => {
               <span className="line-clamp-1 truncate text-xs font-semibold opacity-65">
                 {formatFolderPath(folderName, relativePath)}
               </span>
-              <span className="line-clamp-1 truncate text-sm">{fileName ?? `<missing file path for ${file.ID}>`}</span>
+              <span className="line-clamp-1 truncate text-sm">
+                {fileName ?? translate('linking.missingFilePath', { id: file.ID })}
+              </span>
             </div>
           );
         })}

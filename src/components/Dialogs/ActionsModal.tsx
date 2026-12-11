@@ -93,7 +93,7 @@ const Action = ({ actionKey, length }: { actionKey: string, length: number }) =>
       return;
     }
     runAction(functionName, {
-      onSuccess: () => toast.success(`Running action "${name}"`),
+      onSuccess: () => toast.success(translate('shared.actionsModal.runningAction', { name })),
     });
   };
 

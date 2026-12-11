@@ -298,8 +298,8 @@ const MetadataLinkingContent = ({ source }: { source: string }) => {
       setLinkOverrides({});
       finishAndReturn(
         isNewLink
-          ? `Series has been linked and ${sourceName} related tasks for data and images have been added to the queue!`
-          : 'Episode links have been updated!',
+          ? translate('metadata.linking.linkedWithImageTasks', { source: sourceName })
+          : translate('metadata.linking.episodeLinksUpdated'),
       );
     } catch (_) {
       toast.error(translate('metadata.linking.saveLinksFailed'));
@@ -311,7 +311,7 @@ const MetadataLinkingContent = ({ source }: { source: string }) => {
     setCreateInProgress(true);
     try {
       await addLink({ ID: linkId });
-      finishAndReturn(`Series has been linked and ${sourceName} related tasks have been added to the queue!`);
+      finishAndReturn(translate('metadata.linking.linkedWithTasks', { source: sourceName }));
     } catch (_) {
       toast.error(translate('metadata.linking.saveLinksFailed'));
     }

@@ -42,7 +42,14 @@ const zhRenamer: Record<RenamerKey, TranslationValue> = {
   'renamer.disable.configEdited': '配置已修改，请先保存再重命名文件',
   'renamer.disable.noFiles': '未添加文件',
   'renamer.disable.noAction': '未选择重命名或移动，无需执行任何操作',
+  'renamer.toast.presetSaved': '“{{name}}”保存成功！',
+  'renamer.toast.presetSaveFailed': '“{{name}}”保存失败！',
+  'renamer.toast.presetDeleted': '“{{name}}”删除成功！',
+  'renamer.toast.presetDeleteFailed': '“{{name}}”删除失败！',
+  'renamer.toast.defaultSet': '{{name}} 已设为默认预设！',
   'renamer.toast.presetRenameFailed': '重命名预设时出错！',
+  'renamer.toast.presetCreated': '预设创建成功！',
+  'renamer.toast.presetCreatedDetail': '名称：“{{name}}”',
   'renamer.toast.presetCreateFailed': '创建预设时出错！',
 };
 

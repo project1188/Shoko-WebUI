@@ -204,10 +204,8 @@ const MixAndMatchTab = ({ selection, series, setSelection, setUnassignedCount }:
       >
         <Icon path={unassignedCount > 0 ? mdiAlertOutline : mdiCheckboxMarkedCircleOutline} size={0.8333} />
         {unassignedCount > 0
-          ? `${unassignedCount} ${
-            unassignedCount === 1 ? 'episode' : 'episodes'
-          } unassigned. Assign one release to each episode. No gaps allowed before previewing.`
-          : 'All episodes assigned'}
+          ? translate('utilities.mixAndMatch.unassigned', { count: unassignedCount })
+          : translate('utilities.mixAndMatch.allAssigned')}
       </div>
 
       {/* Episode accordion rows */}

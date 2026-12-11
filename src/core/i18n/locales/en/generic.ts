@@ -1,4 +1,5 @@
 const enGeneric = {
+  'generic.dynamicField.unsupportedType': 'Unsupported element type: {{type}}',
   'generic.dynamicForm.schemaLoadFailed': 'Failed to load configuration schema.',
   'generic.dynamicForm.unsupportedTab': 'Unsupported section type: tab',
   'generic.episodeSelect.filterPlaceholder': 'Filter by Episode Number or Name...',
@@ -33,6 +34,8 @@ const enGeneric = {
   'generic.imagePlaceholder.refreshBrowser': 'Please refresh your browser to correct.',
   'generic.imagePlaceholder.unavailable':
     'Image is not available. Run the validate image action or wait for the queue to settle.',
+  'generic.input.maxValue': 'Value cannot be greater than {{value}}!',
+  'generic.input.minValue': 'Value cannot be less than {{value}}!',
   'generic.passwordField.clearStored': 'Clear the stored value',
   'generic.passwordField.cleared': 'Cleared when saved',
   'generic.passwordField.keepStored': 'Keep the stored value',
@@ -52,6 +55,7 @@ const enGeneric = {
   'generic.seriesPoster.added': 'Series added successfully!',
   'generic.seriesPoster.inCollection': 'In Collection',
   'generic.seriesPoster.viewOnAniDB': 'View on AniDB',
+  'generic.treeView.fetchFolderFailed': 'Fetching folder {{path}} failed.',
 } as const;
 
 export type GenericKey = keyof typeof enGeneric;

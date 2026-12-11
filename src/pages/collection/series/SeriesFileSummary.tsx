@@ -33,13 +33,13 @@ const FilesSelectionHeader = ({ fileSummary, mode, setMode }: FileSelectionHeade
         ? (
           <>
             <span className="text-panel-text-important">{fileSummary?.Groups.length ?? 0}</span>
-            {fileSummary?.Groups?.length === 1 ? 'Entry' : 'Entries'}
+            {translate('series.files.entryCount', { count: fileSummary?.Groups.length ?? 0 })}
           </>
         )
         : (
           <>
             <span className="text-panel-text-important">{fileSummary?.MissingEpisodes.length ?? 0}</span>
-            {fileSummary?.MissingEpisodes?.length === 1 ? 'Entry' : 'Entries'}
+            {translate('series.files.entryCount', { count: fileSummary?.MissingEpisodes.length ?? 0 })}
           </>
         )}
     </div>
@@ -59,7 +59,9 @@ const SeriesFileSummary = () => {
 
   return (
     <>
-      <title>{`${series.Name} > Files | Shoko`}</title>
+      <title>
+        {translate('series.pageTitle', { name: series.Name, section: translate('series.tabs.files') })}
+      </title>
       <div className="flex w-full gap-x-6">
         <div className="flex flex-col gap-y-6">
           <FileOverview overview={fileSummary?.Overview} />

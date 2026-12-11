@@ -52,14 +52,17 @@ const TriggersModal = ({ action, onClose, show }: Props) => {
   const triggersText = draftTriggers.map(describeTrigger).join(', ');
   // The saved next run time belongs to the saved triggers, so it is only shown while the draft still matches them.
   const summary = !isEdited && action.NextRunAt
-    ? `Next: ${describeNextRun(action.NextRunAt, triggersText)} | ${triggersText}`
+    ? translate('plugins.scheduledActions.summary', {
+      next: describeNextRun(action.NextRunAt, triggersText),
+      triggers: triggersText,
+    })
     : describeNextRun(null, triggersText);
 
   const handleSave = () => {
     setErrors({});
     saveTriggers({ id: action.ID, triggers: draftTriggers }, {
       onSuccess: () => {
-        toast.success(`Triggers of "${action.Name}" saved!`);
+        toast.success(translate('plugins.triggers.saved', { name: action.Name }));
         onClose();
       },
       onError: error => setErrors(getValidationErrors(error)),
@@ -69,7 +72,7 @@ const TriggersModal = ({ action, onClose, show }: Props) => {
   const handleReset = () => {
     setErrors({});
     resetTriggers(action.ID, {
-      onSuccess: () => toast.success(`Triggers of "${action.Name}" reset to its defaults!`),
+      onSuccess: () => toast.success(translate('plugins.triggers.reset', { name: action.Name })),
     });
   };
 
@@ -127,7 +130,7 @@ const TriggersModal = ({ action, onClose, show }: Props) => {
             disabled={!action.HasCustomTriggers || isResetPending || isSavePending}
             tooltip={action.HasCustomTriggers ? '' : translate('plugins.triggers.defaultsInEffect')}
           >
-            Reset to Defaults
+            {translate('plugins.triggers.resetToDefaults')}
           </Button>
           <Button
             buttonType="primary"
@@ -177,11 +180,12 @@ const TriggersModal = ({ action, onClose, show }: Props) => {
 
         {errors['']?.map(error => <div key={error} className="text-sm text-panel-text-danger">{error}</div>)}
         <div className="text-xs opacity-65">
-          {`Times are in the server's time zone. Daily, weekly and monthly triggers must be at least ${
-            describeMinutes(minimumMinutes)
-          } apart. Defaults: ${
-            action.DefaultTriggers.length > 0 ? action.DefaultTriggers.map(describeTrigger).join(', ') : 'none'
-          }.`}
+          {translate('plugins.triggers.help', {
+            defaults: action.DefaultTriggers.length > 0
+              ? action.DefaultTriggers.map(describeTrigger).join(', ')
+              : translate('common.none'),
+            interval: describeMinutes(minimumMinutes),
+          })}
         </div>
       </div>
     </ModalPanel>

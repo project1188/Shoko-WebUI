@@ -21,9 +21,13 @@ const UserApiTokens = ({ token }: { token: AuthToken }) => {
   const onDeleteClick = () => {
     deleteToken(token.Device, {
       onSuccess: () => {
-        toast.success('API Key Deleted', `API Key ${token.Device} has been deleted!`, {
-          autoClose: 3000,
-        });
+        toast.success(
+          translate('plugins.apiKeys.deleted'),
+          translate('plugins.apiKeys.deletedMessage', { name: token.Device }),
+          {
+            autoClose: 3000,
+          },
+        );
       },
     });
   };
@@ -60,7 +64,7 @@ const ApiKeys = () => {
       .then(
         () =>
           toast.success(
-            'API Key has been copied to clipboard!',
+            translate('common.copiedToClipboard', { name: translate('plugins.apiKeys.name') }),
             undefined,
             {
               autoClose: 3000,
@@ -70,7 +74,7 @@ const ApiKeys = () => {
       )
       .catch((error) => {
         console.error(error);
-        toast.error('API Key copy failed!');
+        toast.error(translate('common.copyFailed', { name: translate('plugins.apiKeys.name') }));
       });
   };
 

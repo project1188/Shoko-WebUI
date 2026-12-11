@@ -172,8 +172,10 @@ const EditReleaseInfoModal = (props: Props) => {
     } as const,
     {
       label: formState.rangeFill
-        ? `Range Fill (from ${getEpisodePrefix(formState.rangeFill.episodeType)}${formState.rangeFill.rangeStart})`
-        : 'Range Fill (not set)',
+        ? translate('linking.edit.rangeFillFrom', {
+          episode: `${getEpisodePrefix(formState.rangeFill.episodeType)}${formState.rangeFill.rangeStart}`,
+        })
+        : translate('linking.edit.rangeFillNotSet'),
       value: RANGE_FILL_EPISODE_ID,
       type: 'Episode',
       AirDate: '',

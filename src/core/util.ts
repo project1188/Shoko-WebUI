@@ -59,9 +59,9 @@ export const copyToClipboard = async (text: string, entityName?: string) => {
     } else {
       await copy(text);
     }
-    if (entityName) toast.success(`${entityName} has been copied to the clipboard!`);
+    if (entityName) toast.success(translate('common.copiedToClipboard', { name: entityName }));
   } catch (error) {
-    if (entityName) toast.error(`${entityName} copy failed!`);
+    if (entityName) toast.error(translate('common.copyFailed', { name: entityName }));
     throw error;
   }
 };

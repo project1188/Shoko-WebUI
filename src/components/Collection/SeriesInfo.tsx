@@ -32,7 +32,7 @@ const SeriesInfo = ({ series }: SeriesInfoProps) => {
   const airDate = useMemo(() => {
     if (!startDate) return translate('common.unknown');
     const start = formatDate(startDate);
-    if (!endDate) return `${start} - Ongoing`;
+    if (!endDate) return translate('collection.seriesInfo.ongoingRange', { date: start });
     const end = formatDate(endDate);
     return start === end ? start : `${start} - ${end}`;
   }, [startDate, endDate]);
@@ -98,15 +98,11 @@ const SeriesInfo = ({ series }: SeriesInfoProps) => {
             &nbsp;
             {series?.Sizes.Total.Episodes}
             &nbsp;
-            {series?.Sizes.Total.Episodes > 1
-              ? 'Episodes'
-              : 'Episode'}
+            {translate('collection.countLabel.episode', { count: series?.Sizes.Total.Episodes })}
             <span className="mx-1">|</span>
             {series?.Sizes.Total.Specials}
             &nbsp;
-            {series?.Sizes.Total.Specials > 1
-              ? 'Specials'
-              : 'Special'}
+            {translate('collection.countLabel.special', { count: series?.Sizes.Total.Specials })}
           </div>
         </div>
         <div className="flex justify-between capitalize">
@@ -114,7 +110,9 @@ const SeriesInfo = ({ series }: SeriesInfoProps) => {
           <div className="truncate">
             &nbsp;
             {overview.RuntimeLength
-              ? `${dayjs.duration(convertTimeSpanToMs(overview.RuntimeLength)).asMinutes()} Mins/Episode`
+              ? translate('collection.seriesInfo.minutesPerEpisode', {
+                count: dayjs.duration(convertTimeSpanToMs(overview.RuntimeLength)).asMinutes(),
+              })
               : '--'}
           </div>
         </div>

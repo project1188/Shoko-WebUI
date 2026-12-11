@@ -48,8 +48,8 @@ const ManagedFolder = (props: ManagedFolderProps) => {
     rescanManagedFolder(folder.ID, {
       onSuccess: () =>
         toast.success(
-          'Scan Managed Folder Success',
-          `Managed Folder ${folder.Name} queued for scanning.`,
+          translate('settings.managedFolder.scanSuccessTitle'),
+          translate('settings.managedFolder.scanSuccessMessage', { name: folder.Name }),
         ),
     });
   };

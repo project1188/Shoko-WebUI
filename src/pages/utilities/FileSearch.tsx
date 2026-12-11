@@ -98,8 +98,8 @@ const Menu = (
         removeFolder: true,
       },
       {
-        onSuccess: () => toast.success(`${selectedRows.length} files deleted!`),
-        onError: () => toast.error('Files could not be deleted!'),
+        onSuccess: () => toast.success(translate('utilities.fileSearch.deletedToast', { count: selectedRows.length })),
+        onError: () => toast.error(translate('utilities.fileSearch.deleteFailed')),
       },
     );
     setSelectedRows([]);
@@ -116,7 +116,7 @@ const Menu = (
       });
     });
 
-    if (failedFiles) toast.error(`Rehash failed for ${failedFiles} files!`);
+    if (failedFiles) toast.error(translate('utilities.fileSearch.rehashFailed', { count: failedFiles }));
   };
 
   const rescanFiles = () => {
@@ -129,7 +129,7 @@ const Menu = (
       });
     });
 
-    if (failedFiles) toast.error(`Rescan failed for ${failedFiles} files!`);
+    if (failedFiles) toast.error(translate('utilities.fileSearch.rescanFailed', { count: failedFiles }));
   };
 
   const handleRename = () => {

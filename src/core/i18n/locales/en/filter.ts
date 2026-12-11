@@ -1,4 +1,5 @@
 const enFilter = {
+  'filter.sidebar.editingTitle': 'Filter - Editing "{{name}}"',
   'filter.sidebar.clearFilter': 'Clear Filter',
   'filter.sidebar.saveAsNewPreset': 'Save as new preset',
   'filter.criteria.addCondition': 'Add Condition',
@@ -7,6 +8,7 @@ const enFilter = {
   'filter.criteria.editCriteria': 'Edit Criteria',
   'filter.criteria.removeCriteria': 'Remove Criteria',
   'filter.criteria.removeCondition': 'Remove Condition',
+  'filter.criteria.editCondition': 'Edit Condition - {{name}}',
   'filter.criteria.matchAll': 'Match All',
   'filter.criteria.matchAny': 'Match Any',
   'filter.criteria.selectedValues': 'Selected Values',

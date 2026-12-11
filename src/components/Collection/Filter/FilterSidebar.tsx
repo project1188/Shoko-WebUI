@@ -104,8 +104,8 @@ const FilterSidebar = () => {
 
   const rootNode = tree ?? createEmptyGroupNode('And');
   const title = canSaveChanges && editingFilterQuery.data?.Name
-    ? `Filter - Editing "${editingFilterQuery.data.Name}"`
-    : 'Filter';
+    ? translate('filter.sidebar.editingTitle', { name: editingFilterQuery.data.Name })
+    : translate('common.filter');
 
   return (
     <ShokoPanel

@@ -105,12 +105,12 @@ const PluginUpdateSettingsModal = ({ onClose, show }: Props) => {
                   convertMsToTimeSpan(dayjs.duration(toNumber(event.target.value), 'days').asMilliseconds()),
                 )}
             >
-              <option value={7}>7 Days</option>
-              <option value={14}>14 Days</option>
-              <option value={30}>30 Days</option>
-              <option value={90}>90 Days</option>
-              <option value={180}>180 Days</option>
-              <option value={365}>1 Year</option>
+              <option value={7}>{translate('plugins.updateSettings.days', { count: 7 })}</option>
+              <option value={14}>{translate('plugins.updateSettings.days', { count: 14 })}</option>
+              <option value={30}>{translate('plugins.updateSettings.days', { count: 30 })}</option>
+              <option value={90}>{translate('plugins.updateSettings.days', { count: 90 })}</option>
+              <option value={180}>{translate('plugins.updateSettings.days', { count: 180 })}</option>
+              <option value={365}>{translate('plugins.updateSettings.years', { count: 1 })}</option>
             </SelectSmall>
           </div>
         </div>

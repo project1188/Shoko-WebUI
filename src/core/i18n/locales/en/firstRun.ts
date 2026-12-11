@@ -50,6 +50,7 @@ const enFirstRun = {
     'The sources Shoko gets information and images from besides AniDB. Everything here is saved with Next, except each provider\'s own settings, which are saved with their own button.',
   'firstRun.metadataSources.tab.searchOptions': 'Search Options',
   'firstRun.metadataSources.tabMetadata': 'Metadata',
+  'firstRun.pageTitle': 'First Run > {{step}} | Shoko',
   'firstRun.password': 'Password',
   'firstRun.startServer.description':
     'On this page you can try and start the server, startup progress will be reported below. After the startup and database creation process is complete you will be able to setup managed folders.',

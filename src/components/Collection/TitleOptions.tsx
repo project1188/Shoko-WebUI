@@ -1,5 +1,6 @@
 import type { ChangeEvent, MouseEventHandler } from 'react';
 import {
+  mdiCogOutline,
   mdiFilterMenuOutline,
   mdiFilterOutline,
   mdiFormatListText,
@@ -110,7 +111,14 @@ const TitleOptions = (props: Props) => {
         <OptionButton
           onClick={toggleMode}
           icon={mode === 'poster' ? mdiFormatListText : mdiViewGridOutline}
-          tooltip={`Switch to ${mode === 'poster' ? 'list' : 'poster'} mode`}
+          tooltip={translate('collection.titleOptions.switchMode', {
+            mode: mode === 'poster' ? translate('collection.view.list') : translate('collection.view.poster'),
+          })}
+        />
+        <OptionButton
+          onClick={toggleDisplaySettingsModal}
+          icon={mdiCogOutline}
+          tooltip={translate('collection.displaySettings.title')}
         />
       </div>
       <FilterPresetsModal show={showFilterModal} onClose={toggleFilterModal} />

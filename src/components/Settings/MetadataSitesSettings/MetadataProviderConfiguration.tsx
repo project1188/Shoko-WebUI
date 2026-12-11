@@ -44,10 +44,13 @@ const MetadataProviderConfiguration = ({ configuration, providerName }: Props) =
       onSuccess: (result) => {
         const errors = Object.values(result.ValidationErrors ?? {}).flat();
         if (errors.length > 0) {
-          toast.error(`${providerName} settings were not saved!`, errors.join(' '));
+          toast.error(
+            translate('settings.metadata.providerSettingsNotSaved', { name: providerName }),
+            errors.join(' '),
+          );
           return;
         }
-        toast.success(`${providerName} settings saved!`);
+        toast.success(translate('settings.metadata.providerSettingsSaved', { name: providerName }));
         // Whether the provider is configured may follow from its settings.
         invalidateQueries(['metadata', 'provider']);
         invalidateQueries(['metadata', 'source']);
@@ -64,7 +67,7 @@ const MetadataProviderConfiguration = ({ configuration, providerName }: Props) =
         aria-expanded={open}
       >
         <span className="flex items-center gap-x-1">
-          {`${providerName} Settings`}
+          {translate('settings.metadata.providerSettings', { name: providerName })}
           {pluginName && <span className="text-xs opacity-65">{`(${pluginName})`}</span>}
         </span>
         <Icon path={mdiChevronDown} size={1} className={cx('transition-transform', open && 'rotate-180')} />
@@ -72,12 +75,11 @@ const MetadataProviderConfiguration = ({ configuration, providerName }: Props) =
       <AnimateHeight height={open ? 'auto' : 0}>
         <div className="flex flex-col gap-y-4 border-t border-panel-border p-4">
           <div className="text-sm opacity-65">
-            Kept in the provider&apos;s own configuration and saved with the button below, not with the page&apos;s
-            Save.
+            {translate('settings.metadata.providerSettingsNote')}
           </div>
           {configuration.RestartPendingFor.length > 0 && (
             <div className="text-sm text-panel-text-warning">
-              {`A restart is needed for ${configuration.RestartPendingFor.join(', ')} to take effect.`}
+              {translate('settings.metadata.restartNeeded', { names: configuration.RestartPendingFor.join(', ') })}
             </div>
           )}
           {configQuery.isPending && (
@@ -112,7 +114,7 @@ const MetadataProviderConfiguration = ({ configuration, providerName }: Props) =
                   disabled={!isEdited || isPending}
                   loading={isPending}
                 >
-                  {`Save ${providerName} Settings`}
+                  {translate('settings.metadata.saveProviderSettings', { name: providerName })}
                 </Button>
               </div>
             </>

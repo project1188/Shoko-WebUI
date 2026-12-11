@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 
 import { axios } from '@/core/axios';
 import { translate } from '@/core/i18n';
-import { imageEntityLabels } from '@/core/react-query/image-management/helpers';
+import { getImageEntityLabel } from '@/core/react-query/image-management/helpers';
 import { invalidateQueries } from '@/core/react-query/queryClient';
 import toast from '@/core/toast';
 
@@ -89,31 +89,34 @@ export const useUploadGroupImageMutation = () =>
       return axios.post(`Group/${groupId}/Images/${imageType}/Upload`, formData);
     },
     onSuccess: (_, { groupId, imageType }) => {
-      toast.success(`${imageEntityLabels[imageType]} uploaded successfully!`);
+      toast.success(translate('messages.image.uploaded', { type: getImageEntityLabel(imageType) }));
       invalidateQueries(['group', groupId]);
       invalidateQueries(['filter', 'preview']);
     },
-    onError: (_, { imageType }) => toast.error(`Failed to upload ${imageEntityLabels[imageType].toLowerCase()}`),
+    onError: (_, { imageType }) =>
+      toast.error(translate('messages.image.uploadFailed', { type: getImageEntityLabel(imageType) })),
   });
 
 export const useSetGroupDefaultImageMutation = (groupId: number) =>
   useMutation({
     mutationFn: (imageUID: string) => axios.put(`Group/${groupId}/Images/Primary/Default`, { ID: imageUID }),
     onSuccess: () => {
-      toast.success(`Preferred ${imageEntityLabels.Primary} has been set.`);
+      toast.success(translate('messages.image.preferredSet', { type: getImageEntityLabel('Primary') }));
       invalidateQueries(['group', groupId]);
       invalidateQueries(['filter', 'preview']);
     },
-    onError: () => toast.error(`Failed to set preferred ${imageEntityLabels.Primary}.`),
+    onError: () =>
+      toast.error(translate('messages.image.preferredSetFailed', { type: getImageEntityLabel('Primary') })),
   });
 
 export const useUnsetGroupDefaultImageMutation = (groupId: number) =>
   useMutation({
     mutationFn: () => axios.delete(`Group/${groupId}/Images/Primary/Default`),
     onSuccess: () => {
-      toast.success(`Preferred ${imageEntityLabels.Primary} has been unset.`);
+      toast.success(translate('messages.image.preferredUnset', { type: getImageEntityLabel('Primary') }));
       invalidateQueries(['group', groupId]);
       invalidateQueries(['filter', 'preview']);
     },
-    onError: () => toast.error(`Failed to unset preferred ${imageEntityLabels.Primary}.`),
+    onError: () =>
+      toast.error(translate('messages.image.preferredUnsetFailed', { type: getImageEntityLabel('Primary') })),
   });

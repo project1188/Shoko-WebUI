@@ -49,6 +49,7 @@ const zhFirstRun: Record<FirstRunKey, TranslationValue> = {
     '除了 AniDB 之外，Shoko 获取信息和图片来源的地方。此处的所有内容都会在点击“下一个”时保存，但每个提供方自己的设置需通过其各自的按钮保存。',
   'firstRun.metadataSources.tab.searchOptions': '搜索选项',
   'firstRun.metadataSources.tabMetadata': '元数据',
+  'firstRun.pageTitle': '首次运行 > {{step}} | Shoko',
   'firstRun.password': '密码',
   'firstRun.startServer.description':
     '在此页面你可以尝试启动服务器，启动进度会显示在下方。启动和数据库创建过程完成后，你便可以设置受管文件夹。',

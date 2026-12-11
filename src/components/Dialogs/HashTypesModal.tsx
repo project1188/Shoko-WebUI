@@ -61,7 +61,7 @@ const HashTypesModal = ({ onClose, provider, show }: HashTypesModalProps) => {
     <ModalPanel
       show={show}
       onRequestClose={onClose}
-      header={`${provider.Name} - Hash Types`}
+      header={translate('dialogs.hashTypes.title', { name: provider.Name })}
       size="sm"
     >
       <div className="flex flex-col gap-y-4">

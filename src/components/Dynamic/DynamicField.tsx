@@ -6,6 +6,7 @@ import PasswordField from '@/components/Dynamic/PasswordField';
 import Checkbox from '@/components/Input/Checkbox';
 import Input from '@/components/Input/Input';
 import InputSmall from '@/components/Input/InputSmall';
+import { translate } from '@/core/i18n';
 
 import type { PropertySchemaType } from '@/core/types/api/configuration';
 
@@ -100,7 +101,9 @@ const DynamicField = ({ onChange, propertyName, propertySchema, value }: Props) 
   return (
     <div className="flex flex-col gap-y-1 rounded-lg border border-panel-border bg-panel-background p-4">
       <span className="text-base font-semibold text-panel-text-important">{label}</span>
-      <span className="text-sm">{`Unsupported element type: ${elementType}`}</span>
+      <span className="text-sm">
+        {translate('generic.dynamicField.unsupportedType', { type: elementType })}
+      </span>
     </div>
   );
 };

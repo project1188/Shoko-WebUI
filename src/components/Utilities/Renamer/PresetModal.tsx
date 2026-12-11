@@ -59,7 +59,10 @@ const PresetModal = (props: Props) => {
       ProviderID: selectedProvider,
     }, {
       onSuccess: (newPreset) => {
-        toast.success('Preset created successfully!', `Name: "${newPreset.Name}"`);
+        toast.success(
+          translate('renamer.toast.presetCreated'),
+          translate('renamer.toast.presetCreatedDetail', { name: newPreset.Name }),
+        );
         onClose();
       },
       onError: () => toast.error(translate('renamer.toast.presetCreateFailed')),

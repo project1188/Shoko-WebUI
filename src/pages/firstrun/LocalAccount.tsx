@@ -41,7 +41,7 @@ const LocalAccount = () => {
 
   return (
     <>
-      <title>First Run &gt; Local Account | Shoko</title>
+      <title>{translate('firstRun.pageTitle', { step: translate('firstRun.step.localAccount') })}</title>
       <TransitionDiv className="flex max-w-152 flex-col justify-center gap-y-6">
         <div className="text-xl font-semibold">{translate('firstRun.localAccount.title')}</div>
         <div className="text-justify">{translate('firstRun.localAccount.description')}</div>

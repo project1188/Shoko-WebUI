@@ -45,7 +45,10 @@ const RepositoryModal = ({ onClose, show }: Props) => {
 
     addRepository({ name: name.trim(), url: url.trim() }, {
       onSuccess: () => {
-        toast.success('Repository added', `${name.trim()} has been added.`);
+        toast.success(
+          translate('plugins.repositories.added'),
+          translate('plugins.repositories.addedMessage', { name: name.trim() }),
+        );
         reset();
         onClose();
       },

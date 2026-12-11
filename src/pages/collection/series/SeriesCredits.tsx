@@ -86,7 +86,9 @@ const SeriesCredits = () => {
 
   return (
     <>
-      <title>{`${series.Name} > Credits | Shoko`}</title>
+      <title>
+        {translate('series.pageTitle', { name: series.Name, section: translate('series.tabs.credits') })}
+      </title>
       <div className="flex w-full gap-x-6">
         <div className="flex flex-col gap-y-6">
           <CreditsSearchAndFilterPanel

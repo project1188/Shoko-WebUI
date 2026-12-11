@@ -60,7 +60,7 @@ const QueueCount = () => {
     <div
       className="flex items-center gap-x-2"
       data-tooltip-id="tooltip"
-      data-tooltip-content={`Queue Count: ${queue.TotalCount}`}
+      data-tooltip-content={translate('shell.queueCount', { count: queue.TotalCount })}
     >
       <Icon path={mdiServer} size={1} />
       <span className="text-header-text-important">

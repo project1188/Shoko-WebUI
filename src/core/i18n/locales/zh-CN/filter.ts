@@ -2,6 +2,7 @@ import type { FilterKey } from '@/core/i18n/locales/en/filter';
 import type { TranslationValue } from '@/core/i18n/types';
 
 const zhFilter: Record<FilterKey, TranslationValue> = {
+  'filter.sidebar.editingTitle': '筛选器 - 正在编辑“{{name}}”',
   'filter.sidebar.clearFilter': '清除筛选器',
   'filter.sidebar.saveAsNewPreset': '保存为新预设',
   'filter.criteria.addCondition': '添加条件',
@@ -10,6 +11,7 @@ const zhFilter: Record<FilterKey, TranslationValue> = {
   'filter.criteria.editCriteria': '编辑筛选条件',
   'filter.criteria.removeCriteria': '移除筛选条件',
   'filter.criteria.removeCondition': '移除条件',
+  'filter.criteria.editCondition': '编辑条件 - {{name}}',
   'filter.criteria.matchAll': '全部匹配',
   'filter.criteria.matchAny': '任一匹配',
   'filter.criteria.selectedValues': '已选值',

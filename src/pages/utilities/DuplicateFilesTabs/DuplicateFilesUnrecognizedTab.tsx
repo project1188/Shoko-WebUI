@@ -62,8 +62,8 @@ const DuplicateFilesUnrecognizedTab = () => {
         const count = file.Locations.filter(loc => !!loc.AbsolutePath).length - 1;
         return (
           <>
-            <span className="text-panel-text-important">{count}</span>
-            {count === 1 ? ' Duplicate' : ' Duplicates'}
+            <span className="text-panel-text-important">{count}</span>{' '}
+            {translate('utilities.common.duplicates', { count })}
           </>
         );
       },

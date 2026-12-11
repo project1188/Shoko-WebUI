@@ -110,7 +110,7 @@ const MetadataSettings = () => {
                   buttonSize="small"
                   className="flex flex-row flex-wrap items-center gap-x-2"
                   onClick={() => setShowExportModal(true)}
-                  tooltip={`Export AniDB/${crossReferenceName} cross-references to a CSV file`}
+                  tooltip={translate('settings.metadata.exportTooltip', { name: crossReferenceName })}
                 >
                   <Icon path={mdiExport} size={0.85} />
                   <span>{translate('common.export')}</span>
@@ -120,7 +120,7 @@ const MetadataSettings = () => {
                   buttonSize="small"
                   className="flex flex-row flex-wrap items-center gap-x-2"
                   onClick={() => setShowImportModal(true)}
-                  tooltip={`Import AniDB/${crossReferenceName} cross-references from a CSV file`}
+                  tooltip={translate('settings.metadata.importTooltip', { name: crossReferenceName })}
                 >
                   <Icon path={mdiImport} size={0.85} />
                   <span>{translate('common.import')}</span>

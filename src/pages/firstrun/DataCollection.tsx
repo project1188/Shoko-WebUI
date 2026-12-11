@@ -5,7 +5,7 @@ import Footer from './Footer';
 
 const DataCollection = () => (
   <>
-    <title>First Run &gt; Data Collection | Shoko</title>
+    <title>{translate('firstRun.pageTitle', { step: translate('firstRun.step.dataCollection') })}</title>
     <TransitionDiv className="flex max-w-152 flex-col justify-center gap-y-6">
       <div className="text-xl font-semibold">{translate('firstRun.step.dataCollection')}</div>
       <div className="text-justify">

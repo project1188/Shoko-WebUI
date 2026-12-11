@@ -46,8 +46,10 @@ const Menu = (
       .allSettled(promises)
       .then((result) => {
         const failedCount = countBy(result, 'status').rejected;
-        if (failedCount) toast.error(`Error restoring ${failedCount} files!`);
-        if (failedCount !== selectedRows.length) toast.success(`${selectedRows.length} files restored!`);
+        if (failedCount) toast.error(translate('unrecognized.toast.restoreFailed', { count: failedCount }));
+        if (failedCount !== selectedRows.length) {
+          toast.success(translate('unrecognized.toast.restoreSuccess', { count: selectedRows.length }));
+        }
         setSelectedRows([]);
       })
       .catch(console.error);

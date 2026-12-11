@@ -1,6 +1,7 @@
 import { isEmpty, isEqual, omit } from 'lodash';
 
 import { axios } from '@/core/axios';
+import { translate } from '@/core/i18n';
 import { isSameKey, toSourceProvidersBody } from '@/core/react-query/metadata/helpers';
 import queryClient, { processError } from '@/core/react-query/queryClient';
 import toast from '@/core/toast';
@@ -149,7 +150,7 @@ export const saveMetadataDraft = async (draft: MetadataProviderDraftType) => {
       await axios.put(`Metadata/Source/${encodeURIComponent(source)}/Providers`, body);
       delete remaining.kinds[source];
     } catch (error) {
-      showError(`The providers of ${getSourceName(source)} were not saved!`, error);
+      showError(translate('messages.metadata.providersSaveFailed', { source: getSourceName(source) }), error);
     }
   }
 
@@ -159,7 +160,7 @@ export const saveMetadataDraft = async (draft: MetadataProviderDraftType) => {
       await saveAutoLink(providersOf(source), change);
       delete remaining.autoLink[source];
     } catch (error) {
-      showError(`The auto-linking of ${getSourceName(source)} was not saved!`, error);
+      showError(translate('messages.metadata.autoLinkSaveFailed', { source: getSourceName(source) }), error);
     }
   }
 

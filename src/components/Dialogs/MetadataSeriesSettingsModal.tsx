@@ -61,7 +61,7 @@ const MetadataSeriesSettingsModal = ({ onClose, seriesId, show, source, sourceNa
     <ModalPanel
       show={show}
       onRequestClose={onClose}
-      header={`${sourceName} Series Settings`}
+      header={translate('metadata.seriesSettings.title', { source: sourceName })}
       size="sm"
       overlayClassName="!z-[90]"
     >

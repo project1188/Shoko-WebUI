@@ -74,12 +74,12 @@ export const useExportMetadataCrossReferencesMutation = (source: string, sourceN
         );
         return;
       }
-      toast.success(`${sourceName} cross-references exported!`);
+      toast.success(translate('messages.metadata.exported', { source: sourceName }));
       // The shared axios instance unwraps response.data, so the Content-Disposition header
       // is not reachable; use the same filename the server sends.
       downloadBlob(blob, `anidb_${source.toLowerCase()}_xrefs.csv`);
     },
-    onError: () => toast.error(`Failed to export ${sourceName} cross-references!`),
+    onError: () => toast.error(translate('messages.metadata.exportFailed', { source: sourceName })),
   });
 
 const describeImport = (summary: MetadataImportSummaryType) => {
@@ -88,8 +88,18 @@ const describeImport = (summary: MetadataImportSummaryType) => {
   // Links removed for an episode the file gave others, so replaced by them.
   const replaced = summary.MoviesRemoved + summary.EpisodesRemoved;
   const kept = summary.MoviesKept + summary.EpisodesKept;
-  const refreshes = summary.RefreshesQueued > 0 ? ` ${summary.RefreshesQueued} entries queued to download.` : '';
-  return `${summary.LinkCount} links read: ${added} added, ${updated} updated, ${kept} kept and ${replaced} replaced.${refreshes}`;
+  const refreshes = summary.RefreshesQueued > 0
+    ? ` ${translate('messages.metadata.importSummaryRefreshes', { count: summary.RefreshesQueued })}`
+    : '';
+  return `${
+    translate('messages.metadata.importSummary', {
+      added,
+      kept,
+      links: summary.LinkCount,
+      replaced,
+      updated,
+    })
+  }${refreshes}`;
 };
 
 export const useImportMetadataCrossReferencesMutation = (source: string, sourceName: string) =>
@@ -104,12 +114,12 @@ export const useImportMetadataCrossReferencesMutation = (source: string, sourceN
       );
     },
     onSuccess: (summary) => {
-      toast.success(`${sourceName} cross-references imported!`, describeImport(summary));
+      toast.success(translate('messages.metadata.imported', { source: sourceName }), describeImport(summary));
       // Imported links can touch any series and any stored entry of the source.
       invalidateQueries(['series']);
       invalidateQueries(['metadata']);
       // "Missing TMDB Links" count.
       invalidateQueries(['dashboard', 'stats']);
     },
-    onError: () => toast.error(`Failed to import ${sourceName} cross-references!`),
+    onError: () => toast.error(translate('messages.metadata.importFailed', { source: sourceName })),
   });

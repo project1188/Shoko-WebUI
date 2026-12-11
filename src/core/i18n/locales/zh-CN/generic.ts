@@ -2,6 +2,7 @@ import type { GenericKey } from '@/core/i18n/locales/en/generic';
 import type { TranslationValue } from '@/core/i18n/types';
 
 const zhGeneric: Record<GenericKey, TranslationValue> = {
+  'generic.dynamicField.unsupportedType': '不支持的元素类型：{{type}}',
   'generic.dynamicForm.schemaLoadFailed': '加载配置架构失败。',
   'generic.dynamicForm.unsupportedTab': '不支持的区段类型：tab',
   'generic.episodeSelect.filterPlaceholder': '按剧集编号或名称筛选...',
@@ -35,6 +36,8 @@ const zhGeneric: Record<GenericKey, TranslationValue> = {
   'generic.imagePlaceholder.notInCollection': '图片不可用。系列不在收藏中。',
   'generic.imagePlaceholder.refreshBrowser': '请刷新浏览器以修正。',
   'generic.imagePlaceholder.unavailable': '图片不可用。请运行验证图片操作或等待队列处理完成。',
+  'generic.input.maxValue': '值不能大于 {{value}}！',
+  'generic.input.minValue': '值不能小于 {{value}}！',
   'generic.passwordField.clearStored': '清除已存储的值',
   'generic.passwordField.cleared': '保存后清除',
   'generic.passwordField.keepStored': '保留已存储的值',
@@ -54,6 +57,7 @@ const zhGeneric: Record<GenericKey, TranslationValue> = {
   'generic.seriesPoster.added': '系列添加成功！',
   'generic.seriesPoster.inCollection': '已收藏',
   'generic.seriesPoster.viewOnAniDB': '在 AniDB 上查看',
+  'generic.treeView.fetchFolderFailed': '获取文件夹 {{path}} 失败。',
 };
 
 export default zhGeneric;

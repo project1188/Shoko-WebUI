@@ -51,7 +51,10 @@ const PluginInstallModal = (props: Props) => {
       show={show}
       onRequestClose={onClose}
       size="md"
-      header={`${oldPackage ? 'Upgrade' : 'Install'} ${newPackage.Manifest.Name ?? 'Plugin'}`}
+      header={translate(
+        oldPackage ? 'plugins.install.upgradeTitle' : 'plugins.install.installTitle',
+        { name: newPackage.Manifest.Name ?? translate('plugins.install.pluginName') },
+      )}
       footer={
         <div className="flex justify-end gap-x-2">
           <Button buttonType="secondary" buttonSize="normal" onClick={onClose}>

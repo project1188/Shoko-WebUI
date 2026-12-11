@@ -33,15 +33,13 @@ const AniDBBanDetectionItem = ({ banStatus, type }: Props) => {
     <>
       <div className="flex cursor-pointer items-center gap-x-2.5 font-semibold" onClick={() => setModalOpen(true)}>
         <Icon path={mdiInformationOutline} size={1} className="text-topnav-icon-warning" />
-        AniDB&nbsp;
-        {type}
-        &nbsp;Ban Detected!
+        {translate('shell.anidbBan.detected', { type })}
       </div>
       <ModalPanel
         show={showModal}
         onRequestClose={() => setModalOpen(false)}
         size="sm"
-        header={`AniDB ${type} Ban Detected`}
+        header={translate('shell.anidbBan.modalHeader', { type })}
       >
         <div className="flex flex-col gap-y-6">
           <p>

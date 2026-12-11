@@ -27,10 +27,13 @@ type Props = {
   override?: string;
 };
 
-const getEpisodeTitle = (episode: MetadataEpisodeType) => episode.Title ?? `Episode ${episode.EpisodeNumber}`;
+const getEpisodeTitle = (episode: MetadataEpisodeType) =>
+  episode.Title ?? translate('metadata.linking.episodeFallbackTitle', { number: episode.EpisodeNumber });
 
 const getEpisodeLabel = (episode: MetadataEpisodeType) => {
-  if (episode.SeasonNumber === 0) return `Special ${padNumber(episode.EpisodeNumber)}`;
+  if (episode.SeasonNumber === 0) {
+    return translate('metadata.linking.specialLabel', { number: padNumber(episode.EpisodeNumber) });
+  }
   if (episode.SeasonNumber === null) return `E${padNumber(episode.EpisodeNumber)}`;
   return `S${padNumber(episode.SeasonNumber)}E${padNumber(episode.EpisodeNumber)}`;
 };

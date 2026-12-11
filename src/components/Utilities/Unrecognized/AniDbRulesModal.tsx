@@ -117,11 +117,7 @@ const AniDbRulesModal = ({
             className="w-full"
           />
           <div className="text-sm opacity-65">
-            Wait &nbsp;
-            {secondsRemaining}
-            &nbsp;
-            {secondsRemaining === 1 ? 'second' : 'seconds'}
-            &nbsp;and answer correctly to continue.
+            {translate('unrecognized.anidbRules.wait', { count: secondsRemaining })}
           </div>
         </div>
         <Checkbox

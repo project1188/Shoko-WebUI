@@ -109,8 +109,8 @@ const Plugin = ({ plugin }: { plugin: PluginInfoType }) => {
         onClose={() => setConfirmDelete(false)}
         show={confirmDelete}
         confirmButtonType="danger"
-        confirmText="Uninstall"
-        title={`Uninstall ${plugin.Name}`}
+        confirmText={translate('common.uninstall')}
+        title={translate('plugins.installed.uninstallTitle', { name: plugin.Name })}
       >
         <div className="flex flex-wrap">
           {translate('plugins.installed.uninstallConfirmPrefix')}&nbsp;

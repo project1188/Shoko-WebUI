@@ -203,7 +203,7 @@ const LinkSelectPanel = ({ seriesType, source, sourceInfo }: Props) => {
         type="text"
         value={searchText}
         onChange={event => setSearchText(event.target.value)}
-        placeholder={`Enter Title or ${sourceInfo?.Name ?? source} ID...`}
+        placeholder={translate('metadata.linking.searchPlaceholder', { source: sourceInfo?.Name ?? source })}
         inputClassName="!p-4"
         startIcon={mdiMagnify}
         autoFocus

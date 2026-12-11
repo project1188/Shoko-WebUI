@@ -44,7 +44,7 @@ const TextSourcesModal = ({ onClose, onOrderChange, order, sources, type }: Prop
     <ModalPanel
       show={type !== null}
       onRequestClose={onClose}
-      header={`${type} Sources`}
+      header={translate('dialogs.textSources.title', { type: type ?? '' })}
       size="md"
     >
       <div className="w-full rounded-lg border border-panel-border bg-panel-input p-4">

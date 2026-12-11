@@ -2,8 +2,10 @@ import type { StatusKey } from '@/core/i18n/locales/en/status';
 import type { TranslationValue } from '@/core/i18n/types';
 
 const zhStatus: Record<StatusKey, TranslationValue> = {
+  'status.failed.databaseBlocked': '数据库被阻止：{{reason}}',
   'status.failed.helpPrefix': '仍然无法解决？来我们的',
   'status.failed.helpSuffix': '并分享上方的消息。',
+  'status.failed.unknownReason': '未知原因',
   'status.mascotAlt': '吉祥物',
   'status.unsupported.blocked': '你不能通过！',
   'status.unsupported.daily':

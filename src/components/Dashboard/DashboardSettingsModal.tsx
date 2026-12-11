@@ -20,7 +20,7 @@ type Props = {
   show: boolean;
 };
 
-const hidePanelLabel = (title: string) => `Hide ${title}`;
+const hidePanelLabel = (title: string) => translate('dashboard.settings.hidePanel', { name: title });
 
 const Title = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useDispatch();

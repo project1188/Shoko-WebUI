@@ -101,8 +101,10 @@ const Menu = (props: { selectedRows: SeriesType[], setSelectedRows: Updater<Reco
       .allSettled(promises)
       .then((result) => {
         const failedCount = countBy(result, 'status').rejected;
-        if (failedCount) toast.error(`Error deleting ${failedCount} series!`);
-        if (failedCount !== selectedRows.length) toast.success(`${selectedRows.length} series deleted!`);
+        if (failedCount) toast.error(translate('utilities.seriesWithoutFiles.deleteError', { count: failedCount }));
+        if (failedCount !== selectedRows.length) {
+          toast.success(translate('utilities.seriesWithoutFiles.deleteSuccess', { count: selectedRows.length }));
+        }
       })
       .catch(console.error);
   };

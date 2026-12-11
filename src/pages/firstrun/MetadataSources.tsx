@@ -65,7 +65,7 @@ const MetadataSources = () => {
 
   return (
     <>
-      <title>First Run &gt; Metadata Sources | Shoko</title>
+      <title>{translate('firstRun.pageTitle', { step: translate('firstRun.step.metadataSources') })}</title>
       <TransitionDiv className="flex max-w-152 flex-col justify-center gap-y-6 overflow-y-auto">
         <div className="text-xl font-semibold">{translate('firstRun.step.metadataSources')}</div>
         <div className="text-justify">{translate('firstRun.metadataSources.description')}</div>

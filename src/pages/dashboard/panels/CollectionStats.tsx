@@ -49,10 +49,22 @@ const CollectionStats = () => {
   const statsQuery = useDashbordStatsQuery();
 
   const childrenFirst = [
-    <Item key="series" title="Series" value={statsQuery.data?.SeriesCount} />,
-    <Item key="series-completed" title="Series Completed" value={statsQuery.data?.FinishedSeries} />,
-    <Item key="episodes-watched" title="Episodes Watched" value={statsQuery.data?.WatchedEpisodes} />,
-    <Item key="hours-watched" title="Hours Watched" value={`${statsQuery.data?.WatchedHours ?? 0} H`} />,
+    <Item key="series" title={translate('common.series')} value={statsQuery.data?.SeriesCount} />,
+    <Item
+      key="series-completed"
+      title={translate('dashboard.collectionStats.seriesCompleted')}
+      value={statsQuery.data?.FinishedSeries}
+    />,
+    <Item
+      key="episodes-watched"
+      title={translate('dashboard.collectionStats.episodesWatched')}
+      value={statsQuery.data?.WatchedEpisodes}
+    />,
+    <Item
+      key="hours-watched"
+      title={translate('dashboard.collectionStats.hoursWatched')}
+      value={translate('dashboard.collectionStats.hoursWatchedValue', { hours: statsQuery.data?.WatchedHours ?? 0 })}
+    />,
   ];
   const childrenSecond = [
     <Item

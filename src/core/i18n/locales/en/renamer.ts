@@ -39,7 +39,14 @@ const enRenamer = {
   'renamer.disable.configEdited': 'Config has been edited, please save before renaming files',
   'renamer.disable.noFiles': 'No files added',
   'renamer.disable.noAction': 'Neither rename nor move is selected. No action to be performed',
+  'renamer.toast.presetSaved': '"{{name}}" saved successfully!',
+  'renamer.toast.presetSaveFailed': '"{{name}}" could not be saved!',
+  'renamer.toast.presetDeleted': '"{{name}}" deleted successfully!',
+  'renamer.toast.presetDeleteFailed': '"{{name}}" could not be deleted!',
+  'renamer.toast.defaultSet': '{{name}} set as default preset!',
   'renamer.toast.presetRenameFailed': 'Error while renaming preset!',
+  'renamer.toast.presetCreated': 'Preset created successfully!',
+  'renamer.toast.presetCreatedDetail': 'Name: "{{name}}"',
   'renamer.toast.presetCreateFailed': 'Error while creating preset!',
 } as const;
 

@@ -73,7 +73,7 @@ const DuplicateFilesQuickSelectModal = ({ onClose, seriesId, show }: Props) => {
         onSuccess: () => {
           resetQueries(['duplicate-files']);
           toast.success(
-            `${locationIds.length} ${locationIds.length === 1 ? 'duplicate file' : 'duplicate files'} deleted!`,
+            translate('utilities.duplicateFiles.quickSelectDeleted', { count: locationIds.length }),
           );
           onClose();
         },

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { translate } from '@/core/i18n';
+
 type Props = {
   title: string;
   children: ReactNode;
@@ -8,7 +10,7 @@ type Props = {
 
 const SettingsHeader = ({ actions, children, title }: Props) => (
   <>
-    <title>{`Settings > ${title} | Shoko`}</title>
+    <title>{translate('settings.header.windowTitle', { title })}</title>
     <div className="flex flex-col gap-y-1">
       {actions
         ? (

@@ -133,9 +133,12 @@ const CandidateCardFileList = ({ candidate, isAiring, isPrimary, primaryEpisodes
 
             {(file.AudioLanguages.length > 0 || file.SubtitleLanguages.length > 0) && (
               <div className="opacity-65">
-                {file.AudioLanguages.length > 0 && `Audio: ${file.AudioLanguages.join(', ')}`}
-                {file.AudioLanguages.length > 0 && file.SubtitleLanguages.length > 0 && ', '}
-                {file.SubtitleLanguages.length > 0 && `Subs: ${file.SubtitleLanguages.join(', ')}`}
+                {file.AudioLanguages.length > 0
+                  && translate('utilities.common.audioList', { list: file.AudioLanguages.join(', ') })}
+                {file.AudioLanguages.length > 0 && file.SubtitleLanguages.length > 0
+                  && translate('utilities.common.listSeparator')}
+                {file.SubtitleLanguages.length > 0
+                  && translate('utilities.common.subtitleList', { list: file.SubtitleLanguages.join(', ') })}
               </div>
             )}
 

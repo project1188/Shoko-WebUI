@@ -5,6 +5,7 @@ import { Icon } from '@mdi/react';
 import cx from 'classnames';
 import { forEach } from 'lodash';
 
+import { translate } from '@/core/i18n';
 import { useFolderDrivesQuery, useFolderQuery } from '@/core/react-query/folder/queries';
 import { setSelectedNode } from '@/core/slices/modals/browseFolder';
 import { useDispatch, useSelector } from '@/core/store';
@@ -36,7 +37,7 @@ const TreeNode = (props: Props) => {
   useEffect(() => {
     if (foldersQuery.isError) {
       const queryError = foldersQuery.error.toString();
-      toast.error(`${queryError} - Fetching folder ${path} failed.`);
+      toast.error(`${queryError} - ${translate('generic.treeView.fetchFolderFailed', { path })}`);
     }
   }, [path, foldersQuery.error, foldersQuery.isError]);
 

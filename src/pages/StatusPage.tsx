@@ -313,7 +313,9 @@ const StatusPage = () => {
               <pre className="max-h-100 max-w-full overflow-y-auto rounded-lg border border-panel-border bg-panel-input p-4 whitespace-pre-wrap md:p-6">
                 {isDatabaseBlocked && (
                   <>
-                    Database blocked: {blockedReason ?? 'Unknown reason'}
+                    {translate('status.failed.databaseBlocked', {
+                      reason: blockedReason ?? translate('status.failed.unknownReason'),
+                    })}
                     <br />
                     <br />
                   </>

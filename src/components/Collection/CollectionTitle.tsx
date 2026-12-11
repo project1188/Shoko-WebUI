@@ -74,7 +74,7 @@ const CollectionTitle = ({ count, filterActive, filterName, groupName, searchQue
         <>
           <span>|</span>
           <span className="flex-none text-panel-text-important">
-            {`${count} ${count === 1 ? 'Item' : 'Items'}`}
+            {translate('collection.title.itemCount', { count })}
             &nbsp;
           </span>
         </>

@@ -109,10 +109,9 @@ const PosterViewItem = ({ isSeries = false, item }: Props) => {
         {showEpisodeCount && (
           <p
             className="line-clamp-1 text-center text-sm font-semibold text-ellipsis opacity-65"
-            title={`${episodeCount.toString()} Episodes`}
+            title={translate('collection.poster.episodeCount', { count: episodeCount })}
           >
-            {episodeCount}
-            &nbsp;Episodes
+            {translate('collection.poster.episodeCount', { count: episodeCount })}
           </p>
         )}
       </div>

@@ -64,8 +64,7 @@ const seriesColumns: UtilityHeaderType<ReleaseManagementSeriesType>[] = [
       const count = series.EpisodeCount;
       return (
         <>
-          <span className="text-panel-text-important">{count}</span>
-          {count === 1 ? ' Entry' : ' Entries'}
+          <span className="text-panel-text-important">{count}</span> {translate('utilities.table.entries', { count })}
         </>
       );
     },
@@ -118,8 +117,7 @@ const duplicatesEpisodeFileCountColumn: UtilityHeaderType<EpisodeType> = {
     count -= 1;
     return (
       <>
-        <span className="text-panel-text-important">{count}</span>
-        {count === 1 ? ' Duplicate' : ' Duplicates'}
+        <span className="text-panel-text-important">{count}</span> {translate('utilities.common.duplicates', { count })}
       </>
     );
   },

@@ -3,10 +3,16 @@ const enDialogs = {
   'dialogs.deleteFiles.confirm':
     'Please confirm you would like to delete the following files. This is a destructive process and cannot be undone.',
   'dialogs.deleteFiles.confirmButton': 'Delete Files',
+  'dialogs.deleteFiles.filesLabel': {
+    one: 'File',
+    other: 'Files',
+  },
+  'dialogs.deleteFiles.missingPath': '<missing file path for {{id}}>',
   'dialogs.deleteFiles.removeHint':
     'If you\'ve added a file by mistake, click the icon to the right of the filename to remove it.',
   'dialogs.deleteFiles.title': 'Delete Confirmation',
   'dialogs.hashTypes.enabledAlgorithms': 'Enabled Algorithms',
+  'dialogs.hashTypes.title': '{{name}} - Hash Types',
   'dialogs.metadataExport.automaticHint':
     'Automatic links are links made by Shoko that have not been verified by a user.',
   'dialogs.metadataExport.automaticLinks': 'Automatic Links',
@@ -26,6 +32,7 @@ const enDialogs = {
   'dialogs.metadataExport.mappedOnly': 'Mapped Only',
   'dialogs.metadataExport.sections': 'Sections',
   'dialogs.metadataExport.sectionsRequired': 'Select at least one section to export.',
+  'dialogs.metadataExport.title': 'Export {{source}} Cross-References',
   'dialogs.metadataExport.unmappedOnly': 'Unmapped Only',
   'dialogs.metadataExport.verifiedOnly': 'User Verified Only',
   'dialogs.metadataImport.browse': 'Browse',
@@ -39,6 +46,7 @@ const enDialogs = {
     'Remove existing movie and episode links for any AniDB episode in the file that are not part of the file.',
   'dialogs.metadataImport.removeExisting.label': 'Remove Existing',
   'dialogs.releaseManagement.title': 'Release Management Settings',
+  'dialogs.textSources.title': '{{type}} Sources',
 } as const;
 
 export type DialogsKey = keyof typeof enDialogs;

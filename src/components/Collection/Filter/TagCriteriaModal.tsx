@@ -167,7 +167,7 @@ const TagCriteriaModal = ({ catalogEntry, node, onClose, onRemove, show }: Props
       show={show}
       size="sm"
       onRequestClose={handleCancel}
-      header={`Edit Condition - ${catalogEntry.Name}`}
+      header={translate('filter.criteria.editCondition', { name: catalogEntry.Name })}
       subHeader={catalogEntry.Description}
       fullHeight
     >

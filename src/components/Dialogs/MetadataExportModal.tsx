@@ -125,7 +125,7 @@ const MetadataExportModal = ({ onClose, show, source, sourceName }: Props) => {
       show={show}
       onRequestClose={handleClose}
       size="sm"
-      header={`Export ${sourceName} Cross-References`}
+      header={translate('dialogs.metadataExport.title', { source: sourceName })}
       footer={
         <div className="flex justify-end gap-x-3">
           <Button buttonType="secondary" buttonSize="normal" onClick={onClose} disabled={isPending}>

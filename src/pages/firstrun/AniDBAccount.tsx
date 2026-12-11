@@ -53,7 +53,7 @@ const AniDBAccount = () => {
 
   return (
     <>
-      <title>First Run &gt; AniDB Account | Shoko</title>
+      <title>{translate('firstRun.pageTitle', { step: translate('firstRun.step.anidbAccount') })}</title>
       <TransitionDiv className="flex max-w-152 flex-col justify-center gap-y-6">
         <div className="text-xl font-semibold">{translate('firstRun.anidbAccount.title')}</div>
         <div className="text-justify">{translate('firstRun.anidbAccount.description')}</div>

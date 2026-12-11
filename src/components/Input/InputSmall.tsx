@@ -1,5 +1,6 @@
 import type { ChangeEvent, ChangeEventHandler, KeyboardEventHandler, ReactNode } from 'react';
 
+import { translate } from '@/core/i18n';
 import toast from '@/core/toast';
 
 type Props = {
@@ -69,13 +70,13 @@ const InputSmall = (props: Props) => {
     const nextValue = allowFloat ? valueAsNumber : Math.trunc(valueAsNumber);
 
     if (max !== undefined && nextValue > max) {
-      toast.info(`Value cannot be greater than ${max}!`);
+      toast.info(translate('generic.input.maxValue', { value: max }));
       onChange(withValue(event, max.toString()));
       return;
     }
 
     if (min !== undefined && nextValue < min) {
-      toast.info(`Value cannot be less than ${min}!`);
+      toast.info(translate('generic.input.minValue', { value: min }));
       onChange(withValue(event, min.toString()));
       return;
     }

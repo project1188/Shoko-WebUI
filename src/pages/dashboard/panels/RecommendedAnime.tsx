@@ -38,7 +38,7 @@ const RecommendedAnime = () => {
             key={item.Anime.ID}
             image={item.Anime.Poster}
             title={item.Anime.Title}
-            subtitle={`${item.SimilarTo} Matches`}
+            subtitle={translate('dashboard.recommendedAnime.matches', { count: item.SimilarTo })}
             shokoId={item.Anime.ShokoID}
             anidbSeriesId={item.Anime.ID}
             inCollection={!!item.Anime.ShokoID}
