@@ -2,7 +2,7 @@ import { isAxiosError } from 'axios';
 import { toNumber } from 'lodash';
 
 import { translate } from '@/core/i18n';
-import { convertTimeSpanToMs, dayjs, padNumber } from '@/core/util';
+import { convertTimeSpanToMs, dayjs, formatDateTime, padNumber } from '@/core/util';
 
 import type {
   ActionTriggerTypeValues,
@@ -163,9 +163,7 @@ export const createTrigger = (type: ActionTriggerTypeValues, minimumMinutes: num
 /** Whether a run is in the queue: waiting, running or being cancelled. */
 export const isBusy = (state: ScheduledActionStateValues) => state !== 'Idle';
 
-const RUN_TIME_FORMAT = 'MMMM Do, HH:mm';
-
-export const formatRunTime = (time: string) => dayjs(time).format(RUN_TIME_FORMAT);
+export const formatRunTime = (time: string) => formatDateTime(time);
 
 // Without a next run time, the triggers have no time of their own (start-up, the queue being cleared), or there are
 // none.

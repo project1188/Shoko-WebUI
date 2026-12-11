@@ -11,7 +11,7 @@ import { translate } from '@/core/i18n';
 import { applyKindDrafts, withAutoLinkDraft, withKindDraft } from '@/core/react-query/metadata/draft';
 import { getEntityTypeName, getSourceKinds } from '@/core/react-query/metadata/helpers';
 import { useMetadataSourceProvidersQuery } from '@/core/react-query/metadata/queries';
-import { dayjs } from '@/core/util';
+import { formatDateTime } from '@/core/util';
 import { getDistinctPluginName } from '@/core/utilities/getDistinctPluginName';
 
 import type { MetadataProviderDraftType } from '@/core/react-query/metadata/draft';
@@ -71,7 +71,7 @@ const getStatus = (status: MetadataSourceStatusType) => {
   if (status.IsPaused) {
     const suspensions = status.Suspensions.map(describeSuspension).join(' ');
     const resumes = status.ResumesAt
-      ? translate('settings.metadata.status.resumes', { time: dayjs(status.ResumesAt).format('MMMM Do, HH:mm') })
+      ? translate('settings.metadata.status.resumes', { time: formatDateTime(status.ResumesAt) })
       : null;
     return {
       className: 'text-panel-text-warning',

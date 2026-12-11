@@ -3,8 +3,8 @@ import { mdiInformationOutline, mdiOpenInNew } from '@mdi/js';
 import Icon from '@mdi/react';
 
 import ModalPanel from '@/components/Panels/ModalPanel';
-import { getLanguage, translate } from '@/core/i18n';
-import { dayjs } from '@/core/util';
+import { translate } from '@/core/i18n';
+import { dayjs, formatMonthDay, formatTime } from '@/core/util';
 import useDocsUrl from '@/hooks/useDocsUrl';
 
 import type { AniDBBanItemType } from '@/core/signalr/types';
@@ -25,9 +25,6 @@ const AniDBBanDetectionItem = ({ banStatus, type }: Props) => {
   }
 
   const expiryTime = dayjs(banStatus.UpdateTime).add(banStatus.PauseTimeSecs, 's');
-  const isChinese = getLanguage() === 'zh-CN';
-  const dateFormat = isChinese ? 'M月D日' : 'MMMM DD';
-  const timeFormat = isChinese ? 'HH:mm' : 'h:mm A';
 
   return (
     <>
@@ -50,9 +47,9 @@ const AniDBBanDetectionItem = ({ banStatus, type }: Props) => {
           <p>
             {translate('shell.anidbBan.checkOn')}
             <br />
-            <span className="font-bold text-panel-text-important">{expiryTime.format(dateFormat)}</span>
+            <span className="font-bold text-panel-text-important">{formatMonthDay(expiryTime)}</span>
             &nbsp;{translate('shell.anidbBan.at')}&nbsp;
-            <span className="font-bold text-panel-text-important">{expiryTime.format(timeFormat)}</span>
+            <span className="font-bold text-panel-text-important">{formatTime(expiryTime)}</span>
           </p>
           <p>{translate('shell.anidbBan.learnMore')}</p>
           <a

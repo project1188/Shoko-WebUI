@@ -5,6 +5,8 @@ import advancedFormat from 'dayjs/plugin/advancedFormat';
 import calendar from 'dayjs/plugin/calendar';
 import customParseFormatPlugin from 'dayjs/plugin/customParseFormat';
 import durationPlugin from 'dayjs/plugin/duration';
+import localizedFormat from 'dayjs/plugin/localizedFormat';
+import updateLocale from 'dayjs/plugin/updateLocale';
 import formatThousands from 'format-thousands';
 import { enableMapSet } from 'immer';
 import { find, reduce, toNumber } from 'lodash';
@@ -18,6 +20,7 @@ import type { FileType } from './types/api/file';
 import type { ManagedFolderType } from './types/api/managed-folder';
 import type { SeriesType } from './types/api/series';
 import type { ManualLinkType } from './types/utilities/link-files-with-providers';
+import type { Language } from '@/core/i18n';
 import type { ShokoError } from '@/core/types/api';
 import type { SeriesWithCandidatesType } from '@/core/types/api/release-management';
 import type { AxiosError } from 'axios';
@@ -26,6 +29,11 @@ dayjs.extend(advancedFormat);
 dayjs.extend(calendar);
 dayjs.extend(durationPlugin);
 dayjs.extend(customParseFormatPlugin);
+dayjs.extend(localizedFormat);
+dayjs.extend(updateLocale);
+
+dayjs.updateLocale('en', { formats: { L: 'MMM DD, YYYY', LT: 'h:mm A' } });
+dayjs.updateLocale('zh-cn', { formats: { L: 'YYYY年M月D日', LT: 'HH:mm' } });
 
 export { default as dayjs } from 'dayjs';
 
@@ -105,18 +113,43 @@ const getPartialDateUnit = (date: string | null | undefined) => {
  * precision they carry, ignoring `dayFormat`. Invalid or empty input renders
  * as an empty string, never "Invalid Date".
  */
-export const formatDate = (
-  date: string | null | undefined,
-  dayFormat = getLanguage() === 'zh-CN' ? 'YYYY年M月D日' : 'MMM DD, YYYY',
-) => {
+const YEAR_MONTH_FORMATS: Record<Language, string> = {
+  en: 'MMM YYYY',
+  'zh-CN': 'YYYY年M月',
+};
+
+const MONTH_DAY_FORMATS: Record<Language, string> = {
+  en: 'MMMM DD',
+  'zh-CN': 'M月D日',
+};
+
+const DATE_TIME_FORMATS: Record<Language, string> = {
+  en: 'MMMM Do, HH:mm',
+  'zh-CN': 'M月D日 HH:mm',
+};
+
+/**
+ * The canonical date formatter. Full dates and timestamps (10+ chars) render
+ * in the active language's dayjs `L` format. Partial AniDB dates — "YYYY"
+ * (4 chars) or "YYYY-MM" (7 chars), the only sub-10-char forms the server
+ * emits — render at the precision they carry, ignoring `dayFormat`. Invalid
+ * or empty input renders as an empty string, never "Invalid Date".
+ */
+export const formatDate = (date: string | null | undefined, dayFormat?: string) => {
   if (!date) return '';
   const parsed = dayjs(date);
   if (!parsed.isValid()) return '';
   const unit = getPartialDateUnit(date);
   if (unit === 'year') return parsed.format('YYYY');
-  if (unit === 'month') return parsed.format(getLanguage() === 'zh-CN' ? 'YYYY年M月' : 'MMM YYYY');
-  return parsed.format(dayFormat);
+  if (unit === 'month') return parsed.format(YEAR_MONTH_FORMATS[getLanguage()]);
+  return parsed.format(dayFormat ?? 'L');
 };
+
+export const formatMonthDay = (date: dayjs.ConfigType) => dayjs(date).format(MONTH_DAY_FORMATS[getLanguage()]);
+
+export const formatTime = (date: dayjs.ConfigType) => dayjs(date).format('LT');
+
+export const formatDateTime = (date: dayjs.ConfigType) => dayjs(date).format(DATE_TIME_FORMATS[getLanguage()]);
 
 /**
  * To get the last moment a partial AniDB date in the "YYYY", "YYYY-MM" or
