@@ -5,6 +5,7 @@ import { Badge } from '@/components/Badge';
 import SeasonCardAiring from '@/components/Calendar/Season/SeasonCardAiring';
 import SeriesLink from '@/components/Calendar/SeriesLink';
 import CleanDescription from '@/components/Collection/CleanDescription';
+import { translate } from '@/core/i18n';
 import { convertTimeSpanToMs } from '@/core/util';
 
 import type { SeasonAnimeType } from '@/core/types/api/airing-season';
@@ -19,10 +20,18 @@ type Props = {
 const CollectionBadge = ({ anime, showCollectionBadge }: Pick<Props, 'anime' | 'showCollectionBadge'>) => {
   if (!anime.ShokoID) return null;
   if (anime.VideoCount === 0) {
-    return <Badge className="shrink-0 self-start bg-panel-text-warning text-button-primary-text">Missing Files</Badge>;
+    return (
+      <Badge className="shrink-0 self-start bg-panel-text-warning text-button-primary-text">
+        {translate('calendar.seasonCard.missingFiles')}
+      </Badge>
+    );
   }
   if (!showCollectionBadge) return null;
-  return <Badge className="shrink-0 self-start bg-panel-text-important text-button-primary-text">In Collection</Badge>;
+  return (
+    <Badge className="shrink-0 self-start bg-panel-text-important text-button-primary-text">
+      {translate('calendar.seasonCard.inCollection')}
+    </Badge>
+  );
 };
 
 const SeasonCard = ({ anime, now, showCollectionBadge }: Props) => {
@@ -32,9 +41,9 @@ const SeasonCard = ({ anime, now, showCollectionBadge }: Props) => {
   const duration = anime.NextAiring?.Duration ?? anime.EpisodeDuration;
   const minutes = duration ? Math.round(convertTimeSpanToMs(duration) / 60_000) : 0;
   const details = [
-    source && `Source · ${source}`,
-    anime.EpisodeCount ? `${anime.EpisodeCount} ${anime.EpisodeCount === 1 ? 'Episode' : 'Episodes'}` : null,
-    minutes ? `${minutes} ${minutes === 1 ? 'min' : 'mins'}` : null,
+    source && translate('calendar.seasonCard.source', { source }),
+    anime.EpisodeCount ? translate('calendar.seasonCard.episodeCount', { count: anime.EpisodeCount }) : null,
+    minutes ? translate('calendar.seasonCard.minutes', { count: minutes }) : null,
   ].filter(Boolean).join(' | ');
 
   return (

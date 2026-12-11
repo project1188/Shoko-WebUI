@@ -52,6 +52,10 @@ const enFirstRun = {
   'firstRun.metadataSources.tabMetadata': 'Metadata',
   'firstRun.pageTitle': 'First Run > {{step}} | Shoko',
   'firstRun.password': 'Password',
+  'firstRun.plugins.description':
+    'Plugins add metadata sources, release providers and other features to Shoko. This step is optional: you can install plugins now, before the server is started for the first time, or later from the settings.',
+  'firstRun.plugins.restartNotice':
+    'Plugins installed, updated, enabled or disabled here only take effect once the server is restarted. Your setup so far is kept.',
   'firstRun.startServer.description':
     'On this page you can try and start the server, startup progress will be reported below. After the startup and database creation process is complete you will be able to setup managed folders.',
   'firstRun.startServer.notStarted': 'Not Started!',

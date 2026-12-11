@@ -23,6 +23,7 @@ const zhShell: Record<ShellKey, TranslationValue> = {
   'shell.nav.collection': '收藏',
   'shell.nav.dashboard': '仪表盘',
   'shell.nav.log': '日志',
+  'shell.nav.schedule': '日程',
   'shell.nav.settings': '设置',
   'shell.nav.utilities': '工具',
   'shell.noInternetConnection': '无网络连接',

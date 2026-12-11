@@ -7,6 +7,7 @@ import Button from '@/components/Input/Button';
 import InsetPanel from '@/components/Panels/InsetPanel';
 import RepositoryModal from '@/components/Settings/PluginManagement/Dialogs/RepositoryModal';
 import RepositoryCard from '@/components/Settings/PluginManagement/RepositoryCard';
+import { translate } from '@/core/i18n';
 import {
   useRestoreDefaultPluginPackageRepositoriesMutation,
   useSyncAllPluginPackageRepositoriesMutation,
@@ -28,10 +29,12 @@ const RepositoriesSection = ({ query }: Props) => {
     restoreDefaults(undefined, {
       onSuccess: restored =>
         toast.success(
-          restored.length > 0 ? 'Default repositories restored' : 'No default repository was missing',
+          restored.length > 0
+            ? translate('plugins.repositories.restored')
+            : translate('plugins.repositories.nothingToRestore'),
           restored.map(repository => repository.Name).join(', '),
         ),
-      onError: () => toast.error('Failed to restore the default repositories'),
+      onError: () => toast.error(translate('plugins.repositories.restoreFailed')),
     });
   };
 
@@ -46,8 +49,8 @@ const RepositoriesSection = ({ query }: Props) => {
 
   const handleSyncAll = () => {
     syncAll(undefined, {
-      onSuccess: () => toast.success('Repositories synchronized'),
-      onError: () => toast.error('Failed to synchronize repositories'),
+      onSuccess: () => toast.success(translate('plugins.repositories.syncedAll')),
+      onError: () => toast.error(translate('plugins.repositories.syncAllFailed')),
     });
   };
 
@@ -67,9 +70,9 @@ const RepositoriesSection = ({ query }: Props) => {
           buttonSize="normal"
           onClick={handleRestoreDefaults}
           loading={isRestorePending}
-          tooltip="Add back the repositories shipped with the server that were removed"
+          tooltip={translate('plugins.repositories.restoreDefaultsTooltip')}
         >
-          Restore Defaults
+          {translate('plugins.repositories.restoreDefaults')}
         </Button>
 
         <Button
@@ -77,7 +80,7 @@ const RepositoriesSection = ({ query }: Props) => {
           buttonSize="normal"
           onClick={toggleRepositoryModal}
         >
-          Add Repository
+          {translate('plugins.repositories.add')}
         </Button>
 
         <Button
@@ -87,15 +90,17 @@ const RepositoriesSection = ({ query }: Props) => {
           loading={isSyncAllPending}
           disabled={repositoriesQuery.isError}
         >
-          Sync All
+          {translate('plugins.repositories.syncAll')}
         </Button>
       </div>
 
       {(repositoriesQuery.isError || repositoriesQuery.data?.length === 0) && (
         <InsetPanel className="flex flex-col gap-y-2 p-6">
-          <div className="text-lg font-semibold">Repositories unavailable</div>
+          <div className="text-lg font-semibold">{translate('plugins.repositories.unavailable')}</div>
           <div className="opacity-65">
-            {repositoriesQuery.isError ? 'Repository data could not be loaded.' : 'No repositories are configured'}
+            {repositoriesQuery.isError
+              ? translate('plugins.repositories.loadFailed')
+              : translate('plugins.repositories.empty')}
           </div>
         </InsetPanel>
       )}

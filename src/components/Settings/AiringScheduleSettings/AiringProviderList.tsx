@@ -1,6 +1,7 @@
 import DnDList from '@/components/DnDList/DnDList';
 import InsetPanel from '@/components/Panels/InsetPanel';
 import AiringProviderSettings from '@/components/Settings/AiringScheduleSettings/AiringProviderSettings';
+import { translate } from '@/core/i18n';
 
 import type { AiringScheduleProviderType } from '@/core/types/api/airing-schedule';
 import type { DropResult } from '@hello-pangea/dnd';
@@ -24,8 +25,8 @@ const AiringProviderList = ({ onChange, providers }: Props) => {
       {providers.length > 1 && (
         <div className="flex flex-col gap-y-2">
           <div className="flex items-center gap-x-1">
-            Provider Priority
-            <span className="text-xs opacity-65">(Drag to Reorder)</span>
+            {translate('calendar.providerList.priority')}
+            <span className="text-xs opacity-65">{translate('common.dragToReorder')}</span>
           </div>
           <InsetPanel className="flex px-4 py-2">
             <DnDList onDragEnd={handleReorder}>
@@ -33,7 +34,7 @@ const AiringProviderList = ({ onChange, providers }: Props) => {
             </DnDList>
           </InsetPanel>
           <div className="text-sm opacity-65">
-            When several providers know an episode, the first one listed is trusted first.
+            {translate('calendar.providerList.priorityHint')}
           </div>
         </div>
       )}

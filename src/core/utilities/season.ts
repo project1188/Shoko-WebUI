@@ -1,13 +1,24 @@
 import { maxBy, minBy } from 'lodash';
 
+import { translate } from '@/core/i18n';
+
+import type { CalendarKey } from '@/core/i18n/locales/en/calendar';
 import type { SeasonSummaryType, SeasonYearType } from '@/core/react-query/airing-schedule/types';
 import type { SeasonKey, YearlySeasonValues } from '@/core/types/api/airing-season';
 
 const seasonOrder: YearlySeasonValues[] = ['Winter', 'Spring', 'Summer', 'Fall'];
 
+const seasonNameKeys: Record<YearlySeasonValues, CalendarKey> = {
+  Winter: 'calendar.seasonName.winter',
+  Spring: 'calendar.seasonName.spring',
+  Summer: 'calendar.seasonName.summer',
+  Fall: 'calendar.seasonName.fall',
+};
+
 const seasonValuePattern = new RegExp(`^([1-9]\\d{3})-(${seasonOrder.join('|')})$`);
 
-export const seasonKeyToString = ({ season, year }: SeasonKey) => `${season} ${year}`;
+export const seasonKeyToString = ({ season, year }: SeasonKey) =>
+  translate('calendar.seasonLabel', { season: translate(seasonNameKeys[season]), year });
 
 export const seasonKeyToValue = ({ season, year }: SeasonKey) => `${year}-${season}`;
 

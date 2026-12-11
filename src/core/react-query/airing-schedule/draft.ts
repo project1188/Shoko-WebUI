@@ -2,6 +2,7 @@ import jsonpatch from 'fast-json-patch';
 import { isEmpty, isEqual, omit, sortBy } from 'lodash';
 
 import { axios } from '@/core/axios';
+import { translate } from '@/core/i18n';
 import queryClient, { processError } from '@/core/react-query/queryClient';
 import toast from '@/core/toast';
 
@@ -77,7 +78,10 @@ export const saveAiringScheduleDraft = async (draft: AiringScheduleDraftType) =>
       SweepInterval: provider.SweepInterval,
     }));
     if (
-      await trySave('The airing schedule providers were not saved!', () => axios.post('AiringSchedule/Provider', body))
+      await trySave(
+        translate('calendar.settingsModal.saveProvidersFailed'),
+        () => axios.post('AiringSchedule/Provider', body),
+      )
     ) {
       delete remaining.providers;
     }
@@ -85,7 +89,12 @@ export const saveAiringScheduleDraft = async (draft: AiringScheduleDraftType) =>
 
   if (draft.options && configurationId) {
     const { options } = draft;
-    if (await trySave('The airing schedule options were not saved!', () => saveOptions(configurationId, options))) {
+    if (
+      await trySave(
+        translate('calendar.settingsModal.saveOptionsFailed'),
+        () => saveOptions(configurationId, options),
+      )
+    ) {
       delete remaining.options;
     }
   }

@@ -4,6 +4,7 @@ import { uniqueId } from 'lodash';
 import SeasonSectionEditor from '@/components/Calendar/Settings/SeasonSectionEditor';
 import Button from '@/components/Input/Button';
 import OrderList from '@/components/Settings/OrderList';
+import { translate } from '@/core/i18n';
 import { useAiringSeasonSectionDefaultsQuery } from '@/core/react-query/airing-schedule/queries';
 import { getSectionSummary, isRestSection } from '@/core/utilities/airingSchedule';
 import useSyncedState from '@/hooks/useSyncedState';
@@ -20,7 +21,7 @@ type Props = {
 type RowType = { key: string, section: SeasonSectionDefinitionType };
 
 const newSection: SeasonSectionDefinitionType = {
-  Title: 'New Section',
+  Title: translate('calendar.sectionsEditor.newSection'),
   Types: null,
   Continuing: null,
   HalfLength: null,
@@ -67,13 +68,13 @@ const SeasonSectionsEditor = ({ onChange, sections }: Props) => {
   return (
     <div className="flex flex-col gap-y-3">
       <div className="flex items-center justify-between gap-x-2">
-        <span className="font-semibold">Sections</span>
+        <span className="font-semibold">{translate('calendar.sectionsEditor.sections')}</span>
         <Button buttonType="secondary" className="px-2 py-1" onClick={handleReset} disabled={sections === null}>
-          Reset to Default
+          {translate('common.resetToDefault')}
         </Button>
       </div>
       <OrderList
-        label="Each anime goes to the first section it fits"
+        label={translate('calendar.sectionsEditor.orderHint')}
         items={(rows ?? []).map((row, index) => ({
           key: row.key,
           content: (
@@ -83,21 +84,21 @@ const SeasonSectionsEditor = ({ onChange, sections }: Props) => {
               onClick={() => setSelectedKey(row.key)}
             >
               <span className={row.key === selectedKey ? 'truncate text-panel-text-primary' : 'truncate'}>
-                {row.section.Title || 'Untitled'}
+                {row.section.Title || translate('calendar.sectionsEditor.untitled')}
               </span>
               <span className="truncate text-xs opacity-65">{getSectionSummary(row.section)}</span>
               {restIndex !== -1 && index > restIndex && (
-                <span className="text-xs opacity-65">Never reached: an earlier section takes every type.</span>
+                <span className="text-xs opacity-65">{translate('calendar.sectionsEditor.neverReached')}</span>
               )}
             </button>
           ),
         }))}
         onOrderChange={handleOrderChange}
         onAdd={handleAdd}
-        addTooltip="Add Section"
+        addTooltip={translate('calendar.sectionsEditor.addSection')}
         isPending={!rows && defaultsQuery.isPending}
-        errorMessage={!rows && defaultsQuery.isError ? 'The server\'s default sections could not be read.' : undefined}
-        emptyStateMessage="No sections."
+        errorMessage={!rows && defaultsQuery.isError ? translate('calendar.sectionsEditor.loadError') : undefined}
+        emptyStateMessage={translate('calendar.sectionsEditor.empty')}
       />
       {selected && (
         <SeasonSectionEditor
@@ -107,7 +108,7 @@ const SeasonSectionsEditor = ({ onChange, sections }: Props) => {
       )}
       {/* The default layout leaves some types out by design, so only a custom one is told. */}
       {sections !== null && restIndex === -1 && (
-        <span className="text-sm opacity-65">Anime no section takes are left out, counts included.</span>
+        <span className="text-sm opacity-65">{translate('calendar.sectionsEditor.omittedHint')}</span>
       )}
     </div>
   );

@@ -8,6 +8,7 @@ import SeasonBrowser from '@/components/Calendar/Season/SeasonBrowser';
 import SeasonGrid from '@/components/Calendar/Season/SeasonGrid';
 import SeasonSlider from '@/components/Calendar/Season/SeasonSlider';
 import TransitionDiv from '@/components/TransitionDiv';
+import { translate } from '@/core/i18n';
 
 import type { SeasonSummaryType, SeasonYearType } from '@/core/react-query/airing-schedule/types';
 import type { SeasonKey, SeasonSectionType } from '@/core/types/api/airing-season';
@@ -37,13 +38,15 @@ const SeasonPane = (
   >,
 ) => {
   if (isPending || isError) {
-    return <PaneState errorText="Failed to load the anime of the season." isError={isError} onRetry={onRetry} />;
+    return (
+      <PaneState errorText={translate('calendar.seasonView.failedToLoadSeason')} isError={isError} onRetry={onRetry} />
+    );
   }
 
   if (sections.every(section => section.Anime.length === 0)) {
     return (
-      <PaneMessage title="No anime known for this season.">
-        Only anime the server has AniDB data for are listed.
+      <PaneMessage title={translate('calendar.seasonView.empty')}>
+        {translate('calendar.seasonView.emptyHint')}
       </PaneMessage>
     );
   }
@@ -66,7 +69,13 @@ const BrowserPane = (
   },
 ) => {
   if (browser.isPending || browser.isError) {
-    return <PaneState errorText="Failed to load the seasons." isError={browser.isError} onRetry={onRetry} />;
+    return (
+      <PaneState
+        errorText={translate('calendar.seasonView.failedToLoadSeasons')}
+        isError={browser.isError}
+        onRetry={onRetry}
+      />
+    );
   }
   return <SeasonBrowser years={browser.years} season={season} onSeasonSelect={onSeasonPick} />;
 };

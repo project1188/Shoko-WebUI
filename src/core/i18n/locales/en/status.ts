@@ -1,10 +1,14 @@
 const enStatus = {
   'status.failed.body': 'The server process is still running, so you can restart it from here.',
   'status.failed.button': 'Restart Server',
+  'status.failed.cannotRestart':
+    'This server cannot restart itself. Restart Shoko Server by hand once the problem is fixed.',
   'status.failed.databaseBlocked': 'Database blocked: {{reason}}',
   'status.failed.headline': 'Shoko failed to start',
   'status.failed.helpPrefix': 'Still stuck? Hop on our',
   'status.failed.helpSuffix': 'and share the message above.',
+  'status.failed.managePlugins': 'Manage Plugins',
+  'status.failed.pluginHelp': 'If a plugin is the cause, you can disable, update or uninstall it under Manage Plugins.',
   'status.failed.title': 'Failed to Start | Shoko',
   'status.failed.unknownReason': 'Unknown reason',
   'status.loading.headline': 'Checking server status…',

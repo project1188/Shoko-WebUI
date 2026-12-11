@@ -5,6 +5,7 @@ import * as Sentry from '@sentry/react';
 import semver from 'semver';
 
 import ErrorBoundary from '@/components/ErrorBoundary';
+import { translate } from '@/core/i18n';
 import { useServerStatusQuery, useVersionQuery } from '@/core/react-query/init/queries';
 import toast from '@/core/toast';
 import { getMinimumServerVersion, isDebug } from '@/core/util';
@@ -32,8 +33,8 @@ const isRecoverableDomRaceError = (error: unknown): error is Error =>
 const warnAboutRecovery = () => {
   setTimeout(() => {
     toast.warning(
-      'The page had to be reset',
-      'A page translator or browser extension may have caused this. Anything unsaved may be lost.',
+      translate('generic.pageReset.title'),
+      translate('generic.pageReset.body'),
       { autoClose: 10000, toastId: 'dom-race-recovery' },
     );
   });

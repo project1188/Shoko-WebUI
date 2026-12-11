@@ -201,7 +201,7 @@ const TopNav = () => {
                 icon={mdiCalendarMonthOutline}
                 onClick={closeModalsAndSubmenus}
                 path="airing-schedule"
-                text="Schedule"
+                text={translate('shell.nav.schedule')}
               />
               <MenuItem
                 id="utilities"

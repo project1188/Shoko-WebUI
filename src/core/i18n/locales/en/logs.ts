@@ -1,8 +1,13 @@
 const enLogs = {
   'logs.download.failed': 'Failed to download logs.',
   'logs.download.tooltip': 'Download logs',
+  'logs.fileSelect.current': 'current',
+  'logs.fileSelect.downloadOnly': 'download only',
+  'logs.fileSelect.live': 'Live',
   'logs.filters.hideLevel': 'Hide {{level}} logs',
   'logs.filters.showLevel': 'Show {{level}} logs',
+  'logs.legacy.description': 'This log file is in an old format and can\'t be displayed.',
+  'logs.legacy.download': 'Download file',
   'logs.level.critical': 'Critical',
   'logs.level.debug': 'Debug',
   'logs.level.error': 'Error',

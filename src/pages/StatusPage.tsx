@@ -310,10 +310,10 @@ const StatusPage = () => {
                   <div className="text-lg">
                     {canRestart
                       ? detail.body
-                      : 'This server cannot restart itself. Restart Shoko Server by hand once the problem is fixed.'}
+                      : translate('status.failed.cannotRestart')}
                   </div>
                   <div>
-                    If a plugin is the cause, you can disable, update or uninstall it under Manage Plugins.
+                    {translate('status.failed.pluginHelp')}
                   </div>
                   <div>
                     {translate('status.failed.helpPrefix')}&nbsp;
@@ -361,7 +361,7 @@ const StatusPage = () => {
                     buttonSize="normal"
                     onClick={() => navigate('/webui/plugin-management')}
                   >
-                    Manage Plugins
+                    {translate('status.failed.managePlugins')}
                   </Button>
                 )}
                 {showButton && (

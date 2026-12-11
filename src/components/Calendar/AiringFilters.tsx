@@ -5,14 +5,15 @@ import { Icon } from '@mdi/react';
 import { Badge } from '@/components/Badge';
 import Checkbox from '@/components/Input/Checkbox';
 import SelectSmall from '@/components/Input/SelectSmall';
+import { translate } from '@/core/i18n';
 import { useAiringProvidersQuery } from '@/core/react-query/airing-schedule/queries';
 import useAiringScheduleParams from '@/hooks/useAiringScheduleParams';
 
 const releaseTypes = [
-  { label: 'All Releases', value: 'All' },
-  { label: 'Original', value: 'Original' },
-  { label: 'Subtitled', value: 'Subtitled' },
-  { label: 'Dubbed', value: 'Dubbed' },
+  { label: translate('calendar.filters.allReleases'), value: 'All' },
+  { label: translate('calendar.filters.original'), value: 'Original' },
+  { label: translate('calendar.filters.subtitled'), value: 'Subtitled' },
+  { label: translate('calendar.filters.dubbed'), value: 'Dubbed' },
 ];
 
 const AiringFilters = () => {
@@ -27,7 +28,7 @@ const AiringFilters = () => {
     <Popover className="flex">
       <PopoverButton className="flex items-center gap-x-2 transition-colors hover:text-panel-text-primary data-open:text-panel-text-primary">
         <Icon path={mdiFilterVariant} size={1} />
-        Filters
+        {translate('common.filters')}
         {activeCount > 0 && <Badge className="bg-panel-text-important text-button-primary-text">{activeCount}</Badge>}
       </PopoverButton>
       <PopoverPanel
@@ -37,17 +38,17 @@ const AiringFilters = () => {
       >
         <SelectSmall
           id="scope"
-          label="Show"
+          label={translate('common.show')}
           value={scope}
           onChange={event => setParams({ scope: event.target.value === 'all' ? 'all' : null })}
         >
-          <option value="collection">My Collection</option>
-          <option value="all">All Series</option>
+          <option value="collection">{translate('calendar.filters.myCollection')}</option>
+          <option value="all">{translate('calendar.filters.allSeries')}</option>
         </SelectSmall>
         {showReleaseTypes && (
           <SelectSmall
             id="kind"
-            label="Release Type"
+            label={translate('calendar.filters.releaseType')}
             value={kind}
             onChange={event => setParams({ kind: event.target.value === 'All' ? null : event.target.value })}
           >
@@ -57,11 +58,11 @@ const AiringFilters = () => {
         {showProviders && (
           <SelectSmall
             id="provider"
-            label="Provider"
+            label={translate('calendar.filters.provider')}
             value={providers.some(item => item.ID === provider) ? provider : ''}
             onChange={event => setParams({ provider: event.target.value || null })}
           >
-            <option value="">All Providers</option>
+            <option value="">{translate('calendar.filters.allProviders')}</option>
             {providers.map(item => <option key={item.ID} value={item.ID}>{item.Name}</option>)}
           </SelectSmall>
         )}
@@ -70,16 +71,16 @@ const AiringFilters = () => {
           id="showEstimates"
           isChecked={!hideEstimates}
           onChange={event => setParams({ hideEstimates: event.target.checked ? null : 'true' })}
-          label="Estimates"
-          tooltip="Show the airings estimated from a schedule's regular slot"
+          label={translate('calendar.filters.estimates')}
+          tooltip={translate('calendar.filters.estimatesHint')}
         />
         <Checkbox
           justify
           id="showReruns"
           isChecked={showReruns}
           onChange={event => setParams({ showReruns: event.target.checked ? 'true' : null })}
-          label="Reruns"
-          tooltip="Show the reruns, whether the provider marked them or Shoko detected them"
+          label={translate('calendar.filters.reruns')}
+          tooltip={translate('calendar.filters.rerunsHint')}
         />
       </PopoverPanel>
     </Popover>

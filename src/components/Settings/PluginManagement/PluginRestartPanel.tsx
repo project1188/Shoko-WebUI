@@ -3,6 +3,7 @@ import { map } from 'lodash';
 
 import Button from '@/components/Input/Button';
 import InsetPanel from '@/components/Panels/InsetPanel';
+import { translate } from '@/core/i18n';
 import { useServerStatusQuery } from '@/core/react-query/init/queries';
 import { usePluginsQuery } from '@/core/react-query/plugin/queries';
 import useServerLifecycleActions from '@/hooks/useServerLifecycleActions';
@@ -29,15 +30,15 @@ const PluginRestartPanel = ({ children, returnTo }: Props) => {
         <div>{children}</div>
         {pendingNames.length > 0 && (
           <div className="font-semibold text-panel-text-warning">
-            Waiting for a restart:&nbsp;
+            {translate('plugins.restartPanel.waitingForRestart')}&nbsp;
             {pendingNames.join(', ')}
           </div>
         )}
         {!canRestart && (
           <div className="text-sm opacity-65">
             {canShutdown
-              ? 'This server cannot restart itself. Shut it down here, then start it again by hand.'
-              : 'This server cannot be restarted or shut down from here. Restart Shoko Server by hand.'}
+              ? translate('plugins.restartPanel.shutdownOnly')
+              : translate('plugins.restartPanel.cannotRestart')}
           </div>
         )}
       </div>
@@ -53,7 +54,7 @@ const PluginRestartPanel = ({ children, returnTo }: Props) => {
                 shutdown().catch(console.error);
               }}
             >
-              Shut Down
+              {translate('plugins.restartPanel.shutDown')}
             </Button>
           )}
           {canRestart && (
@@ -66,7 +67,7 @@ const PluginRestartPanel = ({ children, returnTo }: Props) => {
                 restart().catch(console.error);
               }}
             >
-              Restart Server
+              {translate('status.failed.button')}
             </Button>
           )}
         </div>

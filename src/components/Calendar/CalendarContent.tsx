@@ -4,6 +4,7 @@ import AgendaView from '@/components/Calendar/Agenda/AgendaView';
 import MonthView from '@/components/Calendar/Month/MonthView';
 import PaneState, { PaneMessage } from '@/components/Calendar/PaneState';
 import WeekView from '@/components/Calendar/Week/WeekView';
+import { translate } from '@/core/i18n';
 
 import type { CalendarEntryType } from '@/core/react-query/airing-schedule/types';
 import type { Dayjs } from '@/core/util';
@@ -27,7 +28,7 @@ const CalendarContent = (
   { date, end, entries, hasEnabledProvider, isError, isPending, now, onRetry, onShowDay, start, view }: Props,
 ) => {
   if (isPending || isError) {
-    return <PaneState errorText="Failed to load the airing schedule." isError={isError} onRetry={onRetry} />;
+    return <PaneState errorText={translate('calendar.content.failedToLoad')} isError={isError} onRetry={onRetry} />;
   }
 
   // An empty month or week still shows its grid; only the agenda, which lists days with airings, says so.
@@ -35,15 +36,18 @@ const CalendarContent = (
     if (entries.size > 0) return <AgendaView start={start} end={end} entries={entries} now={now} />;
     if (hasEnabledProvider) {
       return (
-        <PaneMessage title="Nothing airs in this period.">
-          Try another period, or include more series with the filters above.
+        <PaneMessage title={translate('calendar.content.nothingAirs')}>
+          {translate('calendar.content.tryAnotherPeriod')}
         </PaneMessage>
       );
     }
     return (
-      <PaneMessage title="No airing schedule provider is enabled.">
-        An admin can enable one in the&nbsp;
-        <Link to="/webui/settings/airing-schedule" className="text-panel-text-primary">airing schedule settings</Link>.
+      <PaneMessage title={translate('calendar.content.noProvider')}>
+        {translate('calendar.content.adminHint')}&nbsp;
+        <Link to="/webui/settings/airing-schedule" className="text-panel-text-primary">
+          {translate('calendar.content.adminHintLink')}
+        </Link>
+        {translate('calendar.content.adminHintSuffix')}
       </PaneMessage>
     );
   }

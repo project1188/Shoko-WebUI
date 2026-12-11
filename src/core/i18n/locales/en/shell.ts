@@ -22,6 +22,7 @@ const enShell = {
   'shell.nav.collection': 'Collection',
   'shell.nav.dashboard': 'Dashboard',
   'shell.nav.log': 'Log',
+  'shell.nav.schedule': 'Schedule',
   'shell.nav.settings': 'Settings',
   'shell.nav.utilities': 'Utilities',
   'shell.noInternetConnection': 'No Internet Connection',

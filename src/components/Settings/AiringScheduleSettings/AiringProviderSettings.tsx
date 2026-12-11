@@ -3,6 +3,7 @@ import cx from 'classnames';
 import CheckboxGroup from '@/components/Input/CheckboxGroup';
 import InputSmall from '@/components/Input/InputSmall';
 import MetadataProviderConfiguration from '@/components/Settings/MetadataSitesSettings/MetadataProviderConfiguration';
+import { translate } from '@/core/i18n';
 import { convertMsToTimeSpan, convertTimeSpanToMs } from '@/core/util';
 import { getDistinctPluginName } from '@/core/utilities/getDistinctPluginName';
 
@@ -14,9 +15,9 @@ type Props = {
 };
 
 const kindLabels: Record<AiringKindType, string> = {
-  Original: 'Original Broadcasts',
-  Subtitled: 'Subtitled Releases',
-  Dubbed: 'Dubbed Releases',
+  Original: translate('calendar.providerSettings.kindOriginal'),
+  Subtitled: translate('calendar.providerSettings.kindSubtitled'),
+  Dubbed: translate('calendar.providerSettings.kindDubbed'),
 };
 
 // The server clamps an interval under fifteen minutes, and the time span helpers are right up to 30 days; the input
@@ -45,7 +46,7 @@ const AiringProviderSettings = ({ onChange, provider }: Props) => {
             {pluginName && <span className="text-xs font-normal opacity-65">{`(${pluginName})`}</span>}
           </div>
           <span className={cx('text-sm font-semibold', isActive ? 'text-panel-text-important' : 'opacity-65')}>
-            {isActive ? 'Active' : 'Inactive'}
+            {isActive ? translate('calendar.providerSettings.active') : translate('calendar.providerSettings.inactive')}
           </span>
         </div>
         {provider.Description && <div className="text-sm opacity-65">{provider.Description}</div>}
@@ -59,14 +60,14 @@ const AiringProviderSettings = ({ onChange, provider }: Props) => {
           onChange={kinds => onChange({ ...provider, EnabledKinds: kinds })}
         />
         <div className="text-sm opacity-65">
-          The kinds of airings the provider fetches. With none, the provider is inactive.
+          {translate('calendar.providerSettings.kindsHint')}
         </div>
       </div>
 
       {provider.IsSwept && (
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between">
-            Sweep Every (Hours)
+            {translate('calendar.providerSettings.sweepEvery')}
             <InputSmall
               id={`airing-${provider.ID}-sweep`}
               type="number"
@@ -83,7 +84,7 @@ const AiringProviderSettings = ({ onChange, provider }: Props) => {
             />
           </div>
           <div className="text-sm opacity-65">
-            How long after a sweep through every series it covers the provider starts the next one.
+            {translate('calendar.providerSettings.sweepHint')}
           </div>
         </div>
       )}

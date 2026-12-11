@@ -3,6 +3,7 @@ import { useState } from 'react';
 import PluginManagementSections from '@/components/Settings/PluginManagement/PluginManagementSections';
 import PluginRestartPanel from '@/components/Settings/PluginManagement/PluginRestartPanel';
 import TransitionDiv from '@/components/TransitionDiv';
+import { translate } from '@/core/i18n';
 import { setSaved as setFirstRunSaved } from '@/core/slices/firstrun';
 import { useDispatch } from '@/core/store';
 
@@ -16,16 +17,14 @@ const Plugins = () => {
 
   return (
     <>
-      <title>First Run &gt; Plugins | Shoko</title>
+      <title>{translate('firstRun.pageTitle', { step: translate('firstRun.step.plugins') })}</title>
       <TransitionDiv className="flex size-full max-w-230 flex-col gap-y-6">
-        <div className="text-xl font-semibold">Plugins</div>
+        <div className="text-xl font-semibold">{translate('firstRun.step.plugins')}</div>
         <div className="text-justify">
-          Plugins add metadata sources, release providers and other features to Shoko. This step is optional: you can
-          install plugins now, before the server is started for the first time, or later from the settings.
+          {translate('firstRun.plugins.description')}
         </div>
         <PluginRestartPanel returnTo="/webui/firstrun/plugins">
-          Plugins installed, updated, enabled or disabled here only take effect once the server is restarted. Your setup
-          so far is kept.
+          {translate('firstRun.plugins.restartNotice')}
         </PluginRestartPanel>
         <div className="flex min-h-0 grow flex-col gap-y-6 overflow-y-auto pr-4">
           <PluginManagementSections section={section} onSectionChange={setSection} />

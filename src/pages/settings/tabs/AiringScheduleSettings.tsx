@@ -4,6 +4,7 @@ import AiringProviderList from '@/components/Settings/AiringScheduleSettings/Air
 import SettingsDivider from '@/components/Settings/SettingsDivider';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
 import SettingsSection from '@/components/Settings/SettingsSection';
+import { translate } from '@/core/i18n';
 import { sortAiringProviders, withAiringOption, withAiringProviders } from '@/core/react-query/airing-schedule/draft';
 import {
   useAiringProvidersQuery,
@@ -14,7 +15,9 @@ import useSettingsContext from '@/hooks/useSettingsContext';
 
 import type { FormSchemaType } from '@/core/types/api/configuration';
 
-const loadError = <div className="m-auto font-semibold text-panel-text-danger">Failed to load the settings.</div>;
+const loadError = (
+  <div className="m-auto font-semibold text-panel-text-danger">{translate('calendar.settingsPage.loadError')}</div>
+);
 
 const loading = <PaneSpinner />;
 
@@ -42,16 +45,14 @@ const AiringScheduleSettingsContent = ({ configurationId }: { configurationId: s
 
   return (
     <>
-      <SettingsHeader title="Airing Schedule">
-        Choose the providers Shoko gets broadcast and streaming times from. A provider is active while any of its kinds
-        is on. Everything here waits for Save at the bottom of the page, except a provider&apos;s own settings, which
-        are saved with their own button.
+      <SettingsHeader title={translate('calendar.settingsPage.title')}>
+        {translate('calendar.settingsPage.description')}
       </SettingsHeader>
 
       <SettingsDivider />
 
       {providers.length === 0
-        ? <div className="opacity-65">No airing schedule provider is installed.</div>
+        ? <div className="opacity-65">{translate('calendar.settingsPage.noProviders')}</div>
         : (
           <AiringProviderList
             providers={providers}
@@ -61,7 +62,7 @@ const AiringScheduleSettingsContent = ({ configurationId }: { configurationId: s
 
       <SettingsDivider />
 
-      <SettingsSection title="General Options">
+      <SettingsSection title={translate('calendar.settingsPage.generalOptions')}>
         {getOptionKeys(schema).map(key => (
           <div className="flex flex-col gap-y-1" key={key}>
             <DynamicField

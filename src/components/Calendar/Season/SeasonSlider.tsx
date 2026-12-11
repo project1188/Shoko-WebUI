@@ -6,6 +6,7 @@ import cx from 'classnames';
 import { clamp, range } from 'lodash';
 import { useMediaQuery } from 'usehooks-ts';
 
+import { translate } from '@/core/i18n';
 import {
   getSeasonBounds,
   getSeasonIndex,
@@ -44,7 +45,10 @@ const BrowseHint = ({ isBrowsing }: { isBrowsing: boolean }) => {
           )}
         >
           <Icon path={browsing ? mdiChevronUp : mdiChevronDown} size="1rem" />
-          {`${isTouch ? 'Tap' : 'Click'} to ${browsing ? 'close' : 'open'}`}
+          {translate('calendar.seasonSlider.browseHint', {
+            action: isTouch ? translate('calendar.seasonSlider.tap') : translate('calendar.seasonSlider.click'),
+            verb: browsing ? translate('calendar.seasonSlider.close') : translate('calendar.seasonSlider.open'),
+          })}
         </span>
       ))}
     </div>
@@ -76,7 +80,9 @@ const SeasonSlider = ({ isBrowsing, onBrowseToggle, onSeasonChange, season, seas
     event.preventDefault();
   };
 
-  const toggleAction = isBrowsing ? 'close season browser' : 'browse all seasons';
+  const toggleAction = isBrowsing
+    ? translate('calendar.seasonSlider.closeBrowser')
+    : translate('calendar.seasonSlider.browseAll');
 
   // The middle slot is a quarter of the width, so the two beside it fit whole and the outer two show their inner half.
   // Each season keeps its place in the strip, so a changed shown season slides them with a transition on `left`.
@@ -85,7 +91,7 @@ const SeasonSlider = ({ isBrowsing, onBrowseToggle, onSeasonChange, season, seas
       <div
         ref={sliderRef}
         role="group"
-        aria-label="Seasons"
+        aria-label={translate('calendar.seasonSlider.seasons')}
         onKeyDown={handleKeyDown}
         className="relative h-14 overflow-hidden"
         style={{ maskImage: fadeMask }}
@@ -126,8 +132,10 @@ const SeasonSlider = ({ isBrowsing, onBrowseToggle, onSeasonChange, season, seas
                 >
                   <span className="font-semibold">{seasonKeyToString(key)}</span>
                   <span className="flex items-center gap-x-2 text-xs font-semibold">
-                    {summary?.isCurrent && <span className="text-panel-text-primary">Now</span>}
-                    <span className="opacity-65">{summary?.count ?? (index > bounds.lastListed ? 'TBD' : 0)}</span>
+                    {summary?.isCurrent && <span className="text-panel-text-primary">{translate('calendar.now')}</span>}
+                    <span className="opacity-65">
+                      {summary?.count ?? (index > bounds.lastListed ? translate('calendar.tbd') : 0)}
+                    </span>
                   </span>
                 </button>
               </div>

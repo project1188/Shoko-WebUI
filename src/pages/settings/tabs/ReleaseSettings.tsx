@@ -14,6 +14,7 @@ import InsetPanel from '@/components/Panels/InsetPanel';
 import SettingsDivider from '@/components/Settings/SettingsDivider';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
 import SettingsSection from '@/components/Settings/SettingsSection';
+import { translate } from '@/core/i18n';
 import { useUpdateReleaseInfoProvidersMutation } from '@/core/react-query/release-info/mutations';
 import { useReleaseInfoProvidersQuery } from '@/core/react-query/release-info/queries';
 import { usePatchSettingsMutation } from '@/core/react-query/settings/mutations';
@@ -110,8 +111,8 @@ const ReleaseSettings = () => {
     }
 
     toastId.current = toast.info(
-      'Unsaved Changes',
-      'Please save before leaving the settings.',
+      translate('common.unsavedChanges'),
+      translate('settings.page.unsavedChangesMessage'),
       { autoClose: false, position: 'top-right' },
       true,
     );
@@ -141,17 +142,17 @@ const ReleaseSettings = () => {
 
   return (
     <>
-      <SettingsHeader title="Releases">
-        Configure which providers Shoko asks for the releases of your files, and in which order.
+      <SettingsHeader title={translate('settings.page.tabs.releases')}>
+        {translate('settings.release.description')}
       </SettingsHeader>
 
       <SettingsDivider />
 
-      <SettingsSection title="Release Provider Options">
+      <SettingsSection title={translate('settings.release.providerOptions')}>
         <div className="flex flex-col gap-y-2">
           <div className="flex items-center">
-            Auto-Linking Release Providers&nbsp;
-            <span className="text-xs opacity-65">(Drag to Reorder)</span>
+            {translate('settings.release.autoLinkProviders')}&nbsp;
+            <span className="text-xs opacity-65">{translate('common.dragToReorder')}</span>
           </div>
 
           <InsetPanel className="flex min-h-10 p-4">
@@ -195,14 +196,14 @@ const ReleaseSettings = () => {
             </DnDList>
           </InsetPanel>
           <div className="text-sm text-panel-text opacity-65">
-            Enabled auto-search release providers in the automated linking process, in priority order.
+            {translate('settings.release.autoLinkDescription')}
           </div>
         </div>
 
         <div className="flex flex-col gap-y-2">
           <div className="flex items-center">
-            Manual Linking Release Providers&nbsp;
-            <span className="text-xs opacity-65">(Drag to Reorder)</span>
+            {translate('settings.release.manualLinkProviders')}&nbsp;
+            <span className="text-xs opacity-65">{translate('common.dragToReorder')}</span>
           </div>
 
           <InsetPanel className="flex min-h-10 p-4">
@@ -246,7 +247,7 @@ const ReleaseSettings = () => {
             </DnDList>
           </InsetPanel>
           <div className="text-sm text-panel-text opacity-65">
-            Enabled auto-search release providers in the manual linking process, in priority order.
+            {translate('settings.release.manualLinkDescription')}
           </div>
         </div>
       </SettingsSection>
@@ -260,7 +261,7 @@ const ReleaseSettings = () => {
           buttonSize="normal"
           disabled={!unsavedChanges}
         >
-          Cancel
+          {translate('common.cancel')}
         </Button>
         <Button
           onClick={handleSave}
@@ -268,7 +269,7 @@ const ReleaseSettings = () => {
           buttonSize="normal"
           disabled={!unsavedChanges}
         >
-          Save
+          {translate('common.save')}
         </Button>
       </div>
 

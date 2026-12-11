@@ -25,6 +25,12 @@ const enSettings = {
   'settings.page.tabs.pluginManagement': 'Plugin Management',
   'settings.page.tabs.userManagement': 'User Management',
   'settings.page.tabs.apiKeys': 'API Keys',
+  'settings.pluginConfiguration.description': 'Saved with the button below, not with the core settings.',
+  'settings.pluginConfiguration.loadFailed': 'Failed to load the settings.',
+  'settings.pluginConfiguration.notSaved': '{{title}} were not saved!',
+  'settings.pluginConfiguration.saved': '{{title}} saved!',
+  'settings.pluginConfiguration.title': 'Plugin Settings',
+  'settings.pluginConfiguration.titleWithName': '{{name}} Settings',
   'settings.general.title': 'General',
   'settings.general.description':
     'Here you can find settings for version details, theme customization, notification management, and log configurations.',
@@ -222,6 +228,8 @@ const enSettings = {
     'Run each enabled provider in sequential order, until all providers have computed their hashes.',
   'settings.hashing.providers': 'Hashing Providers',
   'settings.hashing.releaseManagement': 'Release Management',
+  'settings.release.description':
+    'Configure which providers Shoko asks for the releases of your files, and in which order.',
   'settings.release.providerOptions': 'Release Provider Options',
   'settings.release.autoLinkProviders': 'Auto-Linking Release Providers',
   'settings.release.manualLinkProviders': 'Manual Linking Release Providers',
@@ -288,6 +296,8 @@ const enSettings = {
   'settings.release.signals.subtitleStreams': 'Subtitle Streams',
   'settings.release.signals.version': 'Version',
   'settings.release.signals.videoCodec': 'Video Codec',
+  'settings.releaseManagement.description':
+    'Configure how Shoko ranks the releases of an episode against each other, and when it may delete the files of the lesser ones.',
   'settings.integrations.title': 'Integrations',
   'settings.integrations.description': 'Customize the integrations that Shoko uses to scrobble your media',
   'settings.integrations.plexOptions': 'Plex Options',

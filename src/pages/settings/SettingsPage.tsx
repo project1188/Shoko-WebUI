@@ -9,6 +9,7 @@ import SettingsActionBar from '@/components/Settings/SettingsActionBar';
 import SettingsBackground from '@/components/Settings/SettingsBackground';
 import SettingsContentPanel from '@/components/Settings/SettingsContentPanel';
 import SettingsSidebar from '@/components/Settings/SettingsSidebar';
+import { translate } from '@/core/i18n';
 import {
   emptyAiringScheduleDraft,
   isAiringScheduleDraftEmpty,
@@ -79,8 +80,8 @@ const SettingsPage = () => {
     }
 
     toastId.current = toast.info(
-      'Unsaved Changes for Core Settings',
-      'Please save before leaving the settings.',
+      translate('settings.page.unsavedChangesTitle'),
+      translate('settings.page.unsavedChangesMessage'),
       { autoClose: false, position: 'top-right' },
       true,
     );
@@ -165,16 +166,16 @@ const SettingsPage = () => {
   const validateAndSave = () => {
     if (!isHttpServerUrlValid()) {
       toast.error(
-        'Invalid HTTP Server URL',
+        translate('settings.page.invalidServerUrlTitle'),
         <div className="flex flex-col gap-y-4">
-          {'It must be in the following format: {scheme}://{address}:{port}'}
+          {translate('settings.page.invalidServerUrlFormat')}
           <div>
-            Scheme: `http` or `https`
+            {translate('settings.page.invalidServerUrlScheme')}
             <br />
-            Port: optional
+            {translate('settings.page.invalidServerUrlPort')}
             <br />
           </div>
-          <span>eg., http://api.anidb.net:9001</span>
+          <span>{translate('settings.page.invalidServerUrlExample')}</span>
         </div>,
       );
 

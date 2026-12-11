@@ -7,6 +7,7 @@ import DynamicForm from '@/components/Dynamic/DynamicForm';
 import Button from '@/components/Input/Button';
 import SettingsDivider from '@/components/Settings/SettingsDivider';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import { translate } from '@/core/i18n';
 import { useUpdateConfigurationMutation } from '@/core/react-query/configuration/mutations';
 import { useConfigurationQuery } from '@/core/react-query/configuration/queries';
 import { usePluginsQuery } from '@/core/react-query/plugin/queries';
@@ -22,7 +23,9 @@ const PluginConfigurationSettings = () => {
   const pluginsQuery = usePluginsQuery({});
   const plugin = pluginsQuery.data?.find(item => item.Configuration?.ID === configurationId);
   const configuration = plugin?.Configuration;
-  const title = plugin ? `${plugin.Name} Settings` : 'Plugin Settings';
+  const title = plugin
+    ? translate('settings.pluginConfiguration.titleWithName', { name: plugin.Name })
+    : translate('settings.pluginConfiguration.title');
 
   const configQuery = useConfigurationQuery(configurationId, configurationId !== '');
   const [draft, setDraft] = useSyncedState(configQuery.data, toDraft);
@@ -35,10 +38,10 @@ const PluginConfigurationSettings = () => {
       onSuccess: (result) => {
         const errors = Object.values(result.ValidationErrors ?? {}).flat();
         if (errors.length > 0) {
-          toast.error(`${title} were not saved!`, errors.join(' '));
+          toast.error(translate('settings.pluginConfiguration.notSaved', { title }), errors.join(' '));
           return;
         }
-        toast.success(`${title} saved!`);
+        toast.success(translate('settings.pluginConfiguration.saved', { title }));
         // The pending restart is reported with the plugin, not with its settings.
         invalidateQueries(['plugin', 'list']);
       },
@@ -48,14 +51,14 @@ const PluginConfigurationSettings = () => {
   return (
     <>
       <SettingsHeader title={title}>
-        {configuration?.Description ?? 'Saved with the button below, not with the core settings.'}
+        {configuration?.Description ?? translate('settings.pluginConfiguration.description')}
       </SettingsHeader>
 
       <SettingsDivider />
 
       {configuration && configuration.RestartPendingFor.length > 0 && (
         <div className="text-sm text-panel-text-warning">
-          {`A restart is needed for ${configuration.RestartPendingFor.join(', ')} to take effect.`}
+          {translate('settings.metadata.restartNeeded', { names: configuration.RestartPendingFor.join(', ') })}
         </div>
       )}
       {configQuery.isPending && (
@@ -63,7 +66,9 @@ const PluginConfigurationSettings = () => {
           <Icon path={mdiLoading} size={3} spin />
         </div>
       )}
-      {configQuery.isError && <div className="text-panel-text-danger">Failed to load the settings.</div>}
+      {configQuery.isError && (
+        <div className="text-panel-text-danger">{translate('settings.pluginConfiguration.loadFailed')}</div>
+      )}
       {configQuery.isSuccess && (
         <>
           <DynamicForm
@@ -79,7 +84,7 @@ const PluginConfigurationSettings = () => {
               onClick={() => setDraft(toDraft(configQuery.data))}
               disabled={!isEdited || isPending}
             >
-              Discard
+              {translate('common.discard')}
             </Button>
             <Button
               buttonType="primary"
@@ -88,7 +93,7 @@ const PluginConfigurationSettings = () => {
               disabled={!isEdited || isPending}
               loading={isPending}
             >
-              Save
+              {translate('common.save')}
             </Button>
           </div>
         </>

@@ -5,6 +5,7 @@ import AiringToolbar from '@/components/Calendar/AiringToolbar';
 import SeasonView from '@/components/Calendar/Season/SeasonView';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
 import ItemCount from '@/components/Utilities/ItemCount';
+import { translate } from '@/core/i18n';
 import { useAiringSeasonSectionsQuery, useAiringSeasonsByYearQuery } from '@/core/react-query/airing-schedule/queries';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import {
@@ -86,13 +87,20 @@ const SeasonSchedule = ({ onSettings }: { onSettings: () => void }) => {
   return (
     <>
       <ShokoPanel
-        title={season ? `Airing Schedule | ${seasonKeyToString(season)}` : 'Airing Schedule'}
-        options={<ItemCount count={sumBy(sections, section => section.Anime.length)} suffix="Anime" />}
+        title={season
+          ? translate('calendar.seasonSchedule.titleWithSeason', { season: seasonKeyToString(season) })
+          : translate('calendar.seasonSchedule.title')}
+        options={
+          <ItemCount
+            count={sumBy(sections, section => section.Anime.length)}
+            suffix={translate('calendar.seasonSchedule.animeUnit')}
+          />
+        }
         fullHeight={false}
       >
         <AiringToolbar
           isRefreshing={isRefreshing}
-          nextDisabledReason={isLastSeason ? 'Later seasons are not announced yet' : undefined}
+          nextDisabledReason={isLastSeason ? translate('calendar.seasonSchedule.noLaterSeasons') : undefined}
           onRefresh={handleRefresh}
           onSettings={onSettings}
           onStep={offset => season && setParams({ season: toSeasonParam(shiftSeason(season, offset)) })}

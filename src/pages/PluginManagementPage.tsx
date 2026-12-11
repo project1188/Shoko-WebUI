@@ -10,6 +10,7 @@ import PluginRestartPanel from '@/components/Settings/PluginManagement/PluginRes
 import StartupMessagePanel from '@/components/Settings/PluginManagement/StartupMessagePanel';
 import SettingsDivider from '@/components/Settings/SettingsDivider';
 import ToastContainer from '@/components/ToastContainer';
+import { translate } from '@/core/i18n';
 import { useServerStatusQuery } from '@/core/react-query/init/queries';
 import { useSelector } from '@/core/store';
 
@@ -40,13 +41,13 @@ const PluginManagementPage = () => {
 
   return (
     <>
-      <title>Plugin Management | Shoko</title>
+      <title>{translate('plugins.management.pageTitle')}</title>
       <ToastContainer toastPosition="bottom-right" />
       <PluginManagementPageFrame>
         <PluginManagementPageHeader />
         {startupMessage && <StartupMessagePanel message={startupMessage} />}
         <PluginRestartPanel>
-          Changes to plugins take effect once the server is restarted.
+          {translate('plugins.management.changesTakeEffect')}
         </PluginRestartPanel>
         <SettingsDivider />
         <PluginManagementSections section={section} onSectionChange={setSection} />

@@ -4,6 +4,7 @@ import cx from 'classnames';
 
 import BackgroundImagePlaceholderDiv from '@/components/BackgroundImagePlaceholderDiv';
 import SeriesLink from '@/components/Calendar/SeriesLink';
+import { translate } from '@/core/i18n';
 import { dayjs } from '@/core/util';
 import {
   UNRESOLVED_AIRING_HINT,
@@ -51,9 +52,11 @@ export const NowBadge = (
         className ?? 'px-1.5',
       )}
       data-tooltip-id={showTooltip ? 'tooltip' : undefined}
-      data-tooltip-content={`On air until ${dayjs(entry.airing.EndsAt).format('HH:mm')}`}
+      data-tooltip-content={translate('calendar.airingEntry.onAirUntil', {
+        time: dayjs(entry.airing.EndsAt).format('HH:mm'),
+      })}
     >
-      Now
+      {translate('calendar.now')}
     </span>
   );
 };
@@ -79,7 +82,7 @@ export const UnresolvedHint = ({ airing }: { airing: EpisodeAiringType }) => {
     <span
       className="shrink-0 text-xs opacity-65"
       data-tooltip-id="tooltip"
-      data-tooltip-content="AniDB does not list this episode yet"
+      data-tooltip-content={translate('calendar.airingEntry.notListedOnAniDB')}
     >
       {UNRESOLVED_AIRING_HINT}
     </span>
@@ -92,7 +95,7 @@ export const EntryTitle = ({ airing }: { airing: EpisodeAiringType }) => (
     className="truncate font-semibold hover:text-panel-text-primary"
     tooltip={airing.Series?.Title}
   >
-    {airing.Series?.Title ?? 'Unknown Series'}
+    {airing.Series?.Title ?? translate('calendar.airingEntry.unknownSeries')}
   </SeriesLink>
 );
 

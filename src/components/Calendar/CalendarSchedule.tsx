@@ -5,6 +5,7 @@ import AiringToolbar from '@/components/Calendar/AiringToolbar';
 import CalendarContent from '@/components/Calendar/CalendarContent';
 import ShokoPanel from '@/components/Panels/ShokoPanel';
 import ItemCount from '@/components/Utilities/ItemCount';
+import { translate } from '@/core/i18n';
 import { useAiringCalendarQuery } from '@/core/react-query/airing-schedule/queries';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import {
@@ -65,8 +66,13 @@ const CalendarSchedule = ({ onSettings, view }: Props) => {
   return (
     <>
       <ShokoPanel
-        title={`Airing Schedule | ${getPeriodTitle(view, date, start, end)}`}
-        options={<ItemCount count={entryCount} suffix={entryCount === 1 ? 'Airing' : 'Airings'} />}
+        title={translate('calendar.schedule.title', { period: getPeriodTitle(view, date, start, end) })}
+        options={
+          <ItemCount
+            count={entryCount}
+            suffix={translate('calendar.schedule.entryUnit', { count: entryCount })}
+          />
+        }
         fullHeight={false}
       >
         <AiringToolbar

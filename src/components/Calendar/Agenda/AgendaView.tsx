@@ -2,6 +2,7 @@ import cx from 'classnames';
 
 import RowEntry from '@/components/Calendar/Agenda/RowEntry';
 import VirtualRows from '@/components/Calendar/VirtualRows';
+import { translate } from '@/core/i18n';
 import { pxPerRem } from '@/core/util';
 import { getAgendaRows } from '@/core/utilities/airingSchedule';
 
@@ -40,7 +41,8 @@ const AgendaView = ({ end, entries, now, start }: Props) => {
         return (
           <div className={cx('font-semibold', row.day.isSame(now, 'day') && 'text-panel-text-primary')}>
             {row.day.format('dddd, MMMM D')}
-            {row.day.isSame(now, 'day') && <span className="opacity-65">&nbsp;(Today)</span>}
+            {row.day.isSame(now, 'day')
+              && <span className="opacity-65">&nbsp;{translate('calendar.agenda.today')}</span>}
           </div>
         );
       }}

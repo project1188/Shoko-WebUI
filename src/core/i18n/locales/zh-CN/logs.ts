@@ -4,8 +4,13 @@ import type { TranslationValue } from '@/core/i18n/types';
 const zhLogs: Record<LogsKey, TranslationValue> = {
   'logs.download.failed': '下载日志失败。',
   'logs.download.tooltip': '下载日志',
+  'logs.fileSelect.current': '当前',
+  'logs.fileSelect.downloadOnly': '仅可下载',
+  'logs.fileSelect.live': '实时',
   'logs.filters.hideLevel': '隐藏 {{level}} 日志',
   'logs.filters.showLevel': '显示 {{level}} 日志',
+  'logs.legacy.description': '此日志文件为旧格式，无法显示。',
+  'logs.legacy.download': '下载文件',
   'logs.level.critical': '严重',
   'logs.level.debug': '调试',
   'logs.level.error': '错误',

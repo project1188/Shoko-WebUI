@@ -1,5 +1,6 @@
 import { chunk, range } from 'lodash';
 
+import { translate } from '@/core/i18n';
 import { dayjs, formatDate, getPartialDateEnd } from '@/core/util';
 import { getEpisodePrefix } from '@/core/utilities/getEpisodePrefix';
 
@@ -67,42 +68,50 @@ export const hasAiringEnded = (airing: EpisodeAiringType, now: Dayjs) => {
  * The two largest units of the time left until `target`, eg. `19 hours, 18 mins`; `now` when there is none. It counts
  * from the total minutes, because a dayjs duration folds 30 days or more into months and its parts then mislead.
  */
+const countdownUnitKeys = {
+  day: 'calendar.countdown.unitDay',
+  hour: 'calendar.countdown.unitHour',
+  min: 'calendar.countdown.unitMinute',
+} as const;
+
 export const formatCountdown = (target: Dayjs, now: Dayjs) => {
   const minutes = Math.max(target.diff(now, 'minute'), 0);
   const parts = [
-    { value: Math.floor(minutes / 1440), unit: 'day' },
-    { value: Math.floor(minutes / 60) % 24, unit: 'hour' },
-    { value: minutes % 60, unit: 'min' },
+    { value: Math.floor(minutes / 1440), unit: 'day' as const },
+    { value: Math.floor(minutes / 60) % 24, unit: 'hour' as const },
+    { value: minutes % 60, unit: 'min' as const },
   ];
   const firstIndex = parts.findIndex(part => part.value > 0);
-  if (firstIndex === -1) return 'now';
+  if (firstIndex === -1) return translate('calendar.countdown.now');
   return parts
     .slice(firstIndex, firstIndex + 2)
     .filter(part => part.value > 0)
-    .map(part => `${part.value} ${part.unit}${part.value === 1 ? '' : 's'}`)
+    .map(part => translate(countdownUnitKeys[part.unit], { count: part.value }))
     .join(', ');
 };
 
 export const formatTimeSince = (target: Dayjs, now: Dayjs) => {
   const since = formatCountdown(now, target);
-  return since === 'now' ? 'Just now' : `${since} ago`;
+  return since === translate('calendar.countdown.now')
+    ? translate('calendar.countdown.justNow')
+    : translate('calendar.countdown.ago', { time: since });
 };
 
 export const formatDayCountdown = (day: Dayjs, now: Dayjs) => {
   const days = Math.max(day.startOf('day').diff(now.startOf('day'), 'day'), 0);
-  if (days === 0) return 'Today';
-  if (days === 1) return 'Tomorrow';
-  return `${days} days`;
+  if (days === 0) return translate('calendar.countdown.today');
+  if (days === 1) return translate('calendar.countdown.tomorrow');
+  return translate('calendar.countdown.days', { count: days });
 };
 
 export const formatDaysSince = (day: Dayjs, now: Dayjs) => {
   const days = Math.max(now.startOf('day').diff(day.startOf('day'), 'day'), 0);
-  if (days === 0) return 'Today';
-  if (days === 1) return 'Yesterday';
-  return `${days} days ago`;
+  if (days === 0) return translate('calendar.countdown.today');
+  if (days === 1) return translate('calendar.countdown.yesterday');
+  return translate('calendar.countdown.daysAgo', { count: days });
 };
 
-export const UNRESOLVED_AIRING_HINT = 'Not on AniDB yet';
+export const UNRESOLVED_AIRING_HINT = translate('calendar.airingEntry.unresolvedHint');
 
 export const getAiringEpisodeNumber = (
   airing: EpisodeAiringType,
@@ -111,7 +120,7 @@ export const getAiringEpisodeNumber = (
 /** `5 - Title`, `S2 - Title`, or whatever part of it is known; `Ep 14` for an unresolved airing. */
 export const getAiringEpisodeLabel = (airing: EpisodeAiringType) => {
   const number = getAiringEpisodeNumber(airing);
-  if (!airing.IsResolved) return number === null ? '' : `Ep ${number}`;
+  if (!airing.IsResolved) return number === null ? '' : translate('calendar.seasonCardAiring.episode', { number });
   if (number && airing.EpisodeTitle) return `${number} - ${airing.EpisodeTitle}`;
   return number ?? airing.EpisodeTitle ?? '';
 };
@@ -146,24 +155,53 @@ const SLOT_FORMAT = 'ddd, MMM D, HH:mm';
 
 export const getEntryBadges = ({ airing, movedFrom, movedTo }: CalendarEntryType) => {
   const badges: { text: string, tooltip: string, warning?: boolean }[] = [];
-  if (movedTo) badges.push({ text: 'Moved', tooltip: `Moved to ${movedTo.format(SLOT_FORMAT)}`, warning: true });
-  if (movedFrom) {
-    badges.push({ text: 'Delayed', tooltip: `Delayed from ${movedFrom.format(SLOT_FORMAT)}`, warning: true });
+  if (movedTo) {
+    badges.push({
+      text: translate('calendar.badge.moved'),
+      tooltip: translate('calendar.badge.movedTo', { time: movedTo.format(SLOT_FORMAT) }),
+      warning: true,
+    });
   }
-  if (airing.Kind === 'Advance') badges.push({ text: 'Advance', tooltip: 'An advance screening' });
-  if (airing.Kind === 'Rerun') badges.push({ text: 'Rerun', tooltip: 'A rerun, as the provider marked it' });
-  if (airing.Kind === 'DetectedRerun') badges.push({ text: 'Rerun', tooltip: 'A rerun, as Shoko detected it' });
-  if (airing.IsEstimated) badges.push({ text: 'Estimated', tooltip: 'Estimated from the schedule' });
+  if (movedFrom) {
+    badges.push({
+      text: translate('calendar.badge.delayed'),
+      tooltip: translate('calendar.badge.delayedFrom', { time: movedFrom.format(SLOT_FORMAT) }),
+      warning: true,
+    });
+  }
+  if (airing.Kind === 'Advance') {
+    badges.push({ text: translate('calendar.badge.advance'), tooltip: translate('calendar.badge.advanceTooltip') });
+  }
+  if (airing.Kind === 'Rerun') {
+    badges.push({
+      text: translate('calendar.badge.rerun'),
+      tooltip: translate('calendar.badge.rerunProviderTooltip'),
+    });
+  }
+  if (airing.Kind === 'DetectedRerun') {
+    badges.push({
+      text: translate('calendar.badge.rerun'),
+      tooltip: translate('calendar.badge.rerunDetectedTooltip'),
+    });
+  }
+  if (airing.IsEstimated) {
+    badges.push({
+      text: translate('calendar.badge.estimated'),
+      tooltip: translate('calendar.badge.estimatedTooltip'),
+    });
+  }
   return badges;
 };
 
-export const formatEntryTime = (entry: CalendarEntryType) => (entry.isAllDay ? 'All Day' : entry.time.format('HH:mm'));
+export const formatEntryTime = (
+  entry: CalendarEntryType,
+) => (entry.isAllDay ? translate('calendar.airingEntry.allDay') : entry.time.format('HH:mm'));
 
 export const getEntrySource = (
   { IsDateOnly, Source }: EpisodeAiringType,
-) => (IsDateOnly ? 'AniDB air date' : (Source?.Name ?? ''));
+) => (IsDateOnly ? translate('calendar.airingEntry.anidbAirDate') : (Source?.Name ?? ''));
 
-export const formatLocalFiles = (count: number) => `${count} local ${count === 1 ? 'file' : 'files'}`;
+export const formatLocalFiles = (count: number) => translate('calendar.airingEntry.localFiles', { count });
 
 export type SeasonGridRowType =
   | { type: 'title', key: string, section: SeasonSectionType }
@@ -186,24 +224,28 @@ export const getSeasonGridRows = (sections: SeasonSectionType[], columns: number
 
 export const getSeasonAnimeLabel = (anime: SeasonAnimeType, now: Dayjs) => {
   const { AirDate: airDate, EndDate: endDate } = anime;
-  const finished = endDate ? `Finished ${formatDate(endDate)}` : 'Finished';
+  const finished = endDate
+    ? translate('calendar.seasonAnime.finishedOn', { date: formatDate(endDate) })
+    : translate('calendar.seasonAnime.finished');
   if (anime.AiringStatus === 'Finished') return finished;
   // A partial end date, such as a year, is over only once its last day is.
   if (endDate && getPartialDateEnd(endDate).isBefore(now)) return finished;
-  if (airDate && dayjs(airDate).isAfter(now)) return `Starts ${formatDate(airDate)}`;
-  if (airDate) return `Airing since ${formatDate(airDate)}`;
-  return 'Air date unknown';
+  if (airDate && dayjs(airDate).isAfter(now)) {
+    return translate('calendar.seasonAnime.starts', { date: formatDate(airDate) });
+  }
+  if (airDate) return translate('calendar.seasonAnime.airingSince', { date: formatDate(airDate) });
+  return translate('calendar.seasonAnime.airDateUnknown');
 };
 
 export const ANIME_TYPE_OPTIONS: { label: string, value: AnimeTypeValues }[] = [
-  { label: 'TV', value: 'TV' },
-  { label: 'TV Special', value: 'TVSpecial' },
-  { label: 'Web', value: 'Web' },
-  { label: 'Movie', value: 'Movie' },
-  { label: 'OVA', value: 'OVA' },
-  { label: 'Music Video', value: 'MusicVideo' },
-  { label: 'Other', value: 'Other' },
-  { label: 'Unknown', value: 'Unknown' },
+  { label: translate('calendar.animeType.tv'), value: 'TV' },
+  { label: translate('calendar.animeType.tvSpecial'), value: 'TVSpecial' },
+  { label: translate('calendar.animeType.web'), value: 'Web' },
+  { label: translate('calendar.animeType.movie'), value: 'Movie' },
+  { label: translate('calendar.animeType.ova'), value: 'OVA' },
+  { label: translate('calendar.animeType.musicVideo'), value: 'MusicVideo' },
+  { label: translate('calendar.animeType.other'), value: 'Other' },
+  { label: translate('calendar.animeType.unknown'), value: 'Unknown' },
 ];
 
 /** A section without a condition takes every anime no earlier section took, so none reaches a section after it. */
@@ -212,10 +254,18 @@ export const isRestSection = (section: SeasonSectionDefinitionType) =>
 
 export const getSectionSummary = (section: SeasonSectionDefinitionType) => {
   const types = section.Types === null
-    ? 'Every type'
+    ? translate('calendar.sectionSummary.everyType')
     : section.Types.map(type => ANIME_TYPE_OPTIONS.find(option => option.value === type)?.label ?? type).join(', ');
   const parts = [types];
-  if (section.Continuing !== null) parts.push(section.Continuing ? 'Continuing' : 'Not continuing');
-  if (section.HalfLength !== null) parts.push(section.HalfLength ? 'Half length' : 'Full length');
+  if (section.Continuing !== null) {
+    parts.push(
+      translate(section.Continuing ? 'calendar.sectionSummary.continuing' : 'calendar.sectionSummary.notContinuing'),
+    );
+  }
+  if (section.HalfLength !== null) {
+    parts.push(
+      translate(section.HalfLength ? 'calendar.sectionSummary.halfLength' : 'calendar.sectionSummary.fullLength'),
+    );
+  }
   return parts.join(' · ');
 };

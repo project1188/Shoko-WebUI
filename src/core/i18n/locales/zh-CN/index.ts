@@ -1,4 +1,5 @@
 import zhActions from './actions';
+import zhCalendar from './calendar';
 import zhCollection from './collection';
 import zhCommon from './common';
 import zhDashboard from './dashboard';
@@ -26,6 +27,7 @@ import type { TranslationValue } from '@/core/i18n/types';
 
 const zhTranslations: Partial<Record<TranslationKey, TranslationValue>> = {
   ...zhActions,
+  ...zhCalendar,
   ...zhCollection,
   ...zhCommon,
   ...zhDashboard,

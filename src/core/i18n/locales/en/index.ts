@@ -1,4 +1,5 @@
 import enActions from './actions';
+import enCalendar from './calendar';
 import enCollection from './collection';
 import enCommon from './common';
 import enDashboard from './dashboard';
@@ -23,6 +24,7 @@ import enUtilities from './utilities';
 
 const enTranslations = {
   ...enActions,
+  ...enCalendar,
   ...enCollection,
   ...enCommon,
   ...enDashboard,

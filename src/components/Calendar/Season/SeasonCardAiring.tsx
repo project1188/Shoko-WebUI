@@ -1,4 +1,5 @@
 import { LocalFilesIcon, UnresolvedHint } from '@/components/Calendar/AiringEntryParts';
+import { translate } from '@/core/i18n';
 import { dayjs } from '@/core/util';
 import {
   formatCountdown,
@@ -47,8 +48,14 @@ const NextAiringTime = ({ airing, episode, now }: { airing: EpisodeAiringType, e
           data-tooltip-id="tooltip"
           data-tooltip-content={`${tooltip} - ${endsAt.format('HH:mm')}`}
         >
-          <span className="shrink-0 text-lg font-semibold text-panel-text-important">Airing now</span>
-          <span className="truncate text-sm opacity-65">{endsIn === 'now' ? 'ending now' : `ends in ${endsIn}`}</span>
+          <span className="shrink-0 text-lg font-semibold text-panel-text-important">
+            {translate('calendar.seasonCardAiring.airingNow')}
+          </span>
+          <span className="truncate text-sm opacity-65">
+            {endsIn === 'now'
+              ? translate('calendar.seasonCardAiring.endingNow')
+              : translate('calendar.seasonCardAiring.endsIn', { time: endsIn })}
+          </span>
         </span>
       </>
     );
@@ -59,7 +66,7 @@ const NextAiringTime = ({ airing, episode, now }: { airing: EpisodeAiringType, e
   if (hasAired) {
     return (
       <>
-        <EpisodeLine airing={airing} text={`${episode} aired`} />
+        <EpisodeLine airing={airing} text={translate('calendar.seasonCardAiring.episodeAired', { episode })} />
         <span
           className="text-lg font-semibold text-panel-text-important"
           data-tooltip-id="tooltip"
@@ -75,7 +82,12 @@ const NextAiringTime = ({ airing, episode, now }: { airing: EpisodeAiringType, e
   const isNear = countdown === 'Today' || countdown === 'Tomorrow';
   return (
     <>
-      <EpisodeLine airing={airing} text={isNear ? `${episode} airs` : `${episode} airing in`} />
+      <EpisodeLine
+        airing={airing}
+        text={isNear
+          ? translate('calendar.seasonCardAiring.episodeAirs', { episode })
+          : translate('calendar.seasonCardAiring.episodeAiringIn', { episode })}
+      />
       <span
         className="text-lg font-semibold text-panel-text-primary"
         data-tooltip-id="tooltip"
@@ -93,7 +105,9 @@ const SeasonCardAiring = ({ anime, now }: { anime: SeasonAnimeType, now: Dayjs }
 
   // An unresolved airing is a regular episode numbered by its place, so it reads the same.
   const number = getAiringEpisodeNumber(airing);
-  const episode = number === null ? 'Next episode' : `Ep ${number}`;
+  const episode = number === null
+    ? translate('calendar.seasonCardAiring.nextEpisode')
+    : translate('calendar.seasonCardAiring.episode', { number });
   return (
     <div className="flex min-w-0 flex-col">
       <NextAiringTime airing={airing} episode={episode} now={now} />

@@ -4,6 +4,7 @@ import cx from 'classnames';
 import BackgroundImagePlaceholderDiv from '@/components/BackgroundImagePlaceholderDiv';
 import { PaneMessage } from '@/components/Calendar/PaneState';
 import VirtualRows from '@/components/Calendar/VirtualRows';
+import { translate } from '@/core/i18n';
 import { pxPerRem } from '@/core/util';
 import { getLastListedIndex, getYearSeasons, isSameSeason } from '@/core/utilities/season';
 
@@ -61,9 +62,11 @@ const SeasonBrowserCard = (
     <div className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-black via-black/70 to-transparent px-3 pt-16 pb-3 text-white">
       <span className="flex items-center gap-x-2 text-lg font-semibold">
         {summary.key.season}
-        {summary.isCurrent && <span className="text-sm text-panel-text-primary">Now</span>}
+        {summary.isCurrent && <span className="text-sm text-panel-text-primary">{translate('calendar.now')}</span>}
       </span>
-      <span className="text-sm opacity-85">{`${summary.count} Anime`}</span>
+      <span className="text-sm opacity-85">
+        {translate('calendar.seasonBrowser.animeCount', { count: summary.count })}
+      </span>
     </div>
   </button>
 );
@@ -80,8 +83,8 @@ const SeasonBrowser = ({ onSeasonSelect, season, years }: Props) => {
 
   if (years.length === 0) {
     return (
-      <PaneMessage title="No anime known for any season.">
-        Only anime the server has AniDB data for are listed.
+      <PaneMessage title={translate('calendar.seasonBrowser.empty')}>
+        {translate('calendar.seasonBrowser.emptyHint')}
       </PaneMessage>
     );
   }

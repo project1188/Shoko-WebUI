@@ -36,6 +36,9 @@ const enGeneric = {
     'Image is not available. Run the validate image action or wait for the queue to settle.',
   'generic.input.maxValue': 'Value cannot be greater than {{value}}!',
   'generic.input.minValue': 'Value cannot be less than {{value}}!',
+  'generic.pageReset.body':
+    'A page translator or browser extension may have caused this. Anything unsaved may be lost.',
+  'generic.pageReset.title': 'The page had to be reset',
   'generic.passwordField.clearStored': 'Clear the stored value',
   'generic.passwordField.cleared': 'Cleared when saved',
   'generic.passwordField.keepStored': 'Keep the stored value',

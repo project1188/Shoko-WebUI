@@ -2,6 +2,7 @@ import cx from 'classnames';
 
 import { LocalFilesIcon, NowBadge } from '@/components/Calendar/AiringEntryParts';
 import SeriesLink from '@/components/Calendar/SeriesLink';
+import { translate } from '@/core/i18n';
 import {
   UNRESOLVED_AIRING_HINT,
   formatEntryTime,
@@ -47,7 +48,7 @@ const CompactEntry = ({ entry, now }: Props) => {
       <NowBadge entry={entry} now={now} className="self-center px-1 leading-4" showTooltip={false} />
       <LocalFilesIcon count={airing.VideoCount} showTooltip={false} />
       <SeriesLink {...getAiringSeriesIds(airing)} className="truncate">
-        {airing.Series?.Title ?? 'Unknown Series'}
+        {airing.Series?.Title ?? translate('calendar.airingEntry.unknownSeries')}
       </SeriesLink>
     </div>
   );

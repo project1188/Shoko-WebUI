@@ -3,6 +3,7 @@ import { mdiLoading } from '@mdi/js';
 import { Icon } from '@mdi/react';
 
 import Button from '@/components/Input/Button';
+import { translate } from '@/core/i18n';
 
 type Props = {
   errorText: string;
@@ -25,7 +26,9 @@ const PaneState = ({ errorText, isError, onRetry }: Props) => {
   return (
     <div className="m-auto flex flex-col items-center gap-y-4 font-semibold">
       <span className="text-panel-text-danger">{errorText}</span>
-      <Button buttonType="secondary" buttonSize="normal" onClick={onRetry}>Try Again</Button>
+      <Button buttonType="secondary" buttonSize="normal" onClick={onRetry}>
+        {translate('calendar.paneState.tryAgain')}
+      </Button>
     </div>
   );
 };

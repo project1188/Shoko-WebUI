@@ -4,10 +4,13 @@ import type { TranslationValue } from '@/core/i18n/types';
 const zhStatus: Record<StatusKey, TranslationValue> = {
   'status.failed.body': '服务器进程仍在运行，因此你可以在此处重启它。',
   'status.failed.button': '重启服务器',
+  'status.failed.cannotRestart': '此服务器无法自行重启。问题修复后，请手动重启 Shoko Server。',
   'status.failed.databaseBlocked': '数据库被阻止：{{reason}}',
   'status.failed.headline': 'Shoko 启动失败',
   'status.failed.helpPrefix': '仍然无法解决？来我们的',
   'status.failed.helpSuffix': '并分享上方的消息。',
+  'status.failed.managePlugins': '管理插件',
+  'status.failed.pluginHelp': '如果是插件导致的，你可以在“管理插件”中禁用、更新或卸载它。',
   'status.failed.title': '启动失败 | Shoko',
   'status.failed.unknownReason': '未知原因',
   'status.loading.headline': '正在检查服务器状态…',

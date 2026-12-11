@@ -38,6 +38,8 @@ const zhGeneric: Record<GenericKey, TranslationValue> = {
   'generic.imagePlaceholder.unavailable': '图片不可用。请运行验证图片操作或等待队列处理完成。',
   'generic.input.maxValue': '值不能大于 {{value}}！',
   'generic.input.minValue': '值不能小于 {{value}}！',
+  'generic.pageReset.body': '页面翻译器或浏览器扩展可能导致了此问题。未保存的内容可能会丢失。',
+  'generic.pageReset.title': '页面必须重置',
   'generic.passwordField.clearStored': '清除已存储的值',
   'generic.passwordField.cleared': '保存后清除',
   'generic.passwordField.keepStored': '保留已存储的值',

@@ -1,6 +1,7 @@
 import ReleaseComparisonSettings from '@/components/Settings/ReleaseComparisonSettings';
 import SettingsDivider from '@/components/Settings/SettingsDivider';
 import SettingsHeader from '@/components/Settings/SettingsHeader';
+import { translate } from '@/core/i18n';
 import useSettingsContext from '@/hooks/useSettingsContext';
 
 const ReleaseManagementSettings = () => {
@@ -8,9 +9,8 @@ const ReleaseManagementSettings = () => {
 
   return (
     <>
-      <SettingsHeader title="Release Management">
-        Configure how Shoko ranks the releases of an episode against each other, and when it may delete the files of the
-        lesser ones.
+      <SettingsHeader title={translate('settings.page.tabs.releaseManagement')}>
+        {translate('settings.releaseManagement.description')}
       </SettingsHeader>
 
       <SettingsDivider />

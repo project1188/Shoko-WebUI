@@ -51,6 +51,10 @@ const zhFirstRun: Record<FirstRunKey, TranslationValue> = {
   'firstRun.metadataSources.tabMetadata': '元数据',
   'firstRun.pageTitle': '首次运行 > {{step}} | Shoko',
   'firstRun.password': '密码',
+  'firstRun.plugins.description':
+    '插件为 Shoko 添加元数据来源、发行版提供方和其他功能。此步骤是可选的：你可以现在安装插件（在首次启动服务器之前），也可以稍后在设置中安装。',
+  'firstRun.plugins.restartNotice':
+    '在此处安装、更新、启用或禁用的插件只有在服务器重启后才会生效。你目前的设置会保留。',
   'firstRun.startServer.description':
     '在此页面你可以尝试启动服务器，启动进度会显示在下方。启动和数据库创建过程完成后，你便可以设置受管文件夹。',
   'firstRun.startServer.notStarted': '未启动！',

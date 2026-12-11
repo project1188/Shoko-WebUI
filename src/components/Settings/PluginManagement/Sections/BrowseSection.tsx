@@ -162,11 +162,11 @@ const BrowseSection = ({ query }: Props) => {
   if (manifestsQuery.data.List.length === 0) {
     return (
       <InsetPanel className="flex flex-col gap-y-2 p-6">
-        <div className="text-lg font-semibold">No plugins found</div>
+        <div className="text-lg font-semibold">{translate('plugins.browse.noPlugins')}</div>
         <div className="opacity-65">
           {query
-            ? 'No plugin in the catalog matches the search.'
-            : 'The catalog is empty. Sync the repositories in the Repositories section to fill it.'}
+            ? translate('plugins.browse.noMatch')
+            : translate('plugins.browse.emptyCatalog')}
         </div>
       </InsetPanel>
     );

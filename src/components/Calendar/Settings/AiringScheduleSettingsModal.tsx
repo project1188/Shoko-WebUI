@@ -8,6 +8,7 @@ import Checkbox from '@/components/Input/Checkbox';
 import CheckboxGroup from '@/components/Input/CheckboxGroup';
 import InputSmall from '@/components/Input/InputSmall';
 import ModalPanel from '@/components/Panels/ModalPanel';
+import { translate } from '@/core/i18n';
 import { usePatchSettingsMutation } from '@/core/react-query/settings/mutations';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
 import useSyncedState from '@/hooks/useSyncedState';
@@ -21,12 +22,12 @@ type Props = {
 };
 
 const episodeTypeOptions: { label: string, value: EpisodeTypeValues }[] = [
-  { label: 'Episodes', value: 'Episode' },
-  { label: 'Specials', value: 'Special' },
-  { label: 'Credits', value: 'Credits' },
-  { label: 'Trailers', value: 'Trailer' },
-  { label: 'Parodies', value: 'Parody' },
-  { label: 'Other', value: 'Other' },
+  { label: translate('calendar.episodeType.episodes'), value: 'Episode' },
+  { label: translate('calendar.episodeType.specials'), value: 'Special' },
+  { label: translate('calendar.episodeType.credits'), value: 'Credits' },
+  { label: translate('calendar.episodeType.trailers'), value: 'Trailer' },
+  { label: translate('calendar.episodeType.parodies'), value: 'Parody' },
+  { label: translate('calendar.episodeType.other'), value: 'Other' },
 ];
 
 const MAX_RECENTLY_AIRED_HOURS = 24;
@@ -79,23 +80,27 @@ const AiringScheduleSettingsModal = ({ onClose, show }: Props) => {
     <ModalPanel
       show={show}
       onRequestClose={handleCancel}
-      header="Schedule Settings"
+      header={translate('calendar.settingsModal.title')}
       size="md"
       footer={
         <div className="flex justify-end gap-x-3">
-          <Button onClick={handleCancel} buttonType="secondary" buttonSize="normal">Cancel</Button>
-          <Button onClick={handleSave} buttonType="primary" buttonSize="normal" loading={isPending}>Save</Button>
+          <Button onClick={handleCancel} buttonType="secondary" buttonSize="normal">
+            {translate('common.cancel')}
+          </Button>
+          <Button onClick={handleSave} buttonType="primary" buttonSize="normal" loading={isPending}>
+            {translate('common.save')}
+          </Button>
         </div>
       }
     >
       <div className="flex max-h-[65vh] flex-col gap-y-6 overflow-y-auto pr-2">
         <div className="flex flex-col gap-y-1">
           <div className="flex items-center justify-between gap-x-2">
-            <span>Oldest Year</span>
+            <span>{translate('calendar.settingsModal.oldestYear')}</span>
             <InputSmall
               id="oldest-season-year"
               type="number"
-              placeholder="All"
+              placeholder={translate('common.all')}
               value={oldestSeasonYear ?? ''}
               onChange={event =>
                 setDraft({
@@ -106,7 +111,7 @@ const AiringScheduleSettingsModal = ({ onClose, show }: Props) => {
             />
           </div>
           <span className="text-sm opacity-65">
-            Seasons of earlier years are left out of the season view. Leave it empty for every year.
+            {translate('calendar.settingsModal.oldestYearHint')}
           </span>
         </div>
 
@@ -114,14 +119,14 @@ const AiringScheduleSettingsModal = ({ onClose, show }: Props) => {
           <Checkbox
             justify
             id="recently-aired"
-            label="Show Recently Aired"
+            label={translate('calendar.settingsModal.showRecentlyAired')}
             isChecked={recentlyAired.enabled}
             onChange={event =>
               setDraft({ ...draft, recentlyAired: { ...recentlyAired, enabled: event.target.checked } })}
           />
           {recentlyAired.enabled && (
             <div className="flex items-center justify-between gap-x-2">
-              <span>Hours</span>
+              <span>{translate('calendar.settingsModal.hours')}</span>
               <InputSmall
                 id="recently-aired-hours"
                 type="number"
@@ -134,20 +139,19 @@ const AiringScheduleSettingsModal = ({ onClose, show }: Props) => {
             </div>
           )}
           <span className="text-sm opacity-65">
-            In the current and previous seasons, a card keeps the episode that just aired for these hours, from 1 to 24,
-            before it moves on to the next one.
+            {translate('calendar.settingsModal.hoursHint')}
           </span>
         </div>
 
         <div className="flex flex-col gap-y-2">
-          <span>Episode Types</span>
+          <span>{translate('calendar.settingsModal.episodeTypes')}</span>
           <CheckboxGroup
             idPrefix="episode-type"
             options={episodeTypeOptions}
             selected={episodeTypes ?? episodeTypeOptions.map(option => option.value)}
             onChange={handleEpisodeTypesChange}
           />
-          <span className="text-sm opacity-65">The views show only the airings of these AniDB episode types.</span>
+          <span className="text-sm opacity-65">{translate('calendar.settingsModal.episodeTypesHint')}</span>
         </div>
 
         <SeasonSectionsEditor
