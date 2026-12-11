@@ -20,7 +20,7 @@ import Button from '@/components/Input/Button';
 import { translate } from '@/core/i18n';
 import { useSeriesTagsQuery } from '@/core/react-query/series/queries';
 import { useSettingsQuery } from '@/core/react-query/settings/queries';
-import { dayjs, formatDate, formatThousand, getPartialDateEnd } from '@/core/util';
+import { dayjs, formatLongDate, formatThousand, getPartialDateEnd } from '@/core/util';
 import useEditGroupCallback from '@/hooks/collection/useEditGroupCallback';
 import useEditSeriesCallback from '@/hooks/collection/useEditSeriesCallback';
 import useRouteLink from '@/hooks/collection/useRouteLink';
@@ -163,11 +163,11 @@ const ListViewItem = ({ groupExtras, isSeries = false, isSidebarOpen, item }: Pr
                   <div className="flex items-center gap-x-2 align-middle">
                     <Icon path={mdiCalendarMonthOutline} size={1} />
                     <span className="text-sm font-semibold">
-                      {airDate ? formatDate(airDate, 'MMMM Do, YYYY') : translate('common.unknown')}
+                      {airDate ? formatLongDate(airDate) : translate('common.unknown')}
                       {airDate !== endDate && (
                         <>
                           &nbsp;-&nbsp;
-                          {endDate ? formatDate(endDate, 'MMMM Do, YYYY') : translate('collection.list.current')}
+                          {endDate ? formatLongDate(endDate) : translate('collection.list.current')}
                         </>
                       )}
                     </span>

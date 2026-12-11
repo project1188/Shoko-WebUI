@@ -3,7 +3,7 @@ import { Icon } from '@mdi/react';
 import cx from 'classnames';
 
 import { translate } from '@/core/i18n';
-import { formatDate, getAnidbEpisodeLink, padNumber } from '@/core/util';
+import { formatLongDate, getAnidbEpisodeLink, padNumber } from '@/core/util';
 
 import type { WebuiSeriesFileSummaryMissingEpisodeType } from '@/core/types/api/webui';
 
@@ -40,7 +40,7 @@ const MissingEpisode = ({ episode, rowId }: FileMissingEpisodeProps) => (
       </a>
     </div>
     <div>
-      {formatDate(episode.AirDate, 'MMMM DD YYYY') || translate('common.unknown')}
+      {formatLongDate(episode.AirDate) || translate('common.unknown')}
     </div>
   </div>
 );

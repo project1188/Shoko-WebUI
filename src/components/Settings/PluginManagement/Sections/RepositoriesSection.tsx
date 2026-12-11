@@ -15,7 +15,7 @@ import {
 } from '@/core/react-query/plugin-package/mutations';
 import { usePluginPackageRepositoriesQuery } from '@/core/react-query/plugin-package/queries';
 import toast from '@/core/toast';
-import { formatDate } from '@/core/util';
+import { formatDateTime } from '@/core/util';
 
 import type { PackageRepositoryInfoType } from '@/core/types/api/plugin-package';
 
@@ -61,7 +61,7 @@ const RepositoryCard = ({ repository }: { repository: PackageRepositoryInfoType 
         </div>
         <div className="text-sm opacity-65">
           {translate('plugins.repositories.lastSync')}&nbsp;
-          {formatDate(repository.LastFetchedAt, 'MMMM Do, YYYY HH:mm') || translate('common.never')}
+          {formatDateTime(repository.LastFetchedAt) || translate('common.never')}
         </div>
       </InsetPanel>
 

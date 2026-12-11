@@ -4,7 +4,7 @@ import Icon from '@mdi/react';
 import prettyBytes from 'pretty-bytes';
 
 import { translate } from '@/core/i18n';
-import { copyToClipboard, formatDate } from '@/core/util';
+import { copyToClipboard, formatDateTime } from '@/core/util';
 import getEd2kLink from '@/core/utilities/getEd2kLink';
 import useMediaInfo from '@/hooks/useMediaInfo';
 
@@ -58,7 +58,7 @@ const FileInfo = ({ compact, file }: { compact?: boolean, file: FileType }) => {
           </div>
           <div className="flex">
             <div className="min-w-37.5 font-semibold">{translate('generic.fileInfo.importedAt')}</div>
-            {formatDate(file.Imported, 'MMMM Do, YYYY | HH:mm') || translate('common.notAvailable')}
+            {formatDateTime(file.Imported) || translate('common.notAvailable')}
           </div>
           {compact && (
             <div className="flex">

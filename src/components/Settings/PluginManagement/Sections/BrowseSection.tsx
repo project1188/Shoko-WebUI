@@ -11,7 +11,7 @@ import InsetPanel from '@/components/Panels/InsetPanel';
 import PluginInstallModal from '@/components/Settings/PluginManagement/Dialogs/PluginInstallModal';
 import { translate } from '@/core/i18n';
 import { usePluginPackageManifestsQuery } from '@/core/react-query/plugin-package/queries';
-import { formatDate } from '@/core/util';
+import { formatLongDate } from '@/core/util';
 
 import type { PackageManifestInfoType, PackageReleaseInfoType } from '@/core/types/api/plugin-package';
 
@@ -42,7 +42,7 @@ const Version = ({ manifest, version }: { manifest: PackageManifestInfoType, ver
 
         <div className="opacity-65">
           {translate('plugins.browse.released')} &nbsp;
-          {formatDate(version.ReleasedAt, 'MMMM Do, YYYY')}
+          {formatLongDate(version.ReleasedAt)}
         </div>
 
         <Button

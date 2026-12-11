@@ -11,7 +11,7 @@ import { useRescanFileMutation } from '@/core/react-query/file/mutations';
 import { useFilesInfiniteQuery } from '@/core/react-query/file/queries';
 import { useSelector } from '@/core/store';
 import toast from '@/core/toast';
-import { formatDate } from '@/core/util';
+import { formatDate, formatTime } from '@/core/util';
 import useNavigateVoid from '@/hooks/useNavigateVoid';
 
 import type { FileType } from '@/core/types/api/file';
@@ -40,7 +40,7 @@ const FileItem = ({ file }: { file: FileType }) => {
         <span className="opacity-65">
           {formatDate(file.Created, 'YYYY-MM-DD')}
           &nbsp;|&nbsp;
-          {formatDate(file.Created, 'HH:mm')}
+          {formatTime(file.Created)}
         </span>
         <span className="max-w-[95%] break-all">
           {fileName}

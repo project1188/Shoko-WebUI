@@ -123,9 +123,14 @@ const MONTH_DAY_FORMATS: Record<Language, string> = {
   'zh-CN': 'M月D日',
 };
 
+const LONG_DATE_FORMATS: Record<Language, string> = {
+  en: 'MMMM Do, YYYY',
+  'zh-CN': 'YYYY年M月D日',
+};
+
 const DATE_TIME_FORMATS: Record<Language, string> = {
-  en: 'MMMM Do, HH:mm',
-  'zh-CN': 'M月D日 HH:mm',
+  en: 'MMMM Do, YYYY, HH:mm',
+  'zh-CN': 'YYYY年M月D日 HH:mm',
 };
 
 /**
@@ -145,11 +150,19 @@ export const formatDate = (date: string | null | undefined, dayFormat?: string) 
   return parsed.format(dayFormat ?? 'L');
 };
 
-export const formatMonthDay = (date: dayjs.ConfigType) => dayjs(date).format(MONTH_DAY_FORMATS[getLanguage()]);
+export const formatMonthDay = (
+  date: dayjs.ConfigType,
+) => (date ? dayjs(date).format(MONTH_DAY_FORMATS[getLanguage()]) : '');
 
-export const formatTime = (date: dayjs.ConfigType) => dayjs(date).format('LT');
+export const formatLongDate = (
+  date: dayjs.ConfigType,
+) => (date ? dayjs(date).format(LONG_DATE_FORMATS[getLanguage()]) : '');
 
-export const formatDateTime = (date: dayjs.ConfigType) => dayjs(date).format(DATE_TIME_FORMATS[getLanguage()]);
+export const formatTime = (date: dayjs.ConfigType) => (date ? dayjs(date).format('LT') : '');
+
+export const formatDateTime = (
+  date: dayjs.ConfigType,
+) => (date ? dayjs(date).format(DATE_TIME_FORMATS[getLanguage()]) : '');
 
 /**
  * To get the last moment a partial AniDB date in the "YYYY", "YYYY-MM" or

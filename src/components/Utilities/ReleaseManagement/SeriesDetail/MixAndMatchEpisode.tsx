@@ -7,7 +7,7 @@ import { useToggle } from 'usehooks-ts';
 
 import { Badge } from '@/components/Badge';
 import { translate } from '@/core/i18n';
-import { formatDate } from '@/core/util';
+import { formatDateTime, formatLongDate } from '@/core/util';
 
 export type FileOption = {
   placeID: number;
@@ -175,12 +175,12 @@ export const MixAndMatchEpisode = ({
                       <div className="text-xs opacity-65">
                         {releasedAt
                           && translate('utilities.mixAndMatch.released', {
-                            date: formatDate(releasedAt, 'MMMM Do, YYYY'),
+                            date: formatLongDate(releasedAt),
                           })}
                         {releasedAt && importedAt && translate('utilities.common.listSeparator')}
                         {importedAt
                           && translate('utilities.mixAndMatch.imported', {
-                            date: formatDate(importedAt, 'MMMM Do, YYYY | HH:mm'),
+                            date: formatDateTime(importedAt),
                           })}
                       </div>
                     )}

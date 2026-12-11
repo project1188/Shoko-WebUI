@@ -26,7 +26,7 @@ import { invalidateQueries } from '@/core/react-query/queryClient';
 import { useDeleteSeriesMutation } from '@/core/react-query/series/mutations';
 import { useSeriesWithoutFilesInfiniteQuery } from '@/core/react-query/series/queries';
 import toast from '@/core/toast';
-import { formatDate, getAnidbAnimeLink } from '@/core/util';
+import { formatDateTime, getAnidbAnimeLink } from '@/core/util';
 import useFlattenListResult from '@/hooks/useFlattenListResult';
 import useRowSelection from '@/hooks/useRowSelection';
 
@@ -81,7 +81,7 @@ const columns: UtilityHeaderType<SeriesType>[] = [
     id: 'created',
     name: translate('utilities.table.dateAdded'),
     className: 'w-64',
-    item: series => formatDate(series.Created, 'MMMM DD YYYY, HH:mm'),
+    item: series => formatDateTime(series.Created),
   },
 ];
 

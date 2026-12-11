@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import prettyBytes from 'pretty-bytes';
 
 import { translate } from '@/core/i18n';
-import { extractFileNameFromPath, formatDate, getManagedFolderName } from '@/core/util';
+import { extractFileNameFromPath, formatDateTime, getManagedFolderName } from '@/core/util';
 import getFileHash from '@/core/utilities/getFileHash';
 
 import type { EpisodeType } from '@/core/types/api/episode';
@@ -97,6 +97,6 @@ export const staticColumns: UtilityHeaderType<FileType>[] = [
     id: 'created',
     name: translate('utilities.table.created'),
     className: 'w-60',
-    item: file => formatDate(file.Created, 'MMMM DD YYYY, HH:mm'),
+    item: file => formatDateTime(file.Created),
   },
 ];
